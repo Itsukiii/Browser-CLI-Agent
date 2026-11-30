@@ -32,3 +32,7 @@
 ## 2026-11-30 P0～P3性能诊断交付
 
 已完成配对测量、67请求profile、宽ROI合并及确认模板对照。DPR2持续性能仍未稳定达到1Hz，宽ROI更慢且不保留全部竞争峰；固定相位模板存在回归。新重复/低对比确认标记暴露拒绝边界，method=3仅为待验证技术候选。没有生产算法变更，没有进入04.3。详见[LITE-04.2_PERFORMANCE_HANDOFF.md](LITE-04.2_PERFORMANCE_HANDOFF.md)及04.2-performance原始证据，交架构主会话复核。
+
+## 2026-11-30 主会话复核与后续裁决
+
+基于 `lite@4166f6d` 的正式审查：P0～P3诊断成果认可，04.2仍未Accepted。除DPR2性能不能稳定达到≥1Hz外，完整QuizPlugin在新确认标记重复/低对比负例分别出现3/8、7/8次错误MATCHED（没有实际点击）。原生`method=3`已知32张图仅为候选，不视为独立安全验证。批准仅confirm配置method3的独立blind，以及有界native/OCR持续性能复查；宽ROI数字模板合并与固定相位资产均不采用。04.3/04.4仍冻结。正式裁决：[LITE-04.2_ARCH_REVIEW_2026-11-30.md](LITE-04.2_ARCH_REVIEW_2026-11-30.md)。

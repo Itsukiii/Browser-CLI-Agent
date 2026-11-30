@@ -7,6 +7,8 @@
 > **职责：** 本文件决定产品行为、边界与接口；Codex 实现、测试、复现 Maa/Edge 真实约束。任何需改变产品语义的偏差提交 `DESIGN_DEVIATION.md` 给主会话批准。
 > **2026-11-27 后续性能裁决：** 04.2 独立准确性180/180与真实缩放30/30通过，但四轮持续有效频率均未达1Hz。先核对性能测试逐帧DOM oracle/PNG/完整JSON落盘的扰动，再剖析67次Maa native识别与批量模板候选完整性；正式认可安全等价且复测通过后才解锁04.3。详见 [`LITE-04.2_PERFORMANCE_DECISION_2026-11-27.md`](LITE-04.2_PERFORMANCE_DECISION_2026-11-27.md)。
 
+> **2026-11-30 P0～P3复核：** 新确认标记负例揭示重复/低对比漏拒绝，Maa `method=3` 仅在已知32张图表现良好，批准仅针对确认标记做独立验证；DPR2持续频率0.990/1.055Hz不稳定，宽ROI方案更慢且候选缺失。仍不解锁04.3。详见 [`LITE-04.2_ARCH_REVIEW_2026-11-30.md`](LITE-04.2_ARCH_REVIEW_2026-11-30.md)。
+
 ## 1. 一句话方案和不变约束
 
 复用 BCA-lite 已验收的 Browser/CDP、`ObservationRef`、`MaaVisionFacade`、`BusinessPlugin`、`ObservationCoordinator` 和 `prompt_toolkit` CLI；引入一个**可见回合编号的自制 Quiz 页面**、`QuizPlugin`、最小 `LockedVisualPort`（一次占有协调门跨多个独立观察及单次点击）和 `QuizAnswerFlow`（仅 Quiz 业务步骤）。插件仍纯视觉数据，不读取 DOM。页内隐藏 round id 仅供页面自我保护及测试 oracle。
