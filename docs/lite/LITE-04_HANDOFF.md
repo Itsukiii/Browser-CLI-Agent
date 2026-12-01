@@ -41,3 +41,9 @@
 ## 2026-12-01 confirm method3与性能交付
 
 按4942595裁决增加默认5的兼容method参数，confirm=3仅进入测试实验插件。旧32开发样本改善，但117条新Edge盲测仍有12条预设负例发布targets，153条含真实缩放样本均过期；四轮DPR2持续观察有效Hz均0。未将method3合入生产Quiz，未解锁04.3；OCR裁剪同图结果无稳定收益。详见[LITE-04.2_METHOD3_AND_PERFORMANCE_HANDOFF.md](LITE-04.2_METHOD3_AND_PERFORMANCE_HANDOFF.md)，保留全部失败，交主会话裁决。
+
+## 2026-12-01 主会话结构性修订
+
+审查`lite@aa24e50`：117新Edge样本的method3仅confirm实验出现12条负例发布targets、全部expired；四轮DPR2实测0Hz、OCR耗时占Native约64%～65%；旧模板匹配方法与裁剪均无可验收收益。接口兼容字段可保留，但正式Quiz不能合入method3。
+
+主会话重新核对总纲§9.2后批准**Quiz Monitor（每秒读题目与A/B/C/D，不可授权）/ Quiz Action（按需新截图读round、选中态、确认守卫、score及结算）分层**；采用可见激活态与独立视觉依据强化确认按钮，先R0监控可行性验证、再R1/R2受控视觉证明。04.2/04.3状态不变，严禁以轻量Monitor替代写操作强观察。详见[`LITE-04.2_LAYERED_VISION_DECISION_2026-12-01.md`](LITE-04.2_LAYERED_VISION_DECISION_2026-12-01.md)。

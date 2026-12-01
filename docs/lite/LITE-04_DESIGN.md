@@ -9,6 +9,8 @@
 
 > **2026-11-30 P0～P3复核：** 新确认标记负例揭示重复/低对比漏拒绝，Maa `method=3` 仅在已知32张图表现良好，批准仅针对确认标记做独立验证；DPR2持续频率0.990/1.055Hz不稳定，宽ROI方案更慢且候选缺失。仍不解锁04.3。详见 [`LITE-04.2_ARCH_REVIEW_2026-11-30.md`](LITE-04.2_ARCH_REVIEW_2026-11-30.md)。
 
+> **2026-12-01 分层观察修订：** 原始总交接§9.2要求≥1Hz有效读取题目+四选项，分数按需；原67请求全字段每帧方案过重。批准只读 `QuizMonitorSnapshot` 与严格 `QuizActionSnapshot` 分离，轻量监控不得发布targets/interaction_revision，动作各步必须重新观察可见round、位置与结算；确认按钮改用人类可见激活态+独立视觉守卫，先验证再落生产。详情见 [`LITE-04.2_LAYERED_VISION_DECISION_2026-12-01.md`](LITE-04.2_LAYERED_VISION_DECISION_2026-12-01.md)。04.2仍未Accepted，04.3继续冻结。
+
 ## 1. 一句话方案和不变约束
 
 复用 BCA-lite 已验收的 Browser/CDP、`ObservationRef`、`MaaVisionFacade`、`BusinessPlugin`、`ObservationCoordinator` 和 `prompt_toolkit` CLI；引入一个**可见回合编号的自制 Quiz 页面**、`QuizPlugin`、最小 `LockedVisualPort`（一次占有协调门跨多个独立观察及单次点击）和 `QuizAnswerFlow`（仅 Quiz 业务步骤）。插件仍纯视觉数据，不读取 DOM。页内隐藏 round id 仅供页面自我保护及测试 oracle。
