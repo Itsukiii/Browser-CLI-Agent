@@ -37,12 +37,15 @@ def stats(values):
 
 
 def environment():
+    frequency = psutil.cpu_freq()
     return dict(
         pid=os.getpid(),
         python=sys.version,
         maa=importlib.metadata.version("maafw"),
         wall_time=time.time(),
         cpu_times=psutil.cpu_times()._asdict(),
+        cpu_stats=psutil.cpu_stats()._asdict(),
+        cpu_frequency_os_report=frequency._asdict() if frequency else None,
         available_memory=psutil.virtual_memory().available,
         cpu_affinity=psutil.Process().cpu_affinity(),
         temperature="unavailable",
@@ -50,12 +53,12 @@ def environment():
     )
 
 
-async def run(output, bundle, modes):
+async def run(output, bundle, modes, *, confirm_methods=None):
     output.mkdir(parents=True, exist_ok=False)
     session = BrowserSession(os.environ["BCA_CDP_ENDPOINT"])
     capture, inputs = BrowserCaptureProvider(session), BrowserInputProvider(session)
     facade = target = None
-    report = dict(environment_start=environment(), modes=[])
+    report = dict(environment_start=environment(), modes=[], confirm_methods=confirm_methods)
     await session.connect()
     report["browser"] = await session.connection.send("Browser.getVersion")
     original = {t.target_id for t in await session.list_targets()}
@@ -122,6 +125,16 @@ async def run(output, bundle, modes):
             return value
 
         for phase, mode in enumerate(modes):
+            method = confirm_methods[phase] if confirm_methods else None
+
+            def plan(size, method=method):
+                return tuple(
+                    dataclasses.replace(r, method=method)
+                    if method is not None and r.key == "confirm"
+                    else r
+                    for r in plugin.plan(size)
+                )
+
             directory = output / f"{phase}-{mode}"
             directory.mkdir()
             await session.send("Page.reload")
@@ -140,7 +153,7 @@ async def run(output, bundle, modes):
                     before = await oracle()
                     oracle_time += time.monotonic() - entry
                 reco_start = time.monotonic()
-                batch = await facade.recognize(plugin.plan)
+                batch = await facade.recognize(plan)
                 parse = time.monotonic()
                 state = plugin.observe(batch)
                 parsed = time.monotonic()
@@ -169,7 +182,7 @@ async def run(output, bundle, modes):
                         state=dataclasses.asdict(state),
                         requests=[
                             dataclasses.asdict(r)
-                            for r in plugin.plan((batch.capture.width, batch.capture.height))
+                            for r in plan((batch.capture.width, batch.capture.height))
                         ],
                         **result_record(batch),
                     )
@@ -193,6 +206,7 @@ async def run(output, bundle, modes):
                         valid=valid,
                         capture=timings[0][1],
                         native=sum(v for _, v in timings[1:]),
+                        native_jobs=dict(timings[1:]) if confirm_methods else None,
                         native_groups={
                             group: sum(
                                 v
@@ -229,7 +243,7 @@ async def run(output, bundle, modes):
                 ) - row["entry"]
             # Diagnostic round outside measured window; no unbounded image retention/writer.
             before = await oracle()
-            batch = await facade.recognize(plugin.plan)
+            batch = await facade.recognize(plan)
             state = plugin.observe(batch)
             after = await oracle()
             correct = state.status == "MATCHED" and (

@@ -1,0 +1,2058 @@
+{
+  "source": "docs\\evidence\\LITE-04\\04.2-performance\\p0-dpr2-1130\\0-lean\\diagnostic-maa.png",
+  "sha256": "83f371ab0607263d576715ddf2e6be3675471cb26e97bfaa25f4b78626925f7b",
+  "environment": {
+    "pid": 15576,
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "maa": "v5.16.1",
+    "wall_time": 1796093520.8850074,
+    "cpu_times": {
+      "user": 34369.703125,
+      "system": 60163.671875,
+      "idle": 1340266.78125,
+      "interrupt": 3323.671875,
+      "dpc": 2355.671875
+    },
+    "cpu_stats": {
+      "ctx_switches": 1019004291,
+      "interrupts": 590328098,
+      "soft_interrupts": 0,
+      "syscalls": 1913349292
+    },
+    "cpu_frequency_os_report": {
+      "current": 2064.0,
+      "min": 0.0,
+      "max": 2700.0
+    },
+    "available_memory": 2077753344,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "temperature": "unavailable",
+    "settings": {
+      "BCA_OCR_MODEL": ".maa-models/ppocr-v3-en"
+    }
+  },
+  "order": [
+    "crop",
+    "full",
+    "full",
+    "crop"
+  ],
+  "rows": [
+    {
+      "mode": "crop",
+      "request": {
+        "key": "round",
+        "roi": [
+          160,
+          90,
+          800,
+          130
+        ],
+        "threshold": 0.7,
+        "expected": [],
+        "unique": true,
+        "only_rec": false
+      },
+      "seconds": 0.0847180999990087,
+      "result": {
+        "request_key": "round",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              29,
+              33,
+              302,
+              63
+            ],
+            "score": 0.996994,
+            "text": "000007"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              29,
+              33,
+              302,
+              63
+            ],
+            "score": 0.996994,
+            "text": "000007"
+          }
+        ],
+        "best": {
+          "box": [
+            29,
+            33,
+            302,
+            63
+          ],
+          "score": 0.996994,
+          "text": "000007"
+        },
+        "job_id": 200000002,
+        "job_status": "succeeded",
+        "reco_id": 400000002,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [29, 33, 302, 63], \"score\": 0.996994, \"text\": \"000007\"}], \"best\": {\"box\": [29, 33, 302, 63], \"score\": 0.996994, \"text\": \"000007\"}, \"filtered\": [{\"box\": [29, 33, 302, 63], \"score\": 0.996994, \"text\": \"000007\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "time",
+        "roi": [
+          1440,
+          90,
+          360,
+          130
+        ],
+        "threshold": 0.7,
+        "expected": [],
+        "unique": true,
+        "only_rec": false
+      },
+      "seconds": 0.04920210001000669,
+      "result": {
+        "request_key": "time",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              111,
+              22,
+              136,
+              83
+            ],
+            "score": 0.999986,
+            "text": "9.4"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              111,
+              22,
+              136,
+              83
+            ],
+            "score": 0.999986,
+            "text": "9.4"
+          }
+        ],
+        "best": {
+          "box": [
+            111,
+            22,
+            136,
+            83
+          ],
+          "score": 0.999986,
+          "text": "9.4"
+        },
+        "job_id": 200000003,
+        "job_status": "succeeded",
+        "reco_id": 400000003,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [111, 22, 136, 83], \"score\": 0.999986, \"text\": \"9.4\"}], \"best\": {\"box\": [111, 22, 136, 83], \"score\": 0.999986, \"text\": \"9.4\"}, \"filtered\": [{\"box\": [111, 22, 136, 83], \"score\": 0.999986, \"text\": \"9.4\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "score",
+        "roi": [
+          160,
+          1030,
+          760,
+          140
+        ],
+        "threshold": 0.7,
+        "expected": [],
+        "unique": true,
+        "only_rec": false
+      },
+      "seconds": 0.07197309999901336,
+      "result": {
+        "request_key": "score",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              17,
+              24,
+              58,
+              85
+            ],
+            "score": 0.999292,
+            "text": "0"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              17,
+              24,
+              58,
+              85
+            ],
+            "score": 0.999292,
+            "text": "0"
+          }
+        ],
+        "best": {
+          "box": [
+            17,
+            24,
+            58,
+            85
+          ],
+          "score": 0.999292,
+          "text": "0"
+        },
+        "job_id": 200000004,
+        "job_status": "succeeded",
+        "reco_id": 400000004,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [17, 24, 58, 85], \"score\": 0.999292, \"text\": \"0\"}], \"best\": {\"box\": [17, 24, 58, 85], \"score\": 0.999292, \"text\": \"0\"}, \"filtered\": [{\"box\": [17, 24, 58, 85], \"score\": 0.999292, \"text\": \"0\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "question",
+        "roi": [
+          910,
+          282,
+          100,
+          136
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.03463239999837242,
+      "result": {
+        "request_key": "question",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              136
+            ],
+            "score": 0.997584,
+            "text": "4"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              136
+            ],
+            "score": 0.997584,
+            "text": "4"
+          }
+        ],
+        "best": {
+          "box": [
+            0,
+            0,
+            100,
+            136
+          ],
+          "score": 0.997584,
+          "text": "4"
+        },
+        "job_id": 200000005,
+        "job_status": "succeeded",
+        "reco_id": 400000005,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [0, 0, 100, 136], \"score\": 0.997584, \"text\": \"4\"}], \"best\": {\"box\": [0, 0, 100, 136], \"score\": 0.997584, \"text\": \"4\"}, \"filtered\": [{\"box\": [0, 0, 100, 136], \"score\": 0.997584, \"text\": \"4\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "digit_A",
+        "roi": [
+          250,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.03976070000499021,
+      "result": {
+        "request_key": "digit_A",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.988217,
+            "text": "8"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.988217,
+            "text": "8"
+          }
+        ],
+        "best": {
+          "box": [
+            0,
+            0,
+            100,
+            144
+          ],
+          "score": 0.988217,
+          "text": "8"
+        },
+        "job_id": 200000006,
+        "job_status": "succeeded",
+        "reco_id": 400000006,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [0, 0, 100, 144], \"score\": 0.988217, \"text\": \"8\"}], \"best\": {\"box\": [0, 0, 100, 144], \"score\": 0.988217, \"text\": \"8\"}, \"filtered\": [{\"box\": [0, 0, 100, 144], \"score\": 0.988217, \"text\": \"8\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "digit_B",
+        "roi": [
+          690,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.06030260000261478,
+      "result": {
+        "request_key": "digit_B",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.999799,
+            "text": "4"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.999799,
+            "text": "4"
+          }
+        ],
+        "best": {
+          "box": [
+            0,
+            0,
+            100,
+            144
+          ],
+          "score": 0.999799,
+          "text": "4"
+        },
+        "job_id": 200000007,
+        "job_status": "succeeded",
+        "reco_id": 400000007,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [0, 0, 100, 144], \"score\": 0.999799, \"text\": \"4\"}], \"best\": {\"box\": [0, 0, 100, 144], \"score\": 0.999799, \"text\": \"4\"}, \"filtered\": [{\"box\": [0, 0, 100, 144], \"score\": 0.999799, \"text\": \"4\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "digit_C",
+        "roi": [
+          1130,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.05890450000879355,
+      "result": {
+        "request_key": "digit_C",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.998342,
+            "text": "7"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.998342,
+            "text": "7"
+          }
+        ],
+        "best": {
+          "box": [
+            0,
+            0,
+            100,
+            144
+          ],
+          "score": 0.998342,
+          "text": "7"
+        },
+        "job_id": 200000008,
+        "job_status": "succeeded",
+        "reco_id": 400000008,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [0, 0, 100, 144], \"score\": 0.998342, \"text\": \"7\"}], \"best\": {\"box\": [0, 0, 100, 144], \"score\": 0.998342, \"text\": \"7\"}, \"filtered\": [{\"box\": [0, 0, 100, 144], \"score\": 0.998342, \"text\": \"7\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "digit_D",
+        "roi": [
+          1570,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.04584629999590106,
+      "result": {
+        "request_key": "digit_D",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.999817,
+            "text": "3"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.999817,
+            "text": "3"
+          }
+        ],
+        "best": {
+          "box": [
+            0,
+            0,
+            100,
+            144
+          ],
+          "score": 0.999817,
+          "text": "3"
+        },
+        "job_id": 200000009,
+        "job_status": "succeeded",
+        "reco_id": 400000009,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [0, 0, 100, 144], \"score\": 0.999817, \"text\": \"3\"}], \"best\": {\"box\": [0, 0, 100, 144], \"score\": 0.999817, \"text\": \"3\"}, \"filtered\": [{\"box\": [0, 0, 100, 144], \"score\": 0.999817, \"text\": \"3\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "round",
+        "roi": [
+          160,
+          90,
+          800,
+          130
+        ],
+        "threshold": 0.7,
+        "expected": [],
+        "unique": true,
+        "only_rec": false
+      },
+      "seconds": 0.055741699994541705,
+      "result": {
+        "request_key": "round",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              189,
+              123,
+              302,
+              63
+            ],
+            "score": 0.996994,
+            "text": "000007"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              189,
+              123,
+              302,
+              63
+            ],
+            "score": 0.996994,
+            "text": "000007"
+          }
+        ],
+        "best": {
+          "box": [
+            189,
+            123,
+            302,
+            63
+          ],
+          "score": 0.996994,
+          "text": "000007"
+        },
+        "job_id": 200000010,
+        "job_status": "succeeded",
+        "reco_id": 400000010,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [189, 123, 302, 63], \"score\": 0.996994, \"text\": \"000007\"}], \"best\": {\"box\": [189, 123, 302, 63], \"score\": 0.996994, \"text\": \"000007\"}, \"filtered\": [{\"box\": [189, 123, 302, 63], \"score\": 0.996994, \"text\": \"000007\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "time",
+        "roi": [
+          1440,
+          90,
+          360,
+          130
+        ],
+        "threshold": 0.7,
+        "expected": [],
+        "unique": true,
+        "only_rec": false
+      },
+      "seconds": 0.06703890000062529,
+      "result": {
+        "request_key": "time",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              1551,
+              112,
+              136,
+              83
+            ],
+            "score": 0.999986,
+            "text": "9.4"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              1551,
+              112,
+              136,
+              83
+            ],
+            "score": 0.999986,
+            "text": "9.4"
+          }
+        ],
+        "best": {
+          "box": [
+            1551,
+            112,
+            136,
+            83
+          ],
+          "score": 0.999986,
+          "text": "9.4"
+        },
+        "job_id": 200000011,
+        "job_status": "succeeded",
+        "reco_id": 400000011,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [1551, 112, 136, 83], \"score\": 0.999986, \"text\": \"9.4\"}], \"best\": {\"box\": [1551, 112, 136, 83], \"score\": 0.999986, \"text\": \"9.4\"}, \"filtered\": [{\"box\": [1551, 112, 136, 83], \"score\": 0.999986, \"text\": \"9.4\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "score",
+        "roi": [
+          160,
+          1030,
+          760,
+          140
+        ],
+        "threshold": 0.7,
+        "expected": [],
+        "unique": true,
+        "only_rec": false
+      },
+      "seconds": 0.10348179998982232,
+      "result": {
+        "request_key": "score",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              177,
+              1054,
+              58,
+              85
+            ],
+            "score": 0.999292,
+            "text": "0"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              177,
+              1054,
+              58,
+              85
+            ],
+            "score": 0.999292,
+            "text": "0"
+          }
+        ],
+        "best": {
+          "box": [
+            177,
+            1054,
+            58,
+            85
+          ],
+          "score": 0.999292,
+          "text": "0"
+        },
+        "job_id": 200000012,
+        "job_status": "succeeded",
+        "reco_id": 400000012,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [177, 1054, 58, 85], \"score\": 0.999292, \"text\": \"0\"}], \"best\": {\"box\": [177, 1054, 58, 85], \"score\": 0.999292, \"text\": \"0\"}, \"filtered\": [{\"box\": [177, 1054, 58, 85], \"score\": 0.999292, \"text\": \"0\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "question",
+        "roi": [
+          910,
+          282,
+          100,
+          136
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.06610600001295097,
+      "result": {
+        "request_key": "question",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              910,
+              282,
+              100,
+              136
+            ],
+            "score": 0.997584,
+            "text": "4"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              910,
+              282,
+              100,
+              136
+            ],
+            "score": 0.997584,
+            "text": "4"
+          }
+        ],
+        "best": {
+          "box": [
+            910,
+            282,
+            100,
+            136
+          ],
+          "score": 0.997584,
+          "text": "4"
+        },
+        "job_id": 200000013,
+        "job_status": "succeeded",
+        "reco_id": 400000013,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [910, 282, 100, 136], \"score\": 0.997584, \"text\": \"4\"}], \"best\": {\"box\": [910, 282, 100, 136], \"score\": 0.997584, \"text\": \"4\"}, \"filtered\": [{\"box\": [910, 282, 100, 136], \"score\": 0.997584, \"text\": \"4\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "digit_A",
+        "roi": [
+          250,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.042256800006725825,
+      "result": {
+        "request_key": "digit_A",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              250,
+              656,
+              100,
+              144
+            ],
+            "score": 0.988217,
+            "text": "8"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              250,
+              656,
+              100,
+              144
+            ],
+            "score": 0.988217,
+            "text": "8"
+          }
+        ],
+        "best": {
+          "box": [
+            250,
+            656,
+            100,
+            144
+          ],
+          "score": 0.988217,
+          "text": "8"
+        },
+        "job_id": 200000014,
+        "job_status": "succeeded",
+        "reco_id": 400000014,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [250, 656, 100, 144], \"score\": 0.988217, \"text\": \"8\"}], \"best\": {\"box\": [250, 656, 100, 144], \"score\": 0.988217, \"text\": \"8\"}, \"filtered\": [{\"box\": [250, 656, 100, 144], \"score\": 0.988217, \"text\": \"8\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "digit_B",
+        "roi": [
+          690,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.04084380000131205,
+      "result": {
+        "request_key": "digit_B",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              690,
+              656,
+              100,
+              144
+            ],
+            "score": 0.999799,
+            "text": "4"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              690,
+              656,
+              100,
+              144
+            ],
+            "score": 0.999799,
+            "text": "4"
+          }
+        ],
+        "best": {
+          "box": [
+            690,
+            656,
+            100,
+            144
+          ],
+          "score": 0.999799,
+          "text": "4"
+        },
+        "job_id": 200000015,
+        "job_status": "succeeded",
+        "reco_id": 400000015,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [690, 656, 100, 144], \"score\": 0.999799, \"text\": \"4\"}], \"best\": {\"box\": [690, 656, 100, 144], \"score\": 0.999799, \"text\": \"4\"}, \"filtered\": [{\"box\": [690, 656, 100, 144], \"score\": 0.999799, \"text\": \"4\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "digit_C",
+        "roi": [
+          1130,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.03941610000038054,
+      "result": {
+        "request_key": "digit_C",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              1130,
+              656,
+              100,
+              144
+            ],
+            "score": 0.998342,
+            "text": "7"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              1130,
+              656,
+              100,
+              144
+            ],
+            "score": 0.998342,
+            "text": "7"
+          }
+        ],
+        "best": {
+          "box": [
+            1130,
+            656,
+            100,
+            144
+          ],
+          "score": 0.998342,
+          "text": "7"
+        },
+        "job_id": 200000016,
+        "job_status": "succeeded",
+        "reco_id": 400000016,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [1130, 656, 100, 144], \"score\": 0.998342, \"text\": \"7\"}], \"best\": {\"box\": [1130, 656, 100, 144], \"score\": 0.998342, \"text\": \"7\"}, \"filtered\": [{\"box\": [1130, 656, 100, 144], \"score\": 0.998342, \"text\": \"7\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "digit_D",
+        "roi": [
+          1570,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.07644589999108575,
+      "result": {
+        "request_key": "digit_D",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              1570,
+              656,
+              100,
+              144
+            ],
+            "score": 0.999817,
+            "text": "3"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              1570,
+              656,
+              100,
+              144
+            ],
+            "score": 0.999817,
+            "text": "3"
+          }
+        ],
+        "best": {
+          "box": [
+            1570,
+            656,
+            100,
+            144
+          ],
+          "score": 0.999817,
+          "text": "3"
+        },
+        "job_id": 200000017,
+        "job_status": "succeeded",
+        "reco_id": 400000017,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [1570, 656, 100, 144], \"score\": 0.999817, \"text\": \"3\"}], \"best\": {\"box\": [1570, 656, 100, 144], \"score\": 0.999817, \"text\": \"3\"}, \"filtered\": [{\"box\": [1570, 656, 100, 144], \"score\": 0.999817, \"text\": \"3\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "round",
+        "roi": [
+          160,
+          90,
+          800,
+          130
+        ],
+        "threshold": 0.7,
+        "expected": [],
+        "unique": true,
+        "only_rec": false
+      },
+      "seconds": 0.07786770000529941,
+      "result": {
+        "request_key": "round",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              189,
+              123,
+              302,
+              63
+            ],
+            "score": 0.996994,
+            "text": "000007"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              189,
+              123,
+              302,
+              63
+            ],
+            "score": 0.996994,
+            "text": "000007"
+          }
+        ],
+        "best": {
+          "box": [
+            189,
+            123,
+            302,
+            63
+          ],
+          "score": 0.996994,
+          "text": "000007"
+        },
+        "job_id": 200000018,
+        "job_status": "succeeded",
+        "reco_id": 400000018,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [189, 123, 302, 63], \"score\": 0.996994, \"text\": \"000007\"}], \"best\": {\"box\": [189, 123, 302, 63], \"score\": 0.996994, \"text\": \"000007\"}, \"filtered\": [{\"box\": [189, 123, 302, 63], \"score\": 0.996994, \"text\": \"000007\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "time",
+        "roi": [
+          1440,
+          90,
+          360,
+          130
+        ],
+        "threshold": 0.7,
+        "expected": [],
+        "unique": true,
+        "only_rec": false
+      },
+      "seconds": 0.07558810000773519,
+      "result": {
+        "request_key": "time",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              1551,
+              112,
+              136,
+              83
+            ],
+            "score": 0.999986,
+            "text": "9.4"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              1551,
+              112,
+              136,
+              83
+            ],
+            "score": 0.999986,
+            "text": "9.4"
+          }
+        ],
+        "best": {
+          "box": [
+            1551,
+            112,
+            136,
+            83
+          ],
+          "score": 0.999986,
+          "text": "9.4"
+        },
+        "job_id": 200000019,
+        "job_status": "succeeded",
+        "reco_id": 400000019,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [1551, 112, 136, 83], \"score\": 0.999986, \"text\": \"9.4\"}], \"best\": {\"box\": [1551, 112, 136, 83], \"score\": 0.999986, \"text\": \"9.4\"}, \"filtered\": [{\"box\": [1551, 112, 136, 83], \"score\": 0.999986, \"text\": \"9.4\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "score",
+        "roi": [
+          160,
+          1030,
+          760,
+          140
+        ],
+        "threshold": 0.7,
+        "expected": [],
+        "unique": true,
+        "only_rec": false
+      },
+      "seconds": 0.051950199995189905,
+      "result": {
+        "request_key": "score",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              177,
+              1054,
+              58,
+              85
+            ],
+            "score": 0.999292,
+            "text": "0"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              177,
+              1054,
+              58,
+              85
+            ],
+            "score": 0.999292,
+            "text": "0"
+          }
+        ],
+        "best": {
+          "box": [
+            177,
+            1054,
+            58,
+            85
+          ],
+          "score": 0.999292,
+          "text": "0"
+        },
+        "job_id": 200000020,
+        "job_status": "succeeded",
+        "reco_id": 400000020,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [177, 1054, 58, 85], \"score\": 0.999292, \"text\": \"0\"}], \"best\": {\"box\": [177, 1054, 58, 85], \"score\": 0.999292, \"text\": \"0\"}, \"filtered\": [{\"box\": [177, 1054, 58, 85], \"score\": 0.999292, \"text\": \"0\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "question",
+        "roi": [
+          910,
+          282,
+          100,
+          136
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.04723500000545755,
+      "result": {
+        "request_key": "question",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              910,
+              282,
+              100,
+              136
+            ],
+            "score": 0.997584,
+            "text": "4"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              910,
+              282,
+              100,
+              136
+            ],
+            "score": 0.997584,
+            "text": "4"
+          }
+        ],
+        "best": {
+          "box": [
+            910,
+            282,
+            100,
+            136
+          ],
+          "score": 0.997584,
+          "text": "4"
+        },
+        "job_id": 200000021,
+        "job_status": "succeeded",
+        "reco_id": 400000021,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [910, 282, 100, 136], \"score\": 0.997584, \"text\": \"4\"}], \"best\": {\"box\": [910, 282, 100, 136], \"score\": 0.997584, \"text\": \"4\"}, \"filtered\": [{\"box\": [910, 282, 100, 136], \"score\": 0.997584, \"text\": \"4\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "digit_A",
+        "roi": [
+          250,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.05936749999818858,
+      "result": {
+        "request_key": "digit_A",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              250,
+              656,
+              100,
+              144
+            ],
+            "score": 0.988217,
+            "text": "8"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              250,
+              656,
+              100,
+              144
+            ],
+            "score": 0.988217,
+            "text": "8"
+          }
+        ],
+        "best": {
+          "box": [
+            250,
+            656,
+            100,
+            144
+          ],
+          "score": 0.988217,
+          "text": "8"
+        },
+        "job_id": 200000022,
+        "job_status": "succeeded",
+        "reco_id": 400000022,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [250, 656, 100, 144], \"score\": 0.988217, \"text\": \"8\"}], \"best\": {\"box\": [250, 656, 100, 144], \"score\": 0.988217, \"text\": \"8\"}, \"filtered\": [{\"box\": [250, 656, 100, 144], \"score\": 0.988217, \"text\": \"8\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "digit_B",
+        "roi": [
+          690,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.06716040000901558,
+      "result": {
+        "request_key": "digit_B",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              690,
+              656,
+              100,
+              144
+            ],
+            "score": 0.999799,
+            "text": "4"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              690,
+              656,
+              100,
+              144
+            ],
+            "score": 0.999799,
+            "text": "4"
+          }
+        ],
+        "best": {
+          "box": [
+            690,
+            656,
+            100,
+            144
+          ],
+          "score": 0.999799,
+          "text": "4"
+        },
+        "job_id": 200000023,
+        "job_status": "succeeded",
+        "reco_id": 400000023,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [690, 656, 100, 144], \"score\": 0.999799, \"text\": \"4\"}], \"best\": {\"box\": [690, 656, 100, 144], \"score\": 0.999799, \"text\": \"4\"}, \"filtered\": [{\"box\": [690, 656, 100, 144], \"score\": 0.999799, \"text\": \"4\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "digit_C",
+        "roi": [
+          1130,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.09195720001298469,
+      "result": {
+        "request_key": "digit_C",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              1130,
+              656,
+              100,
+              144
+            ],
+            "score": 0.998342,
+            "text": "7"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              1130,
+              656,
+              100,
+              144
+            ],
+            "score": 0.998342,
+            "text": "7"
+          }
+        ],
+        "best": {
+          "box": [
+            1130,
+            656,
+            100,
+            144
+          ],
+          "score": 0.998342,
+          "text": "7"
+        },
+        "job_id": 200000024,
+        "job_status": "succeeded",
+        "reco_id": 400000024,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [1130, 656, 100, 144], \"score\": 0.998342, \"text\": \"7\"}], \"best\": {\"box\": [1130, 656, 100, 144], \"score\": 0.998342, \"text\": \"7\"}, \"filtered\": [{\"box\": [1130, 656, 100, 144], \"score\": 0.998342, \"text\": \"7\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "full",
+      "request": {
+        "key": "digit_D",
+        "roi": [
+          1570,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.07045480000670068,
+      "result": {
+        "request_key": "digit_D",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              1570,
+              656,
+              100,
+              144
+            ],
+            "score": 0.999817,
+            "text": "3"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              1570,
+              656,
+              100,
+              144
+            ],
+            "score": 0.999817,
+            "text": "3"
+          }
+        ],
+        "best": {
+          "box": [
+            1570,
+            656,
+            100,
+            144
+          ],
+          "score": 0.999817,
+          "text": "3"
+        },
+        "job_id": 200000025,
+        "job_status": "succeeded",
+        "reco_id": 400000025,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [1570, 656, 100, 144], \"score\": 0.999817, \"text\": \"3\"}], \"best\": {\"box\": [1570, 656, 100, 144], \"score\": 0.999817, \"text\": \"3\"}, \"filtered\": [{\"box\": [1570, 656, 100, 144], \"score\": 0.999817, \"text\": \"3\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "round",
+        "roi": [
+          160,
+          90,
+          800,
+          130
+        ],
+        "threshold": 0.7,
+        "expected": [],
+        "unique": true,
+        "only_rec": false
+      },
+      "seconds": 0.09171399999468122,
+      "result": {
+        "request_key": "round",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              29,
+              33,
+              302,
+              63
+            ],
+            "score": 0.996994,
+            "text": "000007"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              29,
+              33,
+              302,
+              63
+            ],
+            "score": 0.996994,
+            "text": "000007"
+          }
+        ],
+        "best": {
+          "box": [
+            29,
+            33,
+            302,
+            63
+          ],
+          "score": 0.996994,
+          "text": "000007"
+        },
+        "job_id": 200000026,
+        "job_status": "succeeded",
+        "reco_id": 400000026,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [29, 33, 302, 63], \"score\": 0.996994, \"text\": \"000007\"}], \"best\": {\"box\": [29, 33, 302, 63], \"score\": 0.996994, \"text\": \"000007\"}, \"filtered\": [{\"box\": [29, 33, 302, 63], \"score\": 0.996994, \"text\": \"000007\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "time",
+        "roi": [
+          1440,
+          90,
+          360,
+          130
+        ],
+        "threshold": 0.7,
+        "expected": [],
+        "unique": true,
+        "only_rec": false
+      },
+      "seconds": 0.07360860001062974,
+      "result": {
+        "request_key": "time",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              111,
+              22,
+              136,
+              83
+            ],
+            "score": 0.999986,
+            "text": "9.4"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              111,
+              22,
+              136,
+              83
+            ],
+            "score": 0.999986,
+            "text": "9.4"
+          }
+        ],
+        "best": {
+          "box": [
+            111,
+            22,
+            136,
+            83
+          ],
+          "score": 0.999986,
+          "text": "9.4"
+        },
+        "job_id": 200000027,
+        "job_status": "succeeded",
+        "reco_id": 400000027,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [111, 22, 136, 83], \"score\": 0.999986, \"text\": \"9.4\"}], \"best\": {\"box\": [111, 22, 136, 83], \"score\": 0.999986, \"text\": \"9.4\"}, \"filtered\": [{\"box\": [111, 22, 136, 83], \"score\": 0.999986, \"text\": \"9.4\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "score",
+        "roi": [
+          160,
+          1030,
+          760,
+          140
+        ],
+        "threshold": 0.7,
+        "expected": [],
+        "unique": true,
+        "only_rec": false
+      },
+      "seconds": 0.039890500003821217,
+      "result": {
+        "request_key": "score",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              17,
+              24,
+              58,
+              85
+            ],
+            "score": 0.999292,
+            "text": "0"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              17,
+              24,
+              58,
+              85
+            ],
+            "score": 0.999292,
+            "text": "0"
+          }
+        ],
+        "best": {
+          "box": [
+            17,
+            24,
+            58,
+            85
+          ],
+          "score": 0.999292,
+          "text": "0"
+        },
+        "job_id": 200000028,
+        "job_status": "succeeded",
+        "reco_id": 400000028,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [17, 24, 58, 85], \"score\": 0.999292, \"text\": \"0\"}], \"best\": {\"box\": [17, 24, 58, 85], \"score\": 0.999292, \"text\": \"0\"}, \"filtered\": [{\"box\": [17, 24, 58, 85], \"score\": 0.999292, \"text\": \"0\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "question",
+        "roi": [
+          910,
+          282,
+          100,
+          136
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.043281299993395805,
+      "result": {
+        "request_key": "question",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              136
+            ],
+            "score": 0.997584,
+            "text": "4"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              136
+            ],
+            "score": 0.997584,
+            "text": "4"
+          }
+        ],
+        "best": {
+          "box": [
+            0,
+            0,
+            100,
+            136
+          ],
+          "score": 0.997584,
+          "text": "4"
+        },
+        "job_id": 200000029,
+        "job_status": "succeeded",
+        "reco_id": 400000029,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [0, 0, 100, 136], \"score\": 0.997584, \"text\": \"4\"}], \"best\": {\"box\": [0, 0, 100, 136], \"score\": 0.997584, \"text\": \"4\"}, \"filtered\": [{\"box\": [0, 0, 100, 136], \"score\": 0.997584, \"text\": \"4\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "digit_A",
+        "roi": [
+          250,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.09665550000499934,
+      "result": {
+        "request_key": "digit_A",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.988217,
+            "text": "8"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.988217,
+            "text": "8"
+          }
+        ],
+        "best": {
+          "box": [
+            0,
+            0,
+            100,
+            144
+          ],
+          "score": 0.988217,
+          "text": "8"
+        },
+        "job_id": 200000030,
+        "job_status": "succeeded",
+        "reco_id": 400000030,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [0, 0, 100, 144], \"score\": 0.988217, \"text\": \"8\"}], \"best\": {\"box\": [0, 0, 100, 144], \"score\": 0.988217, \"text\": \"8\"}, \"filtered\": [{\"box\": [0, 0, 100, 144], \"score\": 0.988217, \"text\": \"8\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "digit_B",
+        "roi": [
+          690,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.06125610000162851,
+      "result": {
+        "request_key": "digit_B",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.999799,
+            "text": "4"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.999799,
+            "text": "4"
+          }
+        ],
+        "best": {
+          "box": [
+            0,
+            0,
+            100,
+            144
+          ],
+          "score": 0.999799,
+          "text": "4"
+        },
+        "job_id": 200000031,
+        "job_status": "succeeded",
+        "reco_id": 400000031,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [0, 0, 100, 144], \"score\": 0.999799, \"text\": \"4\"}], \"best\": {\"box\": [0, 0, 100, 144], \"score\": 0.999799, \"text\": \"4\"}, \"filtered\": [{\"box\": [0, 0, 100, 144], \"score\": 0.999799, \"text\": \"4\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "digit_C",
+        "roi": [
+          1130,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.044667499998467974,
+      "result": {
+        "request_key": "digit_C",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.998342,
+            "text": "7"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.998342,
+            "text": "7"
+          }
+        ],
+        "best": {
+          "box": [
+            0,
+            0,
+            100,
+            144
+          ],
+          "score": 0.998342,
+          "text": "7"
+        },
+        "job_id": 200000032,
+        "job_status": "succeeded",
+        "reco_id": 400000032,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [0, 0, 100, 144], \"score\": 0.998342, \"text\": \"7\"}], \"best\": {\"box\": [0, 0, 100, 144], \"score\": 0.998342, \"text\": \"7\"}, \"filtered\": [{\"box\": [0, 0, 100, 144], \"score\": 0.998342, \"text\": \"7\"}]}",
+        "diagnostic": null
+      }
+    },
+    {
+      "mode": "crop",
+      "request": {
+        "key": "digit_D",
+        "roi": [
+          1570,
+          656,
+          100,
+          144
+        ],
+        "threshold": 0,
+        "expected": [],
+        "unique": true,
+        "only_rec": true
+      },
+      "seconds": 0.02264469998772256,
+      "result": {
+        "request_key": "digit_D",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.999817,
+            "text": "3"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              0,
+              0,
+              100,
+              144
+            ],
+            "score": 0.999817,
+            "text": "3"
+          }
+        ],
+        "best": {
+          "box": [
+            0,
+            0,
+            100,
+            144
+          ],
+          "score": 0.999817,
+          "text": "3"
+        },
+        "job_id": 200000033,
+        "job_status": "succeeded",
+        "reco_id": 400000033,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [0, 0, 100, 144], \"score\": 0.999817, \"text\": \"3\"}], \"best\": {\"box\": [0, 0, 100, 144], \"score\": 0.999817, \"text\": \"3\"}, \"filtered\": [{\"box\": [0, 0, 100, 144], \"score\": 0.999817, \"text\": \"3\"}]}",
+        "diagnostic": null
+      }
+    }
+  ],
+  "size": [
+    1920,
+    1280
+  ],
+  "close": {
+    "released": true,
+    "worker_thread": 24072,
+    "destroyed": [
+      "tasker",
+      "controller",
+      "resource"
+    ],
+    "errors": [],
+    "stop_status": "succeeded"
+  }
+}

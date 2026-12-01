@@ -169,7 +169,10 @@ class NativeVision:
                     if template.width > width or template.height > height:
                         raise VisionError("template exceeds recognition ROI")
                 param = JTemplateMatch(
-                    template=[request.template], roi=roi, threshold=[request.threshold]
+                    template=[request.template],
+                    roi=roi,
+                    threshold=[request.threshold],
+                    method=request.method,
                 )
             else:
                 if not self.ocr_loaded:

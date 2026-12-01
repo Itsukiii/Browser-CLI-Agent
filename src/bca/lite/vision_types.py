@@ -32,6 +32,11 @@ class TemplateRequest:
     roi: Box | None = None
     threshold: float = 0.9
     unique: bool = True
+    method: Literal[3, 5] = 5
+
+    def __post_init__(self) -> None:
+        if type(self.method) is not int or self.method not in (3, 5):
+            raise ValueError("TemplateRequest.method must be integer 3 or 5")
 
 
 @dataclass(frozen=True)

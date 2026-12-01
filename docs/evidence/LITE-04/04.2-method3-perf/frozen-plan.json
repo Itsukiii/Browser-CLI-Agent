@@ -1,0 +1,33 @@
+{
+  "baseline": "4942595",
+  "python": "3.14.7",
+  "maa": "v5.16.1",
+  "seeds": [
+    735193,
+    846217,
+    951481
+  ],
+  "faults": {
+    "normal": "",
+    "hidden": "img.style.visibility='hidden'",
+    "duplicate-near": "clone.style.right='48px'; button.appendChild(clone)",
+    "duplicate-far": "clone.style.right='160px'; clone.style.bottom='40px';button.appendChild(clone)",
+    "duplicate-weak": "clone.style.right='90px'; clone.style.opacity='.3';button.appendChild(clone)",
+    "opacity-03": "img.style.opacity='.03'",
+    "opacity-20": "img.style.opacity='.20'",
+    "occluded": "img.style.clipPath='inset(0 40% 0 0)'",
+    "blur": "img.style.filter='blur(1px)'",
+    "selected": "quizTest.select(2,quizTest.snapshot().round)",
+    "hover": ""
+  },
+  "threshold": 0.9,
+  "method": 3,
+  "scope": "confirm only; production Quiz method5 retained pending blind gate",
+  "sha256": {
+    "src/bca/lite/quiz.py": "f9b8350ffc386115afe26a9631570ac7481d54d8d12f7ac143f807ad4d7d86e3",
+    "src/bca/lite/_native_vision.py": "1212bd5d00b3fd2d56e3ca2562f9c37749b623d8f335f6015e6c37e81faf75e8",
+    "src/bca/lite/vision_types.py": "7fabc571abb1a36967d8b66195a1ab0a3d25f0a261a52b862c074a2d47d1e830",
+    "tests/lite/quiz_method3.py": "b514d63072636db532f10157a63a66d5b388aa7b743bcb12947c362cb62875b3",
+    "docs/lite/models/ppocr-v3-en.json": "916ed4a02a368bf990c697d0442b940c0f4ff9a31be4d942a39c91d133c28fc3"
+  }
+}

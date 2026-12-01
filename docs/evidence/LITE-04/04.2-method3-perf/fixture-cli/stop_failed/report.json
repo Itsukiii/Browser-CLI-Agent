@@ -1,0 +1,18 @@
+{
+  "fault": "stop_failed",
+  "command": [
+    "D:\\Project\\BCA-lite\\.venv\\Scripts\\python.exe",
+    "-m",
+    "tests.lite.cli_fault_child",
+    "stop_failed",
+    "--config",
+    "D:\\Project\\BCA-lite\\configs\\lite.example.toml",
+    "--endpoint",
+    "http://127.0.0.1:9341",
+    "--create-fixture"
+  ],
+  "exit_code": 3,
+  "transcript": "Bound Target 4E1C808728ADC083D188B514CD7CCE5C; plugin=fixture roi=True\nhelp | ? (fresh screenshot) | click <visible-round> | stop | resume | quit; Ctrl+C/EOF exits\nbca-lite>State: MATCHED revision=123 expired=False frame=18bd06b0-6b05-45c5-b2e9-919ba3a0f382 diagnostic=none\nbca-lite>bca-lite> quit\nINJECTION stop failed; no Destroy\nINJECTION stop failed; no Destroy\nINJECTION stop failed; no Destroy\nClose: released=False errors=('injected stop failure',)\nFatal cleanup: native release unconfirmed; dependencies retained; ending process without destructor retries.\n\n\n",
+  "dependencies_not_closed_by_cli": true,
+  "test_harness_closed_owned_target": true
+}
