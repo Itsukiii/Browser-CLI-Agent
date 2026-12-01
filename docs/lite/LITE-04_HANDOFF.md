@@ -36,3 +36,8 @@
 ## 2026-11-30 主会话复核与后续裁决
 
 基于 `lite@4166f6d` 的正式审查：P0～P3诊断成果认可，04.2仍未Accepted。除DPR2性能不能稳定达到≥1Hz外，完整QuizPlugin在新确认标记重复/低对比负例分别出现3/8、7/8次错误MATCHED（没有实际点击）。原生`method=3`已知32张图仅为候选，不视为独立安全验证。批准仅confirm配置method3的独立blind，以及有界native/OCR持续性能复查；宽ROI数字模板合并与固定相位资产均不采用。04.3/04.4仍冻结。正式裁决：[LITE-04.2_ARCH_REVIEW_2026-11-30.md](LITE-04.2_ARCH_REVIEW_2026-11-30.md)。
+
+
+## 2026-12-01 confirm method3与性能交付
+
+按4942595裁决增加默认5的兼容method参数，confirm=3仅进入测试实验插件。旧32开发样本改善，但117条新Edge盲测仍有12条预设负例发布targets，153条含真实缩放样本均过期；四轮DPR2持续观察有效Hz均0。未将method3合入生产Quiz，未解锁04.3；OCR裁剪同图结果无稳定收益。详见[LITE-04.2_METHOD3_AND_PERFORMANCE_HANDOFF.md](LITE-04.2_METHOD3_AND_PERFORMANCE_HANDOFF.md)，保留全部失败，交主会话裁决。
