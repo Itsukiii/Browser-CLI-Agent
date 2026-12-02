@@ -1,8 +1,8 @@
 """Experimental R1/R2 step observations, NOT approved for input authorization.
 
-Real zoom evidence contains a duplicate-target miss and expired action plans.
-This module is deliberately not registered with the CLI/Coordinator. See the
-LITE-04.2_ACTION_VISION_HANDOFF before using these target proposals for writes.
+The scoped plan follows LITE-04.2_ACTION_SCOPE_DECISION_2026-12-02.
+This module is deliberately not registered with the public CLI/Coordinator.
+Only a separately validated, owned-page experiment may consume these proposals.
 No execution, browser access or cached values.
 """
 
@@ -16,6 +16,7 @@ from typing import Literal
 
 from .plugin import BusinessState, VisualTarget
 from .quiz import QuizPlugin, quiz_roi
+from .quiz_monitor import QuizMonitor
 from .vision_types import (
     Box,
     OCRRequest,
@@ -32,7 +33,7 @@ Step = Literal["pre_select", "post_select", "pre_confirm", "settlement", "score"
 class QuizActionSnapshot:
     step: Step
     round_mark: str | None
-    score: int
+    score: int | None
     question: int | None = None
     options: tuple[int, ...] = ()
     selected: str | None = None
@@ -68,42 +69,34 @@ class QuizActionVision:
     def plan_step(self, step: Step, image_size: tuple[int, int]) -> tuple[RecognitionRequest, ...]:
         prefix = _prefix(step)
         original = self.plugin.plan(image_size)
-        keys = {"score"}
+        keys = {"score"} if step in ("pre_confirm", "settlement", "score") else set()
         if step != "score":
             keys.add("round")
-        if step in ("pre_select", "settlement"):
+        if step == "settlement":
             keys.add("question")
             keys.update(f"question_tpl_{n}" for n in range(10))
-        if step == "pre_select":
-            keys.update(f"digit_{letter}" for letter in "ABCD")
-            keys.update(f"digit_{letter}_tpl_{n}" for letter in "ABCD" for n in range(10))
         if step in ("pre_select", "post_select", "pre_confirm"):
             keys.update(
                 f"{letter}_{style}" for letter in "ABCD" for style in ("neutral", "selected")
             )
         requests = [replace(r, key=prefix + r.key) for r in original if r.key in keys]
+        if step == "pre_select":
+            requests.extend(
+                replace(r, key=prefix + "digits:" + r.key)
+                for r in QuizMonitor().plan_monitor(image_size)
+            )
         if step == "pre_confirm":
             size = round(32 * min(image_size[0] / 960, image_size[1] / 640))
-            # Search the whole board so a second target cannot hide outside the normal button ROI.
+            # The owned-page contract scopes uniqueness to the legal button, not the screen.
             requests.extend(
                 TemplateRequest(
                     prefix + name,
                     f"confirm-{name}-{size}.png",
-                    quiz_roi(image_size, (0, 0, 960, 640)),
-                    threshold=0.9,
-                    method=5,
-                )
-                for name in ("id", "ready")
-            )
-            requests.extend(
-                TemplateRequest(
-                    prefix + name + "_guard",
-                    f"confirm-{name}-{size}.png",
-                    quiz_roi(image_size, box),
+                    quiz_roi(image_size, (610, 510, 260, 90)),
                     threshold=0.9,
                     method=3,
                 )
-                for name, box in (("id", (624, 554, 68, 36)), ("ready", (788, 554, 68, 36)))
+                for name in ("id", "ready")
             )
         return tuple(requests)
 
@@ -196,10 +189,12 @@ class QuizActionVision:
             return winner
 
         try:
-            score_text = text("score")
-            if not re.fullmatch(r"-?(0|[1-9][0-9]*)", score_text):
-                raise ValueError("invalid_score")
-            score = int(score_text)
+            score = None
+            if "score" in results:
+                score_text = text("score")
+                if not re.fullmatch(r"-?(0|[1-9][0-9]*)", score_text):
+                    raise ValueError("invalid_score")
+                score = int(score_text)
             mark = text("round") if step != "score" else None
             if mark is not None and (not re.fullmatch(r"[0-9]{6,}", mark) or int(mark) <= 0):
                 raise ValueError("invalid_round")
@@ -211,10 +206,29 @@ class QuizActionVision:
                 expected_round is None or expected_selected not in tuple("ABCD")
             ):
                 raise ValueError("missing_step_expectation")
-            question = digit("question") if step in ("pre_select", "settlement") else None
-            options = (
-                tuple(digit(f"digit_{letter}") for letter in "ABCD") if step == "pre_select" else ()
-            )
+            question = digit("question") if step == "settlement" else None
+            options: tuple[int, ...] = ()
+            if step == "pre_select":
+                # Reuse only R0's pure decoder and rules on THIS action screenshot.
+                # Action keys are distinct; no monitor result/source is accepted as input.
+                digit_prefix = prefix + "digits:"
+                decoded = QuizMonitor().observe_monitor(
+                    RecognitionBatch(
+                        capture=batch.capture,
+                        results=tuple(
+                            replace(r, request_key=r.request_key.removeprefix(digit_prefix))
+                            for r in batch.results
+                            if r.request_key.startswith(digit_prefix)
+                        ),
+                        completed_at=batch.completed_at,
+                        source_current=batch.source_current,
+                        expired=batch.expired,
+                    ),
+                    now=now,
+                )
+                if decoded.snapshot is None:
+                    return fail(decoded.diagnostic or "unproven_action_digits", decoded.status)
+                question, options = decoded.snapshot.question, decoded.snapshot.options
             if options and (len(set(options)) != 4 or options.count(question) != 1):
                 raise ValueError("inconsistent_options")
             selected = []
@@ -242,21 +256,13 @@ class QuizActionVision:
             if step == "pre_confirm":
                 for key, box in (("id", (624, 554, 68, 36)), ("ready", (788, 554, 68, 36))):
                     result = results[key]
-                    guard = results[key + "_guard"]
-                    if (
-                        guard.status != RecognitionStatus.MATCHED
-                        or result.status != RecognitionStatus.MATCHED
-                        or not _inside(result.candidates[0].box, quiz_roi(size, box))
+                    if result.status != RecognitionStatus.MATCHED or not _inside(
+                        result.candidates[0].box, quiz_roi(size, box)
                     ):
                         raise ValueError("confirm_identity_activation_or_geometry")
-                    if any(
-                        abs(a - b) > 2
-                        for a, b in zip(
-                            result.candidates[0].box, guard.candidates[0].box, strict=True
-                        )
-                    ):
-                        raise ValueError("confirm_guard_geometry_disagreement")
                 targets.append(VisualTarget("confirm", prefix + "id"))
+            if (time.monotonic() if now is None else now) > deadline:
+                return fail("stale_action_frame", RecognitionStatus.NOT_FOUND)
             snapshot = QuizActionSnapshot(step, mark, score, question, options, selection)
             payload = (step, mark, score, question, options, selection)
             state = BusinessState(RecognitionStatus.MATCHED, payload, payload, mark, tuple(targets))

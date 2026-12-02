@@ -42,3 +42,11 @@ This replaces the old confirm neutral marker; the historical full67 QuizPlugin
 is not the new page's action plan. QuizActionVision is experimental and remains
 unregistered: real zoom duplicate misses and >2s action latency block acceptance.
 See LITE-04.2_ACTION_VISION_HANDOFF.md. Do not authorize writes from this experiment.
+
+The 2026-12-02 ACTION_SCOPE_DECISION now permits uniqueness inside the legal
+confirm button ROI, and same-new-frame R0 digit decoding for pre_select.
+Streamlined plans use 59/9/12 requests for pre_select/post_select/pre_confirm;
+the first two have no score reading. The score baseline is read at pre_confirm.
+See LITE-04.2_ACTION_STREAMLINING_HANDOFF.md for the actual size-dependent timing
+gate. A passing scoped visual gate is required before any owned-page click probe;
+the public Quiz CLI remains unregistered. Historical off-ROI xfail is preserved.

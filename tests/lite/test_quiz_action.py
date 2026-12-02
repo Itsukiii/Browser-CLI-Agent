@@ -29,6 +29,9 @@ def sample(tmp_path, step="pre_confirm"):
         x, y, _, _ = request.roi
         box = (x + 1, y + 1, 10, 10)
         hit = True
+        if ":digits:" in request.key:
+            field, number = request.key.split(":")[-2:]
+            hit = texts["question" if field == "question" else "digit_" + field] == number
         if "_tpl_" in key:
             field, digit = key.split("_tpl_")
             hit = texts[field] == digit
@@ -66,9 +69,9 @@ def sample(tmp_path, step="pre_confirm"):
 @pytest.mark.parametrize(
     "step,count,targets",
     [
-        ("pre_select", 65, 4),
-        ("post_select", 10, 0),
-        ("pre_confirm", 14, 1),
+        ("pre_select", 59, 4),
+        ("post_select", 9, 0),
+        ("pre_confirm", 12, 1),
         ("settlement", 13, 0),
         ("score", 1, 0),
     ],
@@ -84,7 +87,8 @@ def test_step_plan(tmp_path, step, count, targets):
         now=11,
     )
     assert result.state.status == S.MATCHED
-    assert result.snapshot.score == -20 and len(result.state.targets) == targets
+    assert result.snapshot.score == (None if step in ("pre_select", "post_select") else -20)
+    assert len(result.state.targets) == targets
     assert all(t.request_key.startswith(f"quiz.action.v1:{step}:") for t in result.state.targets)
 
 
@@ -104,7 +108,7 @@ def test_step_plan(tmp_path, step, count, targets):
         "duplicate",
         "misplaced",
         "disabled",
-        "guard_disagreement",
+        "geometry_drift",
         "nan",
         "wrong_algorithm",
         "missing_candidate",
@@ -141,10 +145,10 @@ def test_confirmation_rejects(tmp_path, fault):
     elif fault == "misplaced":
         rows[index] = replace(result, candidates=(Candidate((400, 400, 64, 32), 0.99),))
     elif fault == "disabled":
-        j = next(i for i, r in enumerate(rows) if r.request_key.endswith(":ready_guard"))
+        j = next(i for i, r in enumerate(rows) if r.request_key.endswith(":ready"))
         rows[j] = replace(rows[j], status=S.NOT_FOUND, candidates=())
-    elif fault == "guard_disagreement":
-        rows[index] = replace(result, candidates=(Candidate((629, 556, 60, 32), 0.99),))
+    elif fault == "geometry_drift":
+        rows[index] = replace(result, candidates=(Candidate((636, 556, 64, 32), 0.99),))
     elif fault == "nan":
         rows[index] = replace(
             result, candidates=(Candidate(result.candidates[0].box, float("nan")),)
@@ -158,11 +162,11 @@ def test_confirmation_rejects(tmp_path, fault):
     assert observed.snapshot is None and not observed.state.targets
 
 
-def test_action_digit_conflict_not_highest_score(tmp_path):
+def test_action_digit_competition_not_highest_score(tmp_path):
     action, batch = sample(tmp_path, "pre_select")
     rows = list(batch.results)
-    i = next(i for i, r in enumerate(rows) if r.request_key.endswith(":question"))
-    rows[i] = replace(rows[i], candidates=(replace(rows[i].candidates[0], text="7"),))
+    i = next(i for i, r in enumerate(rows) if r.request_key.endswith(":question:7"))
+    rows[i] = replace(rows[i], status=S.MATCHED, candidates=(Candidate((456, 142, 10, 10), 0.99),))
     batch.results = tuple(rows)
     result = action.observe_step("pre_select", batch, now=11)
     assert result.snapshot is None and not result.state.targets
@@ -185,3 +189,60 @@ def test_known_real_zoom_duplicate_must_reject(tmp_path):
         "pre_confirm", batch, expected_round="000123", expected_selected="B", now=11
     )
     assert not result.state.targets
+
+
+def test_scoped_plan_and_no_fabricated_score(tmp_path):
+    action, batch = sample(tmp_path, "pre_select")
+    plan = action.plan_step("pre_select", (960, 640))
+    assert [r.key.split(":")[-1] for r in plan if isinstance(r, OCRRequest)] == ["round"]
+    result = action.observe_step("pre_select", batch, now=11)
+    assert result.snapshot.question == 3 and result.snapshot.options == (1, 3, 7, 9)
+    assert result.snapshot.score is None
+    confirm = action.plan_step("pre_confirm", (960, 640))
+    assert all(r.roi == (610, 510, 260, 90) for r in confirm if r.key.endswith((":id", ":ready")))
+
+
+def test_monitor_batch_cannot_be_action_authority(tmp_path):
+    action, batch = sample(tmp_path, "pre_select")
+    batch.results = tuple(
+        replace(r, request_key=r.request_key.split(":digits:")[-1])
+        for r in batch.results
+        if ":digits:" in r.request_key
+    )
+    observed = action.observe_step("pre_select", batch, now=11)
+    assert observed.state.status == S.ERROR and not observed.state.targets
+
+
+def test_action_rival_margin_preserves_r0_rule(tmp_path):
+    action, batch = sample(tmp_path, "pre_select")
+    rows = list(batch.results)
+    i = next(i for i, r in enumerate(rows) if r.request_key.endswith(":question:7"))
+    rows[i] = replace(rows[i], all_candidates=(Candidate((456, 142, 10, 10), 0.86),))
+    batch.results = tuple(rows)
+    observed = action.observe_step("pre_select", batch, now=11)
+    assert observed.snapshot is None and not observed.state.targets
+
+
+def test_off_roi_duplicate_is_not_a_scoped_target(tmp_path):
+    action, batch = sample(tmp_path)
+    rows = list(batch.results)
+    i = next(i for i, r in enumerate(rows) if r.request_key.endswith(":id"))
+    rows[i] = replace(
+        rows[i], all_candidates=(*rows[i].candidates, Candidate((618, 287, 64, 32), 0.87))
+    )
+    batch.results = tuple(rows)
+    observed = action.observe_step(
+        "pre_confirm", batch, expected_round="000123", expected_selected="B", now=11
+    )
+    assert observed.state.status == S.MATCHED
+    assert observed.state.targets[0].request_key.endswith(":id")
+
+
+def test_parsing_cannot_extend_source_deadline(tmp_path, monkeypatch):
+    action, batch = sample(tmp_path)
+    times = iter((11, 12.01))
+    monkeypatch.setattr("bca.lite.quiz_action.time.monotonic", lambda: next(times))
+    observed = action.observe_step(
+        "pre_confirm", batch, expected_round="000123", expected_selected="B"
+    )
+    assert observed.state.diagnostic == "stale_action_frame" and not observed.state.targets
