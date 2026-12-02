@@ -1,5 +1,7 @@
 # LITE-04 阶段进度（未完成，非最终验收）
 
+> 2026-12-02 Action精简交付：按`f62543c`裁决完成59/9/12请求计划，源码/证据`cfe0156`。DPR2 raw/nonraw等80帧小矩阵通过；80%真实缩放raw在2873×2454图像下仍超龄，故未启动受限Quiz点击。见[LITE-04.2_ACTION_STREAMLINING_HANDOFF.md](LITE-04.2_ACTION_STREAMLINING_HANDOFF.md)。旧xfail保留，整体验收仍待主会话。
+
 按主会话正式方案实施，已同步lite@5547468；全部变更仅在lite。
 
 - 04.1实现、原始证据与报告已提交 `21ea28b`，见LITE-04.1_HANDOFF.md。
