@@ -13,6 +13,8 @@
 
 > **2026-12-02 R0 验收：** 只读QuizMonitor独立180/180、真实缩放60/60、14轮≥60s持续有效Hz均≥1（最低1.383）。低对比数字若实际读数唯一、正确，可以只读MATCHED；此前opacity=.03必拒绝只是超出R0业务需求的额外测试假设。**R0 Accepted，R1/R2放行；04.2整阶段/04.3仍未放行。** 见 [`LITE-04.2_R0_ACCEPTANCE_2026-12-02.md`](LITE-04.2_R0_ACCEPTANCE_2026-12-02.md)。
 
+> **2026-12-02 R1/R2范围裁决：** 当前Action真实缩放出现两个合法按钮区域外的重复标记、DPR2 raw pre_select/pre_confirm超2秒。对固定自有Quiz页面，批准目标唯一性按**合法按钮ROI/可点击性**而非整页绝对图标唯一收敛（ROI内重复/遮挡依旧拒绝），优先移除pre_select冗余OCR/score并缩小pre_confirm整页匹配；保留每步真实新截图、2秒授权、round和native+CDP确认。安全/性能小矩阵通过后允许隔离Quiz有限真实点击实验，不宣布04.3正式验收。详见 [`LITE-04.2_ACTION_SCOPE_DECISION_2026-12-02.md`](./LITE-04.2_ACTION_SCOPE_DECISION_2026-12-02.md)。
+
 ## 1. 一句话方案和不变约束
 
 复用 BCA-lite 已验收的 Browser/CDP、`ObservationRef`、`MaaVisionFacade`、`BusinessPlugin`、`ObservationCoordinator` 和 `prompt_toolkit` CLI；引入一个**可见回合编号的自制 Quiz 页面**、`QuizPlugin`、最小 `LockedVisualPort`（一次占有协调门跨多个独立观察及单次点击）和 `QuizAnswerFlow`（仅 Quiz 业务步骤）。插件仍纯视觉数据，不读取 DOM。页内隐藏 round id 仅供页面自我保护及测试 oracle。
