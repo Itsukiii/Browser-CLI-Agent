@@ -11,6 +11,8 @@
 
 > **2026-12-01 分层观察修订：** 原始总交接§9.2要求≥1Hz有效读取题目+四选项，分数按需；原67请求全字段每帧方案过重。批准只读 `QuizMonitorSnapshot` 与严格 `QuizActionSnapshot` 分离，轻量监控不得发布targets/interaction_revision，动作各步必须重新观察可见round、位置与结算；确认按钮改用人类可见激活态+独立视觉守卫，先验证再落生产。详情见 [`LITE-04.2_LAYERED_VISION_DECISION_2026-12-01.md`](LITE-04.2_LAYERED_VISION_DECISION_2026-12-01.md)。04.2仍未Accepted，04.3继续冻结。
 
+> **2026-12-02 R0 验收：** 只读QuizMonitor独立180/180、真实缩放60/60、14轮≥60s持续有效Hz均≥1（最低1.383）。低对比数字若实际读数唯一、正确，可以只读MATCHED；此前opacity=.03必拒绝只是超出R0业务需求的额外测试假设。**R0 Accepted，R1/R2放行；04.2整阶段/04.3仍未放行。** 见 [`LITE-04.2_R0_ACCEPTANCE_2026-12-02.md`](LITE-04.2_R0_ACCEPTANCE_2026-12-02.md)。
+
 ## 1. 一句话方案和不变约束
 
 复用 BCA-lite 已验收的 Browser/CDP、`ObservationRef`、`MaaVisionFacade`、`BusinessPlugin`、`ObservationCoordinator` 和 `prompt_toolkit` CLI；引入一个**可见回合编号的自制 Quiz 页面**、`QuizPlugin`、最小 `LockedVisualPort`（一次占有协调门跨多个独立观察及单次点击）和 `QuizAnswerFlow`（仅 Quiz 业务步骤）。插件仍纯视觉数据，不读取 DOM。页内隐藏 round id 仅供页面自我保护及测试 oracle。
