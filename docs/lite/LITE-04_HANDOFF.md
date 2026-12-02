@@ -47,3 +47,8 @@
 审查`lite@aa24e50`：117新Edge样本的method3仅confirm实验出现12条负例发布targets、全部expired；四轮DPR2实测0Hz、OCR耗时占Native约64%～65%；旧模板匹配方法与裁剪均无可验收收益。接口兼容字段可保留，但正式Quiz不能合入method3。
 
 主会话重新核对总纲§9.2后批准**Quiz Monitor（每秒读题目与A/B/C/D，不可授权）/ Quiz Action（按需新截图读round、选中态、确认守卫、score及结算）分层**；采用可见激活态与独立视觉依据强化确认按钮，先R0监控可行性验证、再R1/R2受控视觉证明。04.2/04.3状态不变，严禁以轻量Monitor替代写操作强观察。详见[`LITE-04.2_LAYERED_VISION_DECISION_2026-12-01.md`](LITE-04.2_LAYERED_VISION_DECISION_2026-12-01.md)。
+
+
+## 2026-12-02 R0监控可行性交付
+
+独立模板读五数字180/180、真实缩放60/60，零错误数字MATCHED；14轮持续监控最低1.383Hz，DPR2独立进程复测。低对比仍正确读出，未满足实验预设必须拒绝断言，保留失败交主会话明确只读契约；未进入R1/R2或04.3。详见LITE-04.2_MONITOR_FEASIBILITY_HANDOFF.md及04.2-monitor-feasibility原始证据。
