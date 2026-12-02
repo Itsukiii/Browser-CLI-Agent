@@ -1,5 +1,7 @@
 # LITE-04.2 部分实现与 OCR 阻断交接
 
+> 2026-12-02 R1/R2 后续实验：R0 已正式 Accepted；Action 仍发现真实缩放重复按钮漏拒绝及两秒超龄，停止继续参数试探，04.3保持冻结。最新源码/原始证据 `1112924`，详见 [LITE-04.2_ACTION_VISION_HANDOFF.md](LITE-04.2_ACTION_VISION_HANDOFF.md)。下文为保留的历史报告。
+
 日期2026-11-27。**未完成、未Accepted，提交供架构审查与裁决。**
 页面基线21ea28b；本报告对应的实现提交可用 `git log --oneline -- docs/lite/LITE-04.2_HANDOFF.md` 查询。
 
