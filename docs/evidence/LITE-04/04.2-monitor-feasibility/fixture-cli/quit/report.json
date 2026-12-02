@@ -1,0 +1,28 @@
+{
+  "command": [
+    "D:\\Project\\BCA-lite\\.venv\\Scripts\\python.exe",
+    "-m",
+    "bca.lite",
+    "--config",
+    "D:\\Project\\BCA-lite\\configs\\lite.example.toml",
+    "--endpoint",
+    "http://127.0.0.1:9341",
+    "--create-fixture"
+  ],
+  "ending": "quit",
+  "start": 1796181705.2369382,
+  "stimuli": [],
+  "target": "8D6040D19D9034A7191E576F3A163392",
+  "dom": [
+    {
+      "id": "button",
+      "x": 107,
+      "y": 81,
+      "round": "456"
+    }
+  ],
+  "exit_code": 0,
+  "transcript": "Bound Target 8D6040D19D9034A7191E576F3A163392; plugin=fixture roi=True\nhelp | ? (fresh screenshot) | click <visible-round> | stop | resume | quit; Ctrl+C/EOF exits\nbca-lite>State: MATCHED revision=123 expired=False frame=0a9b386a-7d8e-4ef3-a5d6-bff2e78d1d85 diagnostic=none\nbca-lite>bca-lite> ?\nbca-lite>Result: read MATCHED revision=123 expired=False frame=18f0fa7c-245c-41a2-b995-51284159b70a diagnostic=none\nbca-lite>bca-lite> click 45State: MATCHED revision=456 expired=False frame=1739cbf3-a7a9-4f1e-a719-20514a14e230 diagnostic=none\nbca-lite> click 456\nbca-lite>Result: confirmed MATCHED revision=457 expired=False frame=79daeb12-3302-4a04-b09a-a8e405099678 diagnostic=none\nState: MATCHED revision=457 expired=False frame=79daeb12-3302-4a04-b09a-a8e405099678 diagnostic=none\nbca-lite>bca-lite> click 456\nbca-lite>Rejected: VisionError: intent expired, revision changed or observation invalid\nbca-lite>bca-lite> stop\nStopped; resources retained. Use resume.\nbca-lite>bca-lite> stop\nStopped; resources retained. Use resume.\nbca-lite>bca-lite> resume\nObservation resumed.\nbca-lite>State: NOT_FOUND revision=457 expired=False frame=e01cb092-a47c-4621-a32b-5c2c7c71261a diagnostic=none\nbca-lite>State: AMBIGUOUS revision=457 expired=False frame=4bf89773-b986-4391-94ea-854297e4bc83 diagnostic=none\nbca-lite>State: MATCHED revision=457 expired=False frame=ddf979c4-b76f-4601-9712-1f558f34caf6 diagnostic=none\nbca-lite>bca-lite> \u4e2d\u6587\u975e\u6cd5\u547d\u4ee4\nRejected: ValueError: expected '?' or 'click <visible-round>'\nbca-lite> xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nRejected: command exceeds 1024 characters.\nbca-lite>bca-lite> ?\nbca-lite> ?\nBusy: command rejected, not queued; submit again after result.\nbca-lite> ?\nBusy: command rejected, not queued; submit again after result.\nbca-lite>Result: read MATCHED revision=457 expired=False frame=cd7d32fb-b94f-418b-a0c9-d32c52530cc2 diagnostic=none\nbca-lite>bca-lite> quit\nClose: released=True errors=()\nCDP closed: pending=0 reader=False\n",
+  "original_preserved": true,
+  "end": 1796181714.0363615
+}

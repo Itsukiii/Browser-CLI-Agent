@@ -1,0 +1,28 @@
+{
+  "command": [
+    "D:\\Project\\BCA-lite\\.venv\\Scripts\\python.exe",
+    "-m",
+    "bca.lite",
+    "--config",
+    "D:\\Project\\BCA-lite\\configs\\lite.example.toml",
+    "--endpoint",
+    "http://127.0.0.1:9341",
+    "--create-fixture"
+  ],
+  "ending": "target_lost",
+  "start": 1796181722.1071925,
+  "stimuli": [],
+  "target": "21F08E64FDC7C8D787F3F481A8D80142",
+  "dom": [
+    {
+      "id": "button",
+      "x": 107,
+      "y": 81,
+      "round": "456"
+    }
+  ],
+  "exit_code": 0,
+  "transcript": "Bound Target 21F08E64FDC7C8D787F3F481A8D80142; plugin=fixture roi=True\nhelp | ? (fresh screenshot) | click <visible-round> | stop | resume | quit; Ctrl+C/EOF exits\nbca-lite>State: MATCHED revision=123 expired=False frame=51d9f088-fedd-4198-a333-7daf28920c06 diagnostic=none\nbca-lite>bca-lite> ?\nbca-lite>Result: read MATCHED revision=123 expired=False frame=ebef11d3-c308-442e-b187-4f7683d2b351 diagnostic=none\nbca-lite>bca-lite> click 45State: MATCHED revision=456 expired=False frame=1b05288e-1a4c-4c23-aef7-b754336c7ccc diagnostic=none\nbca-lite> click 456\nbca-lite>Result: confirmed MATCHED revision=457 expired=False frame=23e07448-f913-4453-b160-b2f630c49796 diagnostic=none\nbca-lite>State: MATCHED revision=457 expired=False frame=23e07448-f913-4453-b160-b2f630c49796 diagnostic=none\nbca-lite>State: ERROR revision=None expired=True frame=none diagnostic=VisionError\nTarget/transport lost or session retired; no reconnect/replay.\nbca-lite>bca-lite> click 457\nbca-lite>Rejected: VisionError: coordinator is stopped, closed or retired\nbca-lite>bca-lite> quit\nClose: released=True errors=()\nCDP closed: pending=0 reader=False\n",
+  "original_preserved": true,
+  "end": 1796181726.1569715
+}
