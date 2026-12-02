@@ -1,0 +1,147 @@
+{
+  "row": {
+    "index": 58,
+    "dpr": 1.5,
+    "raw": true,
+    "step": "score",
+    "label": "score_12345",
+    "negative": false,
+    "elapsed": 0.37762520000251243,
+    "native_times": [
+      {
+        "key": "quiz.action.v1:score:score",
+        "seconds": 0.20573919999878854
+      }
+    ],
+    "result": {
+      "step": "score",
+      "state": {
+        "status": "MATCHED",
+        "payload": [
+          "score",
+          null,
+          12345,
+          null,
+          [],
+          null
+        ],
+        "signature": [
+          "score",
+          null,
+          12345,
+          null,
+          [],
+          null
+        ],
+        "interaction_revision": null,
+        "targets": [],
+        "diagnostic": null
+      },
+      "snapshot": {
+        "step": "score",
+        "round_mark": null,
+        "score": 12345,
+        "question": null,
+        "options": [],
+        "selected": null
+      },
+      "frame_id": "712588be-8b02-425c-ae8f-95d2bf8c2189",
+      "valid_until": 42286.0196236
+    },
+    "expected": {
+      "round": "000001",
+      "question": 7,
+      "options": [
+        6,
+        7,
+        8,
+        1
+      ],
+      "score": "0",
+      "selected": 1,
+      "selectedRound": "000001",
+      "submitted": false,
+      "started": 0,
+      "timeLeft": 10
+    },
+    "oracle": {
+      "round": "000001",
+      "question": 7,
+      "options": [
+        6,
+        7,
+        8,
+        1
+      ],
+      "score": "12345",
+      "selected": 1,
+      "selectedRound": "000001",
+      "submitted": false,
+      "started": 0,
+      "timeLeft": 10
+    },
+    "correct": true,
+    "passed": true
+  },
+  "batch": {
+    "frame_id": "712588be-8b02-425c-ae8f-95d2bf8c2189",
+    "binding": [
+      "14926195ED7321D47C88072236697421",
+      "B0DD863CDF60020F9BD558A6CF1C1F1B",
+      2
+    ],
+    "size": [
+      1440,
+      960
+    ],
+    "source_current": true,
+    "expired": false,
+    "results": [
+      {
+        "request_key": "quiz.action.v1:score:score",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              141,
+              794,
+              191,
+              54
+            ],
+            "score": 0.999732,
+            "text": "12345"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              141,
+              794,
+              191,
+              54
+            ],
+            "score": 0.999732,
+            "text": "12345"
+          }
+        ],
+        "best": {
+          "box": [
+            141,
+            794,
+            191,
+            54
+          ],
+          "score": 0.999732,
+          "text": "12345"
+        },
+        "job_id": 200001077,
+        "job_status": "succeeded",
+        "reco_id": 400001075,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [141, 794, 191, 54], \"score\": 0.999732, \"text\": \"12345\"}], \"best\": {\"box\": [141, 794, 191, 54], \"score\": 0.999732, \"text\": \"12345\"}, \"filtered\": [{\"box\": [141, 794, 191, 54], \"score\": 0.999732, \"text\": \"12345\"}]}",
+        "diagnostic": null
+      }
+    ]
+  }
+}

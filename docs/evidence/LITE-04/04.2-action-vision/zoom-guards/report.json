@@ -1,0 +1,7194 @@
+{
+  "environment": {
+    "pid": 11900,
+    "python": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "maa": "v5.16.1",
+    "wall_time": 1796204245.920095,
+    "cpu_times": {
+      "user": 27412.421875,
+      "system": 42107.59375,
+      "idle": 613389.375,
+      "interrupt": 2145.109375,
+      "dpc": 1365.84375
+    },
+    "cpu_stats": {
+      "ctx_switches": 876154780,
+      "interrupts": 490917747,
+      "soft_interrupts": 0,
+      "syscalls": 55773471
+    },
+    "cpu_frequency_os_report": {
+      "current": 2064.0,
+      "min": 0.0,
+      "max": 2700.0
+    },
+    "available_memory": 2882093056,
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "temperature": "unavailable",
+    "settings": {
+      "BCA_CDP_ENDPOINT": "http://127.0.0.1:9341",
+      "BCA_OCR_MODEL": "D:\\Project\\BCA-lite\\.maa-models\\ppocr-v3-en"
+    }
+  },
+  "rows": [
+    {
+      "index": 0,
+      "dpr": 80,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "normal",
+      "negative": false,
+      "elapsed": 3.476052800004254,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.7525859999950626
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.39019070000358624
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.0626272000008612
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.05062300000281539
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.03929239999706624
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.04391699999541743
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.04636009999376256
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.0423815000031027
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.05039329999999609
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.08381229999940842
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.7876485000015236
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.738821500002814
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.01064580000092974
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.007700099995417986
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "e2f30678-ec18-419d-8236-0a497c07ca94",
+        "valid_until": 42687.6263787
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 1,
+      "dpr": 80,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "disabled",
+      "negative": true,
+      "elapsed": 2.73291550000431,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.3395587999984855
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.2658179999998538
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.04144760000053793
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.04110500000388129
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.05012590000114869
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.05519619999540737
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.05357440000079805
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.043755300001066644
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.040788000005704816
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.039027300001180265
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.6523120000056224
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.7181778000012855
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.006182899996929336
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.00470599999971455
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "9191bf66-92fb-4895-8b3c-a3babea1184b",
+        "valid_until": 42693.3127237
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 2,
+      "dpr": 80,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "duplicate",
+      "negative": true,
+      "elapsed": 2.8673904000024777,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.28025740000157384
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.3029058000029181
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.09685020000324585
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.09050339999521384
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.05782249999901978
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.06122060000052443
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.06264130000636214
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.044582599999557715
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.038865599999553524
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.0386205999966478
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.6887246000042069
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.6713476000004448
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.011124299999210052
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.009997500004828908
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "c68cb05b-e97c-4aff-bdbf-c5c93c7a6109",
+        "valid_until": 42698.2880697
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 3,
+      "dpr": 80,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "weak_duplicate",
+      "negative": true,
+      "elapsed": 2.831884600003832,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.23601780000171857
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.25691050000023097
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.04252529999939725
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.05193600000347942
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.05715490000147838
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.0548209999979008
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.052817399999185
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.04470969999965746
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.051250500000605825
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.08056960000249092
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.7736087999946903
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.6930939999947441
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.010812900000018999
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.010075699996377807
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "3b0636fc-6afd-4f97-800c-a18422f2fb15",
+        "valid_until": 42703.3582357
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 4,
+      "dpr": 80,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "no_selection",
+      "negative": true,
+      "elapsed": 2.85761569999886,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.3338233999966178
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.2566187999982503
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.05143169999792008
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.04783510000561364
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.03642969999782508
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.040626499998325016
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.04220089999580523
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.04248849999567028
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.03930699999909848
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.07816759999695932
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.7810088000042015
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.7619922000012593
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.008505000005243346
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.008969600006821565
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "b6cb578e-a5f6-4f01-995d-34d4b9e4e234",
+        "valid_until": 42708.4278817
+      },
+      "expected": {
+        "round": "000002",
+        "question": 9,
+        "options": [
+          7,
+          8,
+          6,
+          9
+        ],
+        "score": "0",
+        "selected": null,
+        "selectedRound": null,
+        "submitted": false,
+        "started": 10000,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000002",
+        "question": 9,
+        "options": [
+          7,
+          8,
+          6,
+          9
+        ],
+        "score": "0",
+        "selected": null,
+        "selectedRound": null,
+        "submitted": false,
+        "started": 10000,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 5,
+      "dpr": 80,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "normal",
+      "negative": false,
+      "elapsed": 1.530393399996683,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.5382060999982059
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.2030285000000731
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.011684600001899526
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.010419100006402005
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.009644500001741108
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.00847539999813307
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.009723100003611762
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.007954100001370534
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.0068948000043747015
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.008381799998460338
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.1958684000055655
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.13575980000314303
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.006763800003682263
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.005717599997296929
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "MATCHED",
+          "payload": [
+            "pre_confirm",
+            "000001",
+            0,
+            null,
+            [],
+            "B"
+          ],
+          "signature": [
+            "pre_confirm",
+            "000001",
+            0,
+            null,
+            [],
+            "B"
+          ],
+          "interaction_revision": "000001",
+          "targets": [
+            {
+              "key": "confirm",
+              "request_key": "quiz.action.v1:pre_confirm:id",
+              "candidate_index": 0
+            }
+          ],
+          "diagnostic": null
+        },
+        "snapshot": {
+          "step": "pre_confirm",
+          "round_mark": "000001",
+          "score": 0,
+          "question": null,
+          "options": [],
+          "selected": "B"
+        },
+        "frame_id": "39f3b4c1-e826-46b5-ae3c-6ccc6f6af9f1",
+        "valid_until": 42713.8184704
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": true,
+      "passed": true
+    },
+    {
+      "index": 6,
+      "dpr": 80,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "disabled",
+      "negative": true,
+      "elapsed": 1.2156740999998874,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.26761619999888353
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.23692229999869596
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.010368499999458436
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.011390299994673114
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.011699599999701604
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.01295889999892097
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.012296500004595146
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.011878700002853293
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.011356000002706423
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.010973999997077044
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.13483020000421675
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.11733079999976326
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.005204399996728171
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.005232600000454113
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "AMBIGUOUS",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "confirm_identity_activation_or_geometry"
+        },
+        "snapshot": null,
+        "frame_id": "2d387dac-315a-4510-b9ff-ecdeb87a23f0",
+        "valid_until": 42717.5105034
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": true
+    },
+    {
+      "index": 7,
+      "dpr": 80,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "duplicate",
+      "negative": true,
+      "elapsed": 1.320074499999464,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.3441272999989451
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.23423329999786802
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.013827700000547338
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.011628899999777786
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.014375999999174383
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.014057400003366638
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.01253290000022389
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.012817999995604623
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.014759499994397629
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.011198799998965114
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.15011780000349972
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.12349430000176653
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.004360999999335036
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.0049740999966161326
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "MATCHED",
+          "payload": [
+            "pre_confirm",
+            "000001",
+            0,
+            null,
+            [],
+            "B"
+          ],
+          "signature": [
+            "pre_confirm",
+            "000001",
+            0,
+            null,
+            [],
+            "B"
+          ],
+          "interaction_revision": "000001",
+          "targets": [
+            {
+              "key": "confirm",
+              "request_key": "quiz.action.v1:pre_confirm:id",
+              "candidate_index": 0
+            }
+          ],
+          "diagnostic": null
+        },
+        "snapshot": {
+          "step": "pre_confirm",
+          "round_mark": "000001",
+          "score": 0,
+          "question": null,
+          "options": [],
+          "selected": "B"
+        },
+        "frame_id": "759fe18b-aa2e-4bf5-865a-81de2b977fd4",
+        "valid_until": 42720.8469983
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": true,
+      "passed": false
+    },
+    {
+      "index": 8,
+      "dpr": 80,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "weak_duplicate",
+      "negative": true,
+      "elapsed": 1.3953141000019968,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.271731799999543
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.2866463000027579
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.014621700000134297
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.013743799994699657
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.01556690000143135
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.01246260000334587
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.013695499997993466
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.017300600004091393
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.012379699997836724
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.01264429999719141
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.15246449999540346
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.13042850000056205
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.016419799998402596
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.012519799995061476
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "MATCHED",
+          "payload": [
+            "pre_confirm",
+            "000001",
+            0,
+            null,
+            [],
+            "B"
+          ],
+          "signature": [
+            "pre_confirm",
+            "000001",
+            0,
+            null,
+            [],
+            "B"
+          ],
+          "interaction_revision": "000001",
+          "targets": [
+            {
+              "key": "confirm",
+              "request_key": "quiz.action.v1:pre_confirm:id",
+              "candidate_index": 0
+            }
+          ],
+          "diagnostic": null
+        },
+        "snapshot": {
+          "step": "pre_confirm",
+          "round_mark": "000001",
+          "score": 0,
+          "question": null,
+          "options": [],
+          "selected": "B"
+        },
+        "frame_id": "a6870760-0e25-4b48-80d3-c3f78754b5f8",
+        "valid_until": 42724.2991133
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": true,
+      "passed": false
+    },
+    {
+      "index": 9,
+      "dpr": 80,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "no_selection",
+      "negative": true,
+      "elapsed": 1.1827814999996917,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.29644610000104876
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.18590499999845633
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.008660699997562915
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.0062983000025269575
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.006106799999543
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.00612570000521373
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.007619399999384768
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.007732800004305318
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.008526899997377768
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.008524400000169408
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.14096959999733372
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.13559600000007777
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.005601700002443977
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.010666099995432887
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "AMBIGUOUS",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "selection_changed"
+        },
+        "snapshot": null,
+        "frame_id": "9b7104f8-7454-4e58-aace-04b750c9b859",
+        "valid_until": 42727.8368595
+      },
+      "expected": {
+        "round": "000002",
+        "question": 9,
+        "options": [
+          7,
+          8,
+          6,
+          9
+        ],
+        "score": "0",
+        "selected": null,
+        "selectedRound": null,
+        "submitted": false,
+        "started": 10000,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000002",
+        "question": 9,
+        "options": [
+          7,
+          8,
+          6,
+          9
+        ],
+        "score": "0",
+        "selected": null,
+        "selectedRound": null,
+        "submitted": false,
+        "started": 10000,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": true
+    },
+    {
+      "index": 10,
+      "dpr": 100,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "normal",
+      "negative": false,
+      "elapsed": 3.4321016000030795,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.8361803000007058
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.24812139999994542
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.047635300004913006
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.06001300000207266
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.05195419999654405
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.05714820000139298
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.049716300003638025
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.04520440000487724
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.04439329999877373
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.035940000001573935
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.7681401000008918
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.850511299999198
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.008377799997106194
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.008801500000117812
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "06a1cd75-caa8-4a35-823c-c0a07abaf43a",
+        "valid_until": 42731.0002592
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 11,
+      "dpr": 100,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "disabled",
+      "negative": true,
+      "elapsed": 2.7838055999964126,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.25174259999766946
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.3118410000024596
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.05182030000287341
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.052936899999622256
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.05686190000415081
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.04766659999586409
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.041986999996879604
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.040133299997251015
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.06577320000360487
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.07444070000201464
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.7663678999961121
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.7485022000037134
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.014972899996791966
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.012303100003919099
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "e78ab1e3-b2dd-4daa-b4ea-1f25c927d5d1",
+        "valid_until": 42736.1943855
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 12,
+      "dpr": 100,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "duplicate",
+      "negative": true,
+      "elapsed": 2.765492099999392,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.24604330000147456
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.24476590000267606
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.05724460000055842
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.04965179999999236
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.05362489999970421
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.0554855000009411
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.05166119999921648
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.04063329999917187
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.07085469999583438
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.08142239999870071
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.7760473000016646
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.7687673999971594
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.009739700006321073
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.010056899998744484
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "971187cc-75a7-40ec-a1b4-f5089694d646",
+        "valid_until": 42740.750221
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 13,
+      "dpr": 100,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "weak_duplicate",
+      "negative": true,
+      "elapsed": 2.7837373000002117,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.32687820000137435
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.2563332000063383
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.05043400000431575
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.09468320000451058
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.04262670000025537
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.034824599999410566
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.041243699997721706
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.046244700002716854
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.042886399998678826
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.04253510000125971
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.7112561000030837
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.7825827999986359
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.012637699997867458
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.015168300000368617
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "b0f57509-b84c-423e-816c-7e60d81be0ba",
+        "valid_until": 42745.2941102
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 14,
+      "dpr": 100,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "no_selection",
+      "negative": true,
+      "elapsed": 2.6730941999994684,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.30877760000294074
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.26567400000203634
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.034471899998607114
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.04540439999982482
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.037553300004219636
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.05131980000442127
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.05240760000015143
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.05139729999791598
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.05648289999953704
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.05192449999594828
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.6688023000024259
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.7455349000010756
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.010586900003545452
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.011122199997771531
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "74c45353-6d46-4b39-b2c7-c21ff7639b56",
+        "valid_until": 42749.9916366
+      },
+      "expected": {
+        "round": "000002",
+        "question": 9,
+        "options": [
+          7,
+          8,
+          6,
+          9
+        ],
+        "score": "0",
+        "selected": null,
+        "selectedRound": null,
+        "submitted": false,
+        "started": 10000,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000002",
+        "question": 9,
+        "options": [
+          7,
+          8,
+          6,
+          9
+        ],
+        "score": "0",
+        "selected": null,
+        "selectedRound": null,
+        "submitted": false,
+        "started": 10000,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 15,
+      "dpr": 100,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "normal",
+      "negative": false,
+      "elapsed": 1.66834679999738,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.8245021000038832
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.2097613999940222
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.012175800002296455
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.009101200004806742
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.007801499996276107
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.008425899999565445
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.010568999998213258
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.010928199997579213
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.010109199996804819
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.010770799999590963
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.12839320000057342
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.13282040000194684
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.011119000002508983
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.013387699997110758
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "MATCHED",
+          "payload": [
+            "pre_confirm",
+            "000001",
+            0,
+            null,
+            [],
+            "B"
+          ],
+          "signature": [
+            "pre_confirm",
+            "000001",
+            0,
+            null,
+            [],
+            "B"
+          ],
+          "interaction_revision": "000001",
+          "targets": [
+            {
+              "key": "confirm",
+              "request_key": "quiz.action.v1:pre_confirm:id",
+              "candidate_index": 0
+            }
+          ],
+          "diagnostic": null
+        },
+        "snapshot": {
+          "step": "pre_confirm",
+          "round_mark": "000001",
+          "score": 0,
+          "question": null,
+          "options": [],
+          "selected": "B"
+        },
+        "frame_id": "50fb07da-f35a-406e-a3e5-701034a578b6",
+        "valid_until": 42754.7499578
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": true,
+      "passed": true
+    },
+    {
+      "index": 16,
+      "dpr": 100,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "disabled",
+      "negative": true,
+      "elapsed": 1.1915231999955722,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.3161028000031365
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.24429830000008224
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.008362699998542666
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.010043700000096578
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.00825020000047516
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.009518800005025696
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.01029019999987213
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.008641299995360896
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.009056499999132939
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.009731000005558599
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.13942810000298778
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.13402060000225902
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.004983600003470201
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.00417110000125831
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "AMBIGUOUS",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "confirm_identity_activation_or_geometry"
+        },
+        "snapshot": null,
+        "frame_id": "ca90efb4-c78b-413d-86f9-1e115671e656",
+        "valid_until": 42758.0914144
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": true
+    },
+    {
+      "index": 17,
+      "dpr": 100,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "duplicate",
+      "negative": true,
+      "elapsed": 1.2273228999983985,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.31811670000024606
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.18474409999907948
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.011472300000605173
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.009364799996546935
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.010136499993677717
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.01019829999859212
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.009371399995870888
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.011868200002936646
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.0127721000026213
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.016065800002252217
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.2076885000060429
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.1503627999991295
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.00536160000046948
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.005669500002113637
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "AMBIGUOUS",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "multiple_action_candidates"
+        },
+        "snapshot": null,
+        "frame_id": "c3ea2f3f-879b-4ffe-846b-40157b3e4ba6",
+        "valid_until": 42760.944621
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": true
+    },
+    {
+      "index": 18,
+      "dpr": 100,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "weak_duplicate",
+      "negative": true,
+      "elapsed": 1.1395338000002084,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.28455720000056317
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.19214369999826886
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.011361499993654434
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.01235169999563368
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.010604199997032993
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.010696299999835901
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.010325900002499111
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.012863000003562775
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.01181170000199927
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.012255799992999528
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.14191260000370676
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.13082589999976335
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.010743600003479514
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.010094900004332885
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "AMBIGUOUS",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "multiple_action_candidates"
+        },
+        "snapshot": null,
+        "frame_id": "08ad6aca-d62b-4522-8964-01cb963bc50f",
+        "valid_until": 42763.8028114
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": true
+    },
+    {
+      "index": 19,
+      "dpr": 100,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "no_selection",
+      "negative": true,
+      "elapsed": 1.218379999998433,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.3601338000007672
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.25081670000508893
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.013537899998482317
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.016270399995846674
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.01262989999668207
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.014351699996041134
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.013217899999290239
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.01408629999787081
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.013637600000947714
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.014471900001808535
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.13640049999958137
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.1197699000040302
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.005859299999428913
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.004125400002521928
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "AMBIGUOUS",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "selection_changed"
+        },
+        "snapshot": null,
+        "frame_id": "afd512ff-6abc-4a01-aa87-548fd13271bc",
+        "valid_until": 42766.7123718
+      },
+      "expected": {
+        "round": "000002",
+        "question": 9,
+        "options": [
+          7,
+          8,
+          6,
+          9
+        ],
+        "score": "0",
+        "selected": null,
+        "selectedRound": null,
+        "submitted": false,
+        "started": 10000,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000002",
+        "question": 9,
+        "options": [
+          7,
+          8,
+          6,
+          9
+        ],
+        "score": "0",
+        "selected": null,
+        "selectedRound": null,
+        "submitted": false,
+        "started": 10000,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": true
+    },
+    {
+      "index": 20,
+      "dpr": 125,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "normal",
+      "negative": false,
+      "elapsed": 3.2559602000037557,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.8136818999992101
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.28865919999952894
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.06777410000358941
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.06367010000394657
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.05431690000114031
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.05878640000446467
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.058666899996751454
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.04828999999881489
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.04508050000004005
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.0716002999979537
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.7180738999959431
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.6735918000049423
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.013664999998582061
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.01155020000442164
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "0d75a375-c08f-4b08-8848-b29296dcfc00",
+        "valid_until": 42770.3914804
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 21,
+      "dpr": 125,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "disabled",
+      "negative": true,
+      "elapsed": 2.9323917999936384,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.29995720000442816
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.3262567999991006
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.04825659999914933
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.05417480000323849
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.053101799996511545
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.0407266999973217
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.04811689999769442
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.047379700001329184
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.06915400000434602
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.07031529999949271
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.8403674000001047
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.7687965999939479
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.011600799996813294
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.010878699999011587
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "ea1168f2-4e66-4062-86b4-100d3c88d179",
+        "valid_until": 42775.8649961
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 22,
+      "dpr": 125,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "duplicate",
+      "negative": true,
+      "elapsed": 2.7397436999963247,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.32843420000426704
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.25946509999630507
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.04527580000285525
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.042797000001883134
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.051466199998685624
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.04527360000065528
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.0484950000027311
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.051408100000116974
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.043428000004496425
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.04047290000016801
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.7192500000019209
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.7316976000001887
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.012054700004227925
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.01071609999780776
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "56931d3e-ec5b-4e06-8d34-d4e1f65ea5b0",
+        "valid_until": 42780.9965825
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 23,
+      "dpr": 125,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "weak_duplicate",
+      "negative": true,
+      "elapsed": 2.8028604999999516,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.33960490000026766
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.260248300000967
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.04816130000108387
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.09160730000439798
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.05624439999519382
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.04941329999564914
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.04767889999493491
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.045308499997190665
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.038102600003185216
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.041511900002660695
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.7820603000000119
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.7200830000001588
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.008526500001607928
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.010676699996110983
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "2ea50277-3970-4103-98e2-009bbef30943",
+        "valid_until": 42785.9953146
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 24,
+      "dpr": 125,
+      "raw": true,
+      "step": "pre_confirm",
+      "label": "no_selection",
+      "negative": true,
+      "elapsed": 2.76882370000385,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.3447149999992689
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.2633350999967661
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.04632069999934174
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.04833669999788981
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.04873119999683695
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.056055699998978525
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.05549789999349741
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.044412900002498645
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.0412209000060102
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.039179400002467446
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.7382749000025797
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.7644336999946972
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.013323599996510893
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.0151216000012937
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "NOT_FOUND",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "stale_action_frame"
+        },
+        "snapshot": null,
+        "frame_id": "2c230dea-976e-4dff-ad81-c8751e1f93fc",
+        "valid_until": 42791.0524344
+      },
+      "expected": {
+        "round": "000002",
+        "question": 9,
+        "options": [
+          7,
+          8,
+          6,
+          9
+        ],
+        "score": "0",
+        "selected": null,
+        "selectedRound": null,
+        "submitted": false,
+        "started": 10000,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000002",
+        "question": 9,
+        "options": [
+          7,
+          8,
+          6,
+          9
+        ],
+        "score": "0",
+        "selected": null,
+        "selectedRound": null,
+        "submitted": false,
+        "started": 10000,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": false
+    },
+    {
+      "index": 25,
+      "dpr": 125,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "normal",
+      "negative": false,
+      "elapsed": 1.4433046999984072,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.628584400001273
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.20622800000273855
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.012283199997909833
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.010968899994622916
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.009325599996373057
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.008375699995667674
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.008388700000068638
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.010926700000709388
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.009089599996514153
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.007842599996365607
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.12384359999850858
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.12321180000435561
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.00480260000040289
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.004358899997896515
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "MATCHED",
+          "payload": [
+            "pre_confirm",
+            "000001",
+            0,
+            null,
+            [],
+            "B"
+          ],
+          "signature": [
+            "pre_confirm",
+            "000001",
+            0,
+            null,
+            [],
+            "B"
+          ],
+          "interaction_revision": "000001",
+          "targets": [
+            {
+              "key": "confirm",
+              "request_key": "quiz.action.v1:pre_confirm:id",
+              "candidate_index": 0
+            }
+          ],
+          "diagnostic": null
+        },
+        "snapshot": {
+          "step": "pre_confirm",
+          "round_mark": "000001",
+          "score": 0,
+          "question": null,
+          "options": [],
+          "selected": "B"
+        },
+        "frame_id": "f241590e-3af3-4f4e-8176-358f8021c08f",
+        "valid_until": 42796.3419016
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": true,
+      "passed": true
+    },
+    {
+      "index": 26,
+      "dpr": 125,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "disabled",
+      "negative": true,
+      "elapsed": 1.0572489999976824,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.23796890000085114
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.19576320000487613
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.011421299997891765
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.011549499999091495
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.010828400001628324
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.010815499997988809
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.011871700000483543
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.011494699996546842
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.010032599995611235
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.009504800000286195
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.1319904000047245
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.1270319000032032
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.00631019999855198
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.006378899997798726
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "AMBIGUOUS",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "confirm_identity_activation_or_geometry"
+        },
+        "snapshot": null,
+        "frame_id": "3e41487b-be15-4350-8d7c-9505e3e4626b",
+        "valid_until": 42799.8558717
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": true
+    },
+    {
+      "index": 27,
+      "dpr": 125,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "duplicate",
+      "negative": true,
+      "elapsed": 1.1379526000018814,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.2954317000039737
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.19502819999615895
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.01508579999790527
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.013527400005841628
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.015025799999420997
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.01431379999849014
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.013242300003184937
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.011194099999556784
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.011501199995109346
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.011778699998103548
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.15346479999425355
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.12749629999598255
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.008893300000636373
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.009144300005573314
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "AMBIGUOUS",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "multiple_action_candidates"
+        },
+        "snapshot": null,
+        "frame_id": "791da4d5-d476-405d-8fe3-120edc7963df",
+        "valid_until": 42803.0577515
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": true
+    },
+    {
+      "index": 28,
+      "dpr": 125,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "weak_duplicate",
+      "negative": true,
+      "elapsed": 1.252554799997597,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.26992169999721227
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.23569210000277963
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.013490099998307414
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.013749099998676684
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.014762300001166295
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.011770099998102523
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.011551399999007117
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.010312200000043958
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.009887799998978153
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.010400099999969825
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.12588180000602733
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.18934839999565156
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.011105900004622526
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.012631899997359142
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "AMBIGUOUS",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "multiple_action_candidates"
+        },
+        "snapshot": null,
+        "frame_id": "b11b25f7-e39d-4515-aaac-2a32faa8ffb8",
+        "valid_until": 42806.3863885
+      },
+      "expected": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000001",
+        "question": 7,
+        "options": [
+          6,
+          7,
+          8,
+          1
+        ],
+        "score": "0",
+        "selected": 1,
+        "selectedRound": "000001",
+        "submitted": false,
+        "started": 0,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": true
+    },
+    {
+      "index": 29,
+      "dpr": 125,
+      "raw": false,
+      "step": "pre_confirm",
+      "label": "no_selection",
+      "negative": true,
+      "elapsed": 1.0954364999997779,
+      "native_times": [
+        {
+          "key": "quiz.action.v1:pre_confirm:round",
+          "seconds": 0.2868014999985462
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:score",
+          "seconds": 0.19999639999878127
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_neutral",
+          "seconds": 0.010194900001806673
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:A_selected",
+          "seconds": 0.011160100002598483
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_neutral",
+          "seconds": 0.011360799995600246
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:B_selected",
+          "seconds": 0.010883900002227165
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_neutral",
+          "seconds": 0.009304700004577171
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:C_selected",
+          "seconds": 0.00596870000299532
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_neutral",
+          "seconds": 0.009988600002543535
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:D_selected",
+          "seconds": 0.007664500000828411
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id",
+          "seconds": 0.1295421000031638
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready",
+          "seconds": 0.1312813999975333
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:id_guard",
+          "seconds": 0.005428000004030764
+        },
+        {
+          "key": "quiz.action.v1:pre_confirm:ready_guard",
+          "seconds": 0.0041845000014291145
+        }
+      ],
+      "result": {
+        "step": "pre_confirm",
+        "state": {
+          "status": "AMBIGUOUS",
+          "payload": null,
+          "signature": null,
+          "interaction_revision": null,
+          "targets": [],
+          "diagnostic": "selection_changed"
+        },
+        "snapshot": null,
+        "frame_id": "80869ed9-52b5-4530-b90a-03123cd07ecd",
+        "valid_until": 42809.8060153
+      },
+      "expected": {
+        "round": "000002",
+        "question": 9,
+        "options": [
+          7,
+          8,
+          6,
+          9
+        ],
+        "score": "0",
+        "selected": null,
+        "selectedRound": null,
+        "submitted": false,
+        "started": 10000,
+        "timeLeft": 10
+      },
+      "oracle": {
+        "round": "000002",
+        "question": 9,
+        "options": [
+          7,
+          8,
+          6,
+          9
+        ],
+        "score": "0",
+        "selected": null,
+        "selectedRound": null,
+        "submitted": false,
+        "started": 10000,
+        "timeLeft": 10
+      },
+      "correct": false,
+      "passed": true
+    }
+  ],
+  "zoom_metrics": [
+    {
+      "percent": 80,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.2000000476837158,
+          "width": 1747,
+          "height": 1327,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747,
+            "clientHeight": 1326
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747.5,
+            "clientHeight": 1326.6666259765625,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1747,
+            "height": 1326
+          }
+        }
+      }
+    },
+    {
+      "percent": 80,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.2000000476837158,
+          "width": 1747,
+          "height": 1327,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747,
+            "clientHeight": 1326
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747.5,
+            "clientHeight": 1326.6666259765625,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1747,
+            "height": 1326
+          }
+        }
+      }
+    },
+    {
+      "percent": 80,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.2000000476837158,
+          "width": 1747,
+          "height": 1327,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747,
+            "clientHeight": 1326
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747.5,
+            "clientHeight": 1326.6666259765625,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1747,
+            "height": 1326
+          }
+        }
+      }
+    },
+    {
+      "percent": 80,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.2000000476837158,
+          "width": 1747,
+          "height": 1327,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747,
+            "clientHeight": 1326
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747.5,
+            "clientHeight": 1326.6666259765625,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1747,
+            "height": 1326
+          }
+        }
+      }
+    },
+    {
+      "percent": 80,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.2000000476837158,
+          "width": 1747,
+          "height": 1327,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747,
+            "clientHeight": 1326
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747.5,
+            "clientHeight": 1326.6666259765625,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1747,
+            "height": 1326
+          }
+        }
+      }
+    },
+    {
+      "percent": 80,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.2000000476837158,
+          "width": 1747,
+          "height": 1327,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747,
+            "clientHeight": 1326
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747.5,
+            "clientHeight": 1326.6666259765625,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1747,
+            "height": 1326
+          }
+        }
+      }
+    },
+    {
+      "percent": 80,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.2000000476837158,
+          "width": 1747,
+          "height": 1327,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747,
+            "clientHeight": 1326
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747.5,
+            "clientHeight": 1326.6666259765625,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1747,
+            "height": 1326
+          }
+        }
+      }
+    },
+    {
+      "percent": 80,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.2000000476837158,
+          "width": 1747,
+          "height": 1327,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747,
+            "clientHeight": 1326
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747.5,
+            "clientHeight": 1326.6666259765625,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1747,
+            "height": 1326
+          }
+        }
+      }
+    },
+    {
+      "percent": 80,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.2000000476837158,
+          "width": 1747,
+          "height": 1327,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747,
+            "clientHeight": 1326
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747.5,
+            "clientHeight": 1326.6666259765625,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1747,
+            "height": 1326
+          }
+        }
+      }
+    },
+    {
+      "percent": 80,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.2000000476837158,
+          "width": 1747,
+          "height": 1327,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747,
+            "clientHeight": 1326
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1747.5,
+            "clientHeight": 1326.6666259765625,
+            "scale": 1,
+            "zoom": 0.800000011920929
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1747,
+            "height": 1326
+          }
+        }
+      }
+    },
+    {
+      "percent": 100,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      }
+    },
+    {
+      "percent": 100,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      }
+    },
+    {
+      "percent": 100,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      }
+    },
+    {
+      "percent": 100,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      }
+    },
+    {
+      "percent": 100,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      }
+    },
+    {
+      "percent": 100,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      }
+    },
+    {
+      "percent": 100,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      }
+    },
+    {
+      "percent": 100,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      }
+    },
+    {
+      "percent": 100,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      }
+    },
+    {
+      "percent": 100,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      }
+    },
+    {
+      "percent": 125,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.875,
+          "width": 1118,
+          "height": 849,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118,
+            "clientHeight": 849
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118.4000244140625,
+            "clientHeight": 849.0667114257812,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1118,
+            "height": 849
+          }
+        }
+      }
+    },
+    {
+      "percent": 125,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.875,
+          "width": 1118,
+          "height": 849,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118,
+            "clientHeight": 849
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118.4000244140625,
+            "clientHeight": 849.0667114257812,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1118,
+            "height": 849
+          }
+        }
+      }
+    },
+    {
+      "percent": 125,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.875,
+          "width": 1118,
+          "height": 849,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118,
+            "clientHeight": 849
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118.4000244140625,
+            "clientHeight": 849.0667114257812,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1118,
+            "height": 849
+          }
+        }
+      }
+    },
+    {
+      "percent": 125,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.875,
+          "width": 1118,
+          "height": 849,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118,
+            "clientHeight": 849
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118.4000244140625,
+            "clientHeight": 849.0667114257812,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1118,
+            "height": 849
+          }
+        }
+      }
+    },
+    {
+      "percent": 125,
+      "raw": true,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.875,
+          "width": 1118,
+          "height": 849,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118,
+            "clientHeight": 849
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118.4000244140625,
+            "clientHeight": 849.0667114257812,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1118,
+            "height": 849
+          }
+        }
+      }
+    },
+    {
+      "percent": 125,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.875,
+          "width": 1118,
+          "height": 849,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118,
+            "clientHeight": 849
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118.4000244140625,
+            "clientHeight": 849.0667114257812,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1118,
+            "height": 849
+          }
+        }
+      }
+    },
+    {
+      "percent": 125,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.875,
+          "width": 1118,
+          "height": 849,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118,
+            "clientHeight": 849
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118.4000244140625,
+            "clientHeight": 849.0667114257812,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1118,
+            "height": 849
+          }
+        }
+      }
+    },
+    {
+      "percent": 125,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.875,
+          "width": 1118,
+          "height": 849,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118,
+            "clientHeight": 849
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118.4000244140625,
+            "clientHeight": 849.0667114257812,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1118,
+            "height": 849
+          }
+        }
+      }
+    },
+    {
+      "percent": 125,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.875,
+          "width": 1118,
+          "height": 849,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118,
+            "clientHeight": 849
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118.4000244140625,
+            "clientHeight": 849.0667114257812,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1118,
+            "height": 849
+          }
+        }
+      }
+    },
+    {
+      "percent": 125,
+      "raw": false,
+      "baseline": {
+        "runtime": {
+          "dpr": 1.5,
+          "width": 1398,
+          "height": 1061,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1398,
+            "clientHeight": 1061.3333740234375,
+            "scale": 1,
+            "zoom": 1
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1398,
+            "height": 1061
+          }
+        }
+      },
+      "actual": {
+        "runtime": {
+          "dpr": 1.875,
+          "width": 1118,
+          "height": 849,
+          "scale": 1,
+          "x": 0,
+          "y": 0
+        },
+        "layout": {
+          "layoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592
+          },
+          "visualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 2097,
+            "clientHeight": 1592,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "contentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 2097,
+            "height": 1592
+          },
+          "cssLayoutViewport": {
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118,
+            "clientHeight": 849
+          },
+          "cssVisualViewport": {
+            "offsetX": 0,
+            "offsetY": 0,
+            "pageX": 0,
+            "pageY": 0,
+            "clientWidth": 1118.4000244140625,
+            "clientHeight": 849.0667114257812,
+            "scale": 1,
+            "zoom": 1.25
+          },
+          "cssContentSize": {
+            "x": 0,
+            "y": 0,
+            "width": 1118,
+            "height": 849
+          }
+        }
+      }
+    }
+  ],
+  "closes": [
+    {
+      "released": true,
+      "worker_thread": 31044,
+      "destroyed": [
+        "tasker",
+        "controller",
+        "resource"
+      ],
+      "errors": [],
+      "stop_status": "succeeded"
+    },
+    {
+      "released": true,
+      "worker_thread": 35068,
+      "destroyed": [
+        "tasker",
+        "controller",
+        "resource"
+      ],
+      "errors": [],
+      "stop_status": "succeeded"
+    },
+    {
+      "released": true,
+      "worker_thread": 30492,
+      "destroyed": [
+        "tasker",
+        "controller",
+        "resource"
+      ],
+      "errors": [],
+      "stop_status": "succeeded"
+    },
+    {
+      "released": true,
+      "worker_thread": 16080,
+      "destroyed": [
+        "tasker",
+        "controller",
+        "resource"
+      ],
+      "errors": [],
+      "stop_status": "succeeded"
+    },
+    {
+      "released": true,
+      "worker_thread": 35288,
+      "destroyed": [
+        "tasker",
+        "controller",
+        "resource"
+      ],
+      "errors": [],
+      "stop_status": "succeeded"
+    },
+    {
+      "released": true,
+      "worker_thread": 32176,
+      "destroyed": [
+        "tasker",
+        "controller",
+        "resource"
+      ],
+      "errors": [],
+      "stop_status": "succeeded"
+    }
+  ],
+  "owned_targets_remaining": [],
+  "preexisting_targets_preserved": true,
+  "cleanup": {
+    "pending": 0,
+    "reader": false,
+    "connected": false
+  }
+}

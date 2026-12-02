@@ -1,0 +1,20 @@
+unformatted: File would be reformatted
+  --> docs\lite\LITE-04_DESIGN.md:41:22
+   |
+40 | class QuizSnapshot:
+   -     round_mark: str             # 从屏幕OCR读取的可见题号
+   -     question: int               # 0..9
+   -     options: tuple[int,int,int,int] # A/B/C/D
+   -     score: int                  # 可以是0、负数和多位
+   -     selected: str | None       # 必须由选中态视觉证实
+   -     time_left: float | None    # 只读可见计时线索，严禁替代精确授权
+41 +     round_mark: str  # 从屏幕OCR读取的可见题号
+42 +     question: int  # 0..9
+43 +     options: tuple[int, int, int, int]  # A/B/C/D
+44 +     score: int  # 可以是0、负数和多位
+45 +     selected: str | None  # 必须由选中态视觉证实
+46 +     time_left: float | None  # 只读可见计时线索，严禁替代精确授权
+47 |
+   |
+
+1 file would be reformatted, 337 files already formatted

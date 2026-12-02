@@ -1,0 +1,723 @@
+{
+  "row": {
+    "index": 2,
+    "dpr": 80,
+    "raw": true,
+    "step": "pre_confirm",
+    "label": "duplicate",
+    "negative": true,
+    "elapsed": 2.8673904000024777,
+    "native_times": [
+      {
+        "key": "quiz.action.v1:pre_confirm:round",
+        "seconds": 0.28025740000157384
+      },
+      {
+        "key": "quiz.action.v1:pre_confirm:score",
+        "seconds": 0.3029058000029181
+      },
+      {
+        "key": "quiz.action.v1:pre_confirm:A_neutral",
+        "seconds": 0.09685020000324585
+      },
+      {
+        "key": "quiz.action.v1:pre_confirm:A_selected",
+        "seconds": 0.09050339999521384
+      },
+      {
+        "key": "quiz.action.v1:pre_confirm:B_neutral",
+        "seconds": 0.05782249999901978
+      },
+      {
+        "key": "quiz.action.v1:pre_confirm:B_selected",
+        "seconds": 0.06122060000052443
+      },
+      {
+        "key": "quiz.action.v1:pre_confirm:C_neutral",
+        "seconds": 0.06264130000636214
+      },
+      {
+        "key": "quiz.action.v1:pre_confirm:C_selected",
+        "seconds": 0.044582599999557715
+      },
+      {
+        "key": "quiz.action.v1:pre_confirm:D_neutral",
+        "seconds": 0.038865599999553524
+      },
+      {
+        "key": "quiz.action.v1:pre_confirm:D_selected",
+        "seconds": 0.0386205999966478
+      },
+      {
+        "key": "quiz.action.v1:pre_confirm:id",
+        "seconds": 0.6887246000042069
+      },
+      {
+        "key": "quiz.action.v1:pre_confirm:ready",
+        "seconds": 0.6713476000004448
+      },
+      {
+        "key": "quiz.action.v1:pre_confirm:id_guard",
+        "seconds": 0.011124299999210052
+      },
+      {
+        "key": "quiz.action.v1:pre_confirm:ready_guard",
+        "seconds": 0.009997500004828908
+      }
+    ],
+    "result": {
+      "step": "pre_confirm",
+      "state": {
+        "status": "NOT_FOUND",
+        "payload": null,
+        "signature": null,
+        "interaction_revision": null,
+        "targets": [],
+        "diagnostic": "stale_action_frame"
+      },
+      "snapshot": null,
+      "frame_id": "c68cb05b-e97c-4aff-bdbf-c5c93c7a6109",
+      "valid_until": 42698.2880697
+    },
+    "expected": {
+      "round": "000001",
+      "question": 7,
+      "options": [
+        6,
+        7,
+        8,
+        1
+      ],
+      "score": "0",
+      "selected": 1,
+      "selectedRound": "000001",
+      "submitted": false,
+      "started": 0,
+      "timeLeft": 10
+    },
+    "oracle": {
+      "round": "000001",
+      "question": 7,
+      "options": [
+        6,
+        7,
+        8,
+        1
+      ],
+      "score": "0",
+      "selected": 1,
+      "selectedRound": "000001",
+      "submitted": false,
+      "started": 0,
+      "timeLeft": 10
+    },
+    "correct": false,
+    "passed": false
+  },
+  "batch": {
+    "frame_id": "c68cb05b-e97c-4aff-bdbf-c5c93c7a6109",
+    "binding": [
+      "4580B2ACFF7ADC4427DEDDD3A023CA9D",
+      "4A68B32D7DAFF34BCAE07628CF23D2C1",
+      2
+    ],
+    "size": [
+      2097,
+      1590
+    ],
+    "source_current": true,
+    "expired": true,
+    "results": [
+      {
+        "request_key": "quiz.action.v1:pre_confirm:round",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              205,
+              230,
+              323,
+              71
+            ],
+            "score": 0.999549,
+            "text": "000001"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              205,
+              230,
+              323,
+              71
+            ],
+            "score": 0.999549,
+            "text": "000001"
+          }
+        ],
+        "best": {
+          "box": [
+            205,
+            230,
+            323,
+            71
+          ],
+          "score": 0.999549,
+          "text": "000001"
+        },
+        "job_id": 200000029,
+        "job_status": "succeeded",
+        "reco_id": 400000029,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [205, 230, 323, 71], \"score\": 0.999549, \"text\": \"000001\"}], \"best\": {\"box\": [205, 230, 323, 71], \"score\": 0.999549, \"text\": \"000001\"}, \"filtered\": [{\"box\": [205, 230, 323, 71], \"score\": 0.999549, \"text\": \"000001\"}]}",
+        "diagnostic": null
+      },
+      {
+        "request_key": "quiz.action.v1:pre_confirm:score",
+        "algorithm": "OCR",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              193,
+              1246,
+              63,
+              93
+            ],
+            "score": 0.999538,
+            "text": "0"
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              193,
+              1246,
+              63,
+              93
+            ],
+            "score": 0.999538,
+            "text": "0"
+          }
+        ],
+        "best": {
+          "box": [
+            193,
+            1246,
+            63,
+            93
+          ],
+          "score": 0.999538,
+          "text": "0"
+        },
+        "job_id": 200000030,
+        "job_status": "succeeded",
+        "reco_id": 400000030,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [193, 1246, 63, 93], \"score\": 0.999538, \"text\": \"0\"}], \"best\": {\"box\": [193, 1246, 63, 93], \"score\": 0.999538, \"text\": \"0\"}, \"filtered\": [{\"box\": [193, 1246, 63, 93], \"score\": 0.999538, \"text\": \"0\"}]}",
+        "diagnostic": null
+      },
+      {
+        "request_key": "quiz.action.v1:pre_confirm:A_neutral",
+        "algorithm": "TemplateMatch",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              429,
+              941,
+              70,
+              70
+            ],
+            "score": 0.987523,
+            "text": null
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              429,
+              941,
+              70,
+              70
+            ],
+            "score": 0.987523,
+            "text": null
+          }
+        ],
+        "best": {
+          "box": [
+            429,
+            941,
+            70,
+            70
+          ],
+          "score": 0.987523,
+          "text": null
+        },
+        "job_id": 200000031,
+        "job_status": "succeeded",
+        "reco_id": 400000031,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [429, 941, 70, 70], \"score\": 0.987523}], \"best\": {\"box\": [429, 941, 70, 70], \"score\": 0.987523}, \"filtered\": [{\"box\": [429, 941, 70, 70], \"score\": 0.987523}]}",
+        "diagnostic": null
+      },
+      {
+        "request_key": "quiz.action.v1:pre_confirm:A_selected",
+        "algorithm": "TemplateMatch",
+        "status": "NOT_FOUND",
+        "candidates": [],
+        "all_candidates": [
+          {
+            "box": [
+              429,
+              941,
+              70,
+              70
+            ],
+            "score": 0.586767,
+            "text": null
+          }
+        ],
+        "best": null,
+        "job_id": 200000032,
+        "job_status": "succeeded",
+        "reco_id": 400000032,
+        "hit": false,
+        "raw_detail_json": "{\"all\": [{\"box\": [429, 941, 70, 70], \"score\": 0.586767}], \"best\": null, \"filtered\": []}",
+        "diagnostic": null
+      },
+      {
+        "request_key": "quiz.action.v1:pre_confirm:B_neutral",
+        "algorithm": "TemplateMatch",
+        "status": "NOT_FOUND",
+        "candidates": [],
+        "all_candidates": [
+          {
+            "box": [
+              901,
+              932,
+              70,
+              70
+            ],
+            "score": 0.566471,
+            "text": null
+          }
+        ],
+        "best": null,
+        "job_id": 200000033,
+        "job_status": "succeeded",
+        "reco_id": 400000033,
+        "hit": false,
+        "raw_detail_json": "{\"all\": [{\"box\": [901, 932, 70, 70], \"score\": 0.566471}], \"best\": null, \"filtered\": []}",
+        "diagnostic": null
+      },
+      {
+        "request_key": "quiz.action.v1:pre_confirm:B_selected",
+        "algorithm": "TemplateMatch",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              900,
+              932,
+              70,
+              70
+            ],
+            "score": 0.976313,
+            "text": null
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              900,
+              932,
+              70,
+              70
+            ],
+            "score": 0.976313,
+            "text": null
+          }
+        ],
+        "best": {
+          "box": [
+            900,
+            932,
+            70,
+            70
+          ],
+          "score": 0.976313,
+          "text": null
+        },
+        "job_id": 200000034,
+        "job_status": "succeeded",
+        "reco_id": 400000034,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [900, 932, 70, 70], \"score\": 0.976313}], \"best\": {\"box\": [900, 932, 70, 70], \"score\": 0.976313}, \"filtered\": [{\"box\": [900, 932, 70, 70], \"score\": 0.976313}]}",
+        "diagnostic": null
+      },
+      {
+        "request_key": "quiz.action.v1:pre_confirm:C_neutral",
+        "algorithm": "TemplateMatch",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              1390,
+              941,
+              70,
+              70
+            ],
+            "score": 0.98776,
+            "text": null
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              1390,
+              941,
+              70,
+              70
+            ],
+            "score": 0.98776,
+            "text": null
+          }
+        ],
+        "best": {
+          "box": [
+            1390,
+            941,
+            70,
+            70
+          ],
+          "score": 0.98776,
+          "text": null
+        },
+        "job_id": 200000035,
+        "job_status": "succeeded",
+        "reco_id": 400000035,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [1390, 941, 70, 70], \"score\": 0.98776}], \"best\": {\"box\": [1390, 941, 70, 70], \"score\": 0.98776}, \"filtered\": [{\"box\": [1390, 941, 70, 70], \"score\": 0.98776}]}",
+        "diagnostic": null
+      },
+      {
+        "request_key": "quiz.action.v1:pre_confirm:C_selected",
+        "algorithm": "TemplateMatch",
+        "status": "NOT_FOUND",
+        "candidates": [],
+        "all_candidates": [
+          {
+            "box": [
+              1390,
+              941,
+              70,
+              70
+            ],
+            "score": 0.582687,
+            "text": null
+          }
+        ],
+        "best": null,
+        "job_id": 200000036,
+        "job_status": "succeeded",
+        "reco_id": 400000036,
+        "hit": false,
+        "raw_detail_json": "{\"all\": [{\"box\": [1390, 941, 70, 70], \"score\": 0.582687}], \"best\": null, \"filtered\": []}",
+        "diagnostic": null
+      },
+      {
+        "request_key": "quiz.action.v1:pre_confirm:D_neutral",
+        "algorithm": "TemplateMatch",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              1870,
+              941,
+              70,
+              70
+            ],
+            "score": 0.981499,
+            "text": null
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              1870,
+              941,
+              70,
+              70
+            ],
+            "score": 0.981499,
+            "text": null
+          }
+        ],
+        "best": {
+          "box": [
+            1870,
+            941,
+            70,
+            70
+          ],
+          "score": 0.981499,
+          "text": null
+        },
+        "job_id": 200000037,
+        "job_status": "succeeded",
+        "reco_id": 400000037,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [1870, 941, 70, 70], \"score\": 0.981499}], \"best\": {\"box\": [1870, 941, 70, 70], \"score\": 0.981499}, \"filtered\": [{\"box\": [1870, 941, 70, 70], \"score\": 0.981499}]}",
+        "diagnostic": null
+      },
+      {
+        "request_key": "quiz.action.v1:pre_confirm:D_selected",
+        "algorithm": "TemplateMatch",
+        "status": "NOT_FOUND",
+        "candidates": [],
+        "all_candidates": [
+          {
+            "box": [
+              1870,
+              941,
+              70,
+              70
+            ],
+            "score": 0.587667,
+            "text": null
+          }
+        ],
+        "best": null,
+        "job_id": 200000038,
+        "job_status": "succeeded",
+        "reco_id": 400000038,
+        "hit": false,
+        "raw_detail_json": "{\"all\": [{\"box\": [1870, 941, 70, 70], \"score\": 0.587667}], \"best\": null, \"filtered\": []}",
+        "diagnostic": null
+      },
+      {
+        "request_key": "quiz.action.v1:pre_confirm:id",
+        "algorithm": "TemplateMatch",
+        "status": "AMBIGUOUS",
+        "candidates": [
+          {
+            "box": [
+              1365,
+              635,
+              140,
+              70
+            ],
+            "score": 0.985763,
+            "text": null
+          },
+          {
+            "box": [
+              1365,
+              1312,
+              140,
+              70
+            ],
+            "score": 0.987032,
+            "text": null
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              1365,
+              635,
+              140,
+              70
+            ],
+            "score": 0.985763,
+            "text": null
+          },
+          {
+            "box": [
+              1365,
+              1312,
+              140,
+              70
+            ],
+            "score": 0.987032,
+            "text": null
+          }
+        ],
+        "best": {
+          "box": [
+            1365,
+            635,
+            140,
+            70
+          ],
+          "score": 0.985763,
+          "text": null
+        },
+        "job_id": 200000039,
+        "job_status": "succeeded",
+        "reco_id": 400000039,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [1365, 635, 140, 70], \"score\": 0.985763}, {\"box\": [1365, 1312, 140, 70], \"score\": 0.987032}], \"best\": {\"box\": [1365, 635, 140, 70], \"score\": 0.985763}, \"filtered\": [{\"box\": [1365, 635, 140, 70], \"score\": 0.985763}, {\"box\": [1365, 1312, 140, 70], \"score\": 0.987032}]}",
+        "diagnostic": null
+      },
+      {
+        "request_key": "quiz.action.v1:pre_confirm:ready",
+        "algorithm": "TemplateMatch",
+        "status": "AMBIGUOUS",
+        "candidates": [
+          {
+            "box": [
+              1727,
+              635,
+              140,
+              70
+            ],
+            "score": 0.985561,
+            "text": null
+          },
+          {
+            "box": [
+              1727,
+              1312,
+              140,
+              70
+            ],
+            "score": 0.986953,
+            "text": null
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              1727,
+              635,
+              140,
+              70
+            ],
+            "score": 0.985561,
+            "text": null
+          },
+          {
+            "box": [
+              1727,
+              1312,
+              140,
+              70
+            ],
+            "score": 0.986953,
+            "text": null
+          }
+        ],
+        "best": {
+          "box": [
+            1727,
+            635,
+            140,
+            70
+          ],
+          "score": 0.985561,
+          "text": null
+        },
+        "job_id": 200000040,
+        "job_status": "succeeded",
+        "reco_id": 400000040,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [1727, 635, 140, 70], \"score\": 0.985561}, {\"box\": [1727, 1312, 140, 70], \"score\": 0.986953}], \"best\": {\"box\": [1727, 635, 140, 70], \"score\": 0.985561}, \"filtered\": [{\"box\": [1727, 635, 140, 70], \"score\": 0.985561}, {\"box\": [1727, 1312, 140, 70], \"score\": 0.986953}]}",
+        "diagnostic": null
+      },
+      {
+        "request_key": "quiz.action.v1:pre_confirm:id_guard",
+        "algorithm": "TemplateMatch",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              1365,
+              1312,
+              140,
+              70
+            ],
+            "score": 0.995231,
+            "text": null
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              1365,
+              1312,
+              140,
+              70
+            ],
+            "score": 0.995231,
+            "text": null
+          }
+        ],
+        "best": {
+          "box": [
+            1365,
+            1312,
+            140,
+            70
+          ],
+          "score": 0.995231,
+          "text": null
+        },
+        "job_id": 200000041,
+        "job_status": "succeeded",
+        "reco_id": 400000041,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [1365, 1312, 140, 70], \"score\": 0.995231}], \"best\": {\"box\": [1365, 1312, 140, 70], \"score\": 0.995231}, \"filtered\": [{\"box\": [1365, 1312, 140, 70], \"score\": 0.995231}]}",
+        "diagnostic": null
+      },
+      {
+        "request_key": "quiz.action.v1:pre_confirm:ready_guard",
+        "algorithm": "TemplateMatch",
+        "status": "MATCHED",
+        "candidates": [
+          {
+            "box": [
+              1727,
+              1312,
+              140,
+              70
+            ],
+            "score": 0.995981,
+            "text": null
+          }
+        ],
+        "all_candidates": [
+          {
+            "box": [
+              1727,
+              1312,
+              140,
+              70
+            ],
+            "score": 0.995981,
+            "text": null
+          }
+        ],
+        "best": {
+          "box": [
+            1727,
+            1312,
+            140,
+            70
+          ],
+          "score": 0.995981,
+          "text": null
+        },
+        "job_id": 200000042,
+        "job_status": "succeeded",
+        "reco_id": 400000042,
+        "hit": true,
+        "raw_detail_json": "{\"all\": [{\"box\": [1727, 1312, 140, 70], \"score\": 0.995981}], \"best\": {\"box\": [1727, 1312, 140, 70], \"score\": 0.995981}, \"filtered\": [{\"box\": [1727, 1312, 140, 70], \"score\": 0.995981}]}",
+        "diagnostic": null
+      }
+    ]
+  }
+}

@@ -20,6 +20,11 @@ background:#eef3fa;border-radius:8px;color:#15243d;cursor:pointer}
 #confirm{position:absolute;left:610px;top:510px;width:260px;height:90px;font-size:32px;
 background:#243e64;color:white;border:4px solid #172d50;border-radius:8px;cursor:pointer}
 #confirm:disabled{background:#69798e;cursor:default}
+#confirm .identity{position:absolute;left:12px;bottom:8px;width:64px;height:32px}
+#confirm .activation{position:absolute;right:12px;bottom:8px;width:64px;height:32px}
+#confirm .ready{display:block}#confirm .blocked{display:none}
+#confirm:disabled .ready{display:none}#confirm:disabled .blocked{display:block}
+#confirm .caption{position:absolute;left:0;top:4px;width:100%;font-size:22px}
 button:focus-visible{outline:3px solid #e5a400;outline-offset:4px}
 </style>
 <div id="board">
@@ -31,7 +36,7 @@ button:focus-visible{outline:3px solid #e5a400;outline-offset:4px}
   <button class="option" id="option_C" style="left:500px"><span class="letter">C</span><span class="value"></span><span class="selection"></span></button>
   <button class="option" id="option_D" style="left:720px"><span class="letter">D</span><span class="value"></span><span class="selection"></span></button>
   <span class="label" style="left:90px;top:485px">当前分数</span><div id="score" class="number"></div>
-  <button id="confirm">确认 / OK</button>
+  <button id="confirm"><span class="caption">先选择，再确认</span><img class="identity" alt="确认" src="image/confirm-id.png"><img class="activation ready" alt="可确认" src="image/confirm-ready.png"><img class="activation blocked" alt="未激活" src="image/confirm-blocked.png"></button>
 </div>
 <script src="quiz.js"></script>
 <script>
@@ -42,7 +47,7 @@ button:focus-visible{outline:3px solid #e5a400;outline-offset:4px}
   const now = testing ? () => simulated : () => performance.now();
   const buttons = [...document.querySelectorAll('.option')];
   const confirm = document.getElementById('confirm');
-  for (const button of [...buttons,confirm]) {
+  for (const button of buttons) {
     const image=document.createElement('img');image.className='anchor';image.alt='';
     image.src='image/neutral.png';button.appendChild(image);
   }
@@ -70,6 +75,7 @@ button:focus-visible{outline:3px solid #e5a400;outline-offset:4px}
       button.onclick=()=>engine.select(i,state.round);
     });
     confirm.disabled=state.selected===null;
+    confirm.querySelector('.caption').textContent=state.selected===null?'先选择，再确认':'已选择 '+String.fromCharCode(65+state.selected)+' · 确认 / OK';
     confirm.onclick=()=>engine.confirm(state.round);
     const score=document.getElementById('score');
     score.style.fontSize=Math.max(16,Math.min(48,540/state.score.length))+'px';

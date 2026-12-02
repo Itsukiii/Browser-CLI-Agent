@@ -29,6 +29,9 @@ def quiz_html(bundle: Path) -> str:
     for name in (
         "neutral",
         "selected",
+        "confirm-id",
+        "confirm-ready",
+        "confirm-blocked",
         *(f"glyph-{weight}-{digit}" for weight in ("normal", "bold") for digit in range(10)),
     ):
         encoded = base64.b64encode((bundle / f"image/{name}.png").read_bytes()).decode("ascii")
@@ -63,5 +66,11 @@ def quiz_vision_bundle() -> Iterator[Path]:
                 for height in range(15, 241):
                     image.resize((round(height * 2 / 3), height), Image.Resampling.BILINEAR).save(
                         bundle / f"image/digit-{digit}-{height}.png"
+                    )
+        for name in ("confirm-id", "confirm-ready"):
+            with Image.open(source / f"image/{name}.png") as image:
+                for size in range(8, 129):
+                    image.resize((size * 2, size), Image.Resampling.BILINEAR).save(
+                        bundle / f"image/{name}-{size}.png"
                     )
         yield bundle
