@@ -62,3 +62,7 @@
 ## 2026-12-02 R1/R2务实范围收敛
 
 主会话复核`lite@41dd3e6`后确认：原实验R1/R2仍未Accepted；DPR2 raw的pre_select/pre_confirm平均约2.99/2.72秒不满足2秒时效，现有14Job确认计划两次整页搜索和65Job选择计划额外OCR成本过高。真实80%非raw出现两个**合法按钮ROI以外**的人工重复标记（原all_candidates可见、.9过滤），当前合法目标位于正确按钮区域，尚无实际错误点击证据。对固定自有Quiz页面允许将唯一性判定收敛在合法可执行ROI内，保留重叠/遮挡/来源无效拒绝与所有旧xfail，先精简动作计划。通过小范围真实安全/时效矩阵后可在隔离自有页面开展**受限、真实点击端到端技术实验**，正式CLI与04.3验收仍须后续证据。详见[`LITE-04.2_ACTION_SCOPE_DECISION_2026-12-02.md`](./LITE-04.2_ACTION_SCOPE_DECISION_2026-12-02.md)。
+
+## 2026-12-04 主会话受限真实点击实验裁决
+
+审查`lite@bb98804`及原始matrix/zoom80：精简Action59/9/12请求；DPR2等80/80通过、80%真实缩放nonraw20/20通过；80% raw图2873×2454时15/20因2秒时效过期。现有click-gate因此拒绝，尚无Quiz真实点击。批准仅DPR2 raw/nonraw和80% nonraw三个已测组合进行**隔离自有页面的受限真实点击技术实验**，gate可明确按配置验证原始报告且实际新帧尺寸必须符合白名单；原大raw失败与未达支持仍保留。04.2整阶段/04.3正式CLI仍未Accepted。详见[`LITE-04.2_OWNED_CLICK_SCOPE_DECISION_2026-12-04.md`](./LITE-04.2_OWNED_CLICK_SCOPE_DECISION_2026-12-04.md)。
