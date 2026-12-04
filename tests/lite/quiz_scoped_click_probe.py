@@ -2,7 +2,6 @@
 
 import asyncio
 import dataclasses
-import hashlib
 import json
 import os
 import sys
@@ -13,6 +12,7 @@ from urllib.parse import quote
 from PIL import Image
 
 from bca.core.browser import BrowserCaptureProvider, BrowserInputProvider, BrowserSession
+from bca.core.browser.geometry import measure_geometry
 from bca.lite.bridge import CDPBridge
 from bca.lite.observation import ObservationCoordinator
 from bca.lite.quiz import QuizPlugin
@@ -22,24 +22,14 @@ from bca.lite.vision import MaaVisionFacade
 from bca.lite.vision_resources import ResourceSpec
 from bca.lite.vision_types import RecognitionStatus, VisionError
 from examples.browser_end_to_end import evaluate
+from tests.lite.quiz_owned_click_guard import check_capture, evidence_gate
 from tests.lite.quiz_perf_lab import environment
 from tests.lite.test_real_addendum import TITLE, desktop_key, finish, metrics
 from tests.lite.test_vision_native import model_spec, result_record
 
 
 def gate(root):
-    assert os.environ.get("BCA_QUIZ_OWNED_CLICK_EXPERIMENT") == "1"
-    evidence = {}
-    for name, count in (("matrix", 80), ("zoom80", 40)):
-        path = root / name / "report.json"
-        data = json.loads(path.read_text(encoding="utf-8"))
-        assert len(data["rows"]) == count, "incomplete " + name
-        failed = [r["index"] for r in data["rows"] if not r["passed"]]
-        assert not failed, f"visual gate failed: {name} rows {failed}"
-        assert all(c["released"] for c in data["closes"])
-        assert data["cleanup"] == dict(pending=0, reader=False, connected=False)
-        evidence[name] = hashlib.sha256(path.read_bytes()).hexdigest()
-    return evidence
+    return evidence_gate(root, os.environ.get("BCA_QUIZ_OWNED_CLICK_EXPERIMENT"))
 
 
 async def run(output, root, bundle):
@@ -52,6 +42,7 @@ async def run(output, root, bundle):
     original = {t.target_id for t in await session.list_targets()}
     target = coordinator = None
     images = []
+    seen_frames = set()
     try:
         target = (
             await session.connection.send(
@@ -62,8 +53,8 @@ async def run(output, root, bundle):
         await capture.start()
         await inputs.start()
         configurations = [
-            (2, True, ("A", "B")),
-            (2, False, ("C", "D")),
+            (2, True, ("correct", "wrong")),
+            (2, False, ("correct", "wrong")),
             (80, False, ("correct", "wrong")),
         ]
         for dpr, raw, commands in configurations:
@@ -102,6 +93,23 @@ async def run(output, root, bundle):
 
             bridge.finish_native_click = record_confirmation
             await coordinator.start()
+            native_post = facade._native.controller.post_click
+
+            def trace_post(*args, native_post=native_post):
+                job = native_post(*args)
+                record = dict(job_id=job.job_id, point=list(args))
+                report.setdefault("native_jobs", []).append(record)
+                original_wait = job.wait
+
+                def trace_wait():
+                    result = original_wait()
+                    record.update(status=str(job.status), succeeded=job.succeeded)
+                    return result
+
+                job.wait = trace_wait
+                return job
+
+            facade._native.controller.post_click = trace_post
             for command in commands:
                 flow = dict(
                     configuration=[dpr, raw],
@@ -114,14 +122,10 @@ async def run(output, root, bundle):
                 seed = 135791 + len(report["flows"]) * 117113
                 await session.send("Page.navigate", dict(url="about:blank"))
                 # Real performance.now(), no quizTest clock or test state mutation.
-                await session.send(
-                    "Page.navigate",
-                    dict(
-                        url="data:text/html;charset=utf-8,"
-                        + quote(quiz_html(bundle))
-                        + f"#seed={seed}"
-                    ),
+                document_url = (
+                    "data:text/html;charset=utf-8," + quote(quiz_html(bundle)) + f"#seed={seed}"
                 )
+                await session.send("Page.navigate", dict(url=document_url))
                 async with asyncio.timeout(10):
                     while not await evaluate(session, "!!document.querySelector('#question img')"):
                         await asyncio.sleep(0.02)
@@ -151,6 +155,10 @@ async def run(output, root, bundle):
                             facade=facade,
                             action=action,
                             flow=flow,
+                            config=(dpr, raw),
+                            target=target,
+                            binding=bridge.binding,
+                            document_url=document_url,
                             **expectations,
                         ):
                             coordinator._check()
@@ -166,6 +174,16 @@ async def run(output, root, bundle):
                                     seconds=time.monotonic() - entry,
                                     parsed=dataclasses.asdict(parsed),
                                     batch=result_record(batch),
+                                    actual_geometry=dataclasses.asdict(
+                                        batch.capture.source_ref.geometry
+                                    ),
+                                    actual_viewport=dataclasses.asdict(
+                                        batch.capture.source_ref.frame.viewport
+                                    ),
+                                    raw_size=[
+                                        batch.capture.source_ref.frame.width,
+                                        batch.capture.source_ref.frame.height,
+                                    ],
                                 )
                             )
                             images.append(
@@ -179,6 +197,23 @@ async def run(output, root, bundle):
                                 or parsed.snapshot is None
                             ):
                                 raise VisionError("stop experiment: invalid fresh " + step)
+                            live = check_capture(batch, config, target, binding, document_url)
+                            frame_id = batch.capture.source_ref.frame.frame_id
+                            if frame_id in seen_frames:
+                                raise VisionError("reused observation frame")
+                            seen_frames.add(frame_id)
+                            flow["observations"][-1]["live_admission"] = live
+                            print(
+                                json.dumps(
+                                    dict(
+                                        event="observe",
+                                        step=step,
+                                        frame=frame_id,
+                                        seconds=time.monotonic() - entry,
+                                    )
+                                ),
+                                flush=True,
+                            )
                             return issued, batch, parsed.snapshot
 
                         async def click(
@@ -190,6 +225,10 @@ async def run(output, root, bundle):
                             facade=facade,
                             flow=flow,
                             start=start,
+                            config=(dpr, raw),
+                            target=target,
+                            binding=bridge.binding,
+                            document_url=document_url,
                         ):
                             coordinator._check()
                             if time.monotonic() - start >= 10:
@@ -208,18 +247,38 @@ async def run(output, root, bundle):
                             if len(targets) != 1:
                                 raise VisionError("nonunique step target")
                             target_ref = targets[0]
-                            age = time.monotonic() - batch.capture.source_ref.observed_at
+                            if facade._raw_size is not config[1] or not facade.connected:
+                                raise VisionError("controller mode/binding drift")
+                            if (session.page_id, session.session_id, session.generation) != binding:
+                                raise VisionError("session target drift")
+                            current_geometry = await measure_geometry(session)
+                            if current_geometry != batch.capture.source_ref.geometry:
+                                raise VisionError("geometry changed before input")
+                            admission = check_capture(batch, config, target, binding, document_url)
+                            age = admission["age"]
                             outcome = await facade.click(
                                 batch, target_ref.request_key, target_ref.candidate_index
                             )
                             flow["clicks"].append(
                                 dict(
+                                    live_admission=admission,
                                     target=key,
                                     frame=issued.source.frame.frame_id,
                                     age_before_input=age,
                                     outcome=outcome,
                                     at=time.monotonic(),
                                 )
+                            )
+                            print(
+                                json.dumps(
+                                    dict(
+                                        event="click",
+                                        target=key,
+                                        outcome=outcome,
+                                        frame=issued.source.frame.frame_id,
+                                    )
+                                ),
+                                flush=True,
                             )
                             if outcome != "confirmed":
                                 coordinator._retired = True
@@ -302,6 +361,9 @@ async def run(output, root, bundle):
             report.setdefault("closes", []).append(dataclasses.asdict(close))
             assert close.released
             coordinator = None
+    except BaseException as exc:
+        report["failure"] = dict(type=type(exc).__name__, message=str(exc))
+        raise
     finally:
         if coordinator:
             close = await coordinator.aclose()
