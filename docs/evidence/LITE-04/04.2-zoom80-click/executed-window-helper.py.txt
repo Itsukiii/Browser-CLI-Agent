@@ -1,0 +1,23 @@
+"""Owned-window setup only; actual fresh capture remains the admission authority."""
+
+import asyncio
+
+from bca.lite.vision_types import VisionError
+from tests.lite.test_real_addendum import metrics
+
+
+async def restore_baseline_window(session, target, trace):
+    if session.page_id != target:
+        raise VisionError("window target mismatch")
+    before = await session.connection.send("Browser.getWindowForTarget", {"targetId": target})
+    trace["before"] = dict(window=before, metrics=await metrics(session))
+    # The historical baseline was desktop-sized. Maximize only this owned
+    # window AFTER desktop_key (which restores a window before sending keys).
+    request = dict(windowId=before["windowId"], bounds=dict(windowState="maximized"))
+    trace["request"] = request
+    await session.connection.send("Browser.setWindowBounds", request)
+    await asyncio.sleep(0.4)
+    after = await session.connection.send("Browser.getWindowForTarget", {"targetId": target})
+    trace["after"] = dict(window=after, metrics=await metrics(session))
+    if after["windowId"] != before["windowId"] or session.page_id != target:
+        raise VisionError("window identity changed")

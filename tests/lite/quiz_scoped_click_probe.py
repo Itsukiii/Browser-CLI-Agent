@@ -24,6 +24,7 @@ from bca.lite.vision_types import RecognitionStatus, VisionError
 from examples.browser_end_to_end import evaluate
 from tests.lite.quiz_owned_click_guard import check_capture, evidence_gate
 from tests.lite.quiz_perf_lab import environment
+from tests.lite.quiz_zoom80_geometry import restore_baseline_window, validate_zoom
 from tests.lite.test_real_addendum import TITLE, desktop_key, finish, metrics
 from tests.lite.test_vision_native import model_spec, result_record
 
@@ -32,10 +33,13 @@ def gate(root):
     return evidence_gate(root, os.environ.get("BCA_QUIZ_OWNED_CLICK_EXPERIMENT"))
 
 
-async def run(output, root, bundle):
+async def run(output, root, bundle, *, zoom80_baseline=False, geometry_only=False):
+    if geometry_only and not zoom80_baseline:
+        raise VisionError("geometry-only requires zoom80 baseline setup")
     evidence = gate(root)  # Before connecting or creating any input-capable object.
     output.mkdir(parents=True, exist_ok=False)
     report = dict(gate=evidence, environment=environment(), flows=[], confirmations=[])
+    report["mode"] = "geometry-only" if geometry_only else "click"
     session = BrowserSession(os.environ["BCA_CDP_ENDPOINT"])
     capture, inputs = BrowserCaptureProvider(session), BrowserInputProvider(session)
     await session.connect()
@@ -57,6 +61,8 @@ async def run(output, root, bundle):
             (2, False, ("correct", "wrong")),
             (80, False, ("correct", "wrong")),
         ]
+        if zoom80_baseline:
+            configurations = [(80, False, ("correct", "wrong"))]
         for dpr, raw, commands in configurations:
             zoom = dpr == 80
             if zoom:
@@ -130,6 +136,9 @@ async def run(output, root, bundle):
                     while not await evaluate(session, "!!document.querySelector('#question img')"):
                         await asyncio.sleep(0.02)
                 if zoom:
+                    flow["window_before_shortcuts"] = await session.connection.send(
+                        "Browser.getWindowForTarget", {"targetId": target}
+                    )
                     await evaluate(session, f"document.title={json.dumps(TITLE)}")
                     await session.send("Page.bringToFront")
                     await asyncio.sleep(0.6)
@@ -139,8 +148,11 @@ async def run(output, root, bundle):
                     desktop_key(0xBD)
                     await asyncio.sleep(0.3)
                     actual = await metrics(session)
-                    assert abs(actual["runtime"]["dpr"] / baseline["runtime"]["dpr"] - 0.8) < 0.01
                     flow["zoom"] = dict(baseline=baseline, actual=actual)
+                    validate_zoom(flow["zoom"])
+                if zoom and zoom80_baseline:
+                    flow["window_setup"] = {}
+                    await restore_baseline_window(session, target, flow["window_setup"])
                 start = time.monotonic()
                 try:
                     # The existing Coordinator gate spans ALL steps, including both clicks.
@@ -256,11 +268,13 @@ async def run(output, root, bundle):
                                 raise VisionError("geometry changed before input")
                             admission = check_capture(batch, config, target, binding, document_url)
                             age = admission["age"]
+                            input_start = time.monotonic()
                             outcome = await facade.click(
                                 batch, target_ref.request_key, target_ref.candidate_index
                             )
                             flow["clicks"].append(
                                 dict(
+                                    seconds=time.monotonic() - input_start,
                                     live_admission=admission,
                                     target=key,
                                     frame=issued.source.frame.frame_id,
@@ -286,6 +300,9 @@ async def run(output, root, bundle):
                                 raise VisionError("stop experiment: input " + outcome)
 
                         _, previous, initial = await observe("settlement")
+                        if geometry_only:
+                            flow["geometry_verified"] = True
+                            return report
                         issued, before, state = await observe(
                             "pre_select", expected_round=initial.round_mark
                         )
@@ -376,9 +393,22 @@ async def run(output, root, bundle):
         finally:
             for name, pixels in images:
                 Image.fromarray(pixels[:, :, ::-1]).save(output / name)
+            for flow_index, recorded_flow in enumerate(report["flows"], 1):
+                for index, observation in enumerate(recorded_flow["observations"], 1):
+                    (output / f"{flow_index:02}-{index:02}.json").write_text(
+                        json.dumps(observation, indent=2), encoding="utf-8"
+                    )
             (output / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":
     with quiz_vision_bundle() as bundle:
-        asyncio.run(run(Path(sys.argv[1]), Path(sys.argv[2]), bundle))
+        asyncio.run(
+            run(
+                Path(sys.argv[1]),
+                Path(sys.argv[2]),
+                bundle,
+                zoom80_baseline="--zoom80-baseline" in sys.argv[3:],
+                geometry_only="--geometry-only" in sys.argv[3:],
+            )
+        )
