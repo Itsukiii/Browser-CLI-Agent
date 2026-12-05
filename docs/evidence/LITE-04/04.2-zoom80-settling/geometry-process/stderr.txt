@@ -1,0 +1,62 @@
+Traceback (most recent call last):
+  File "D:\Project\BCA-lite\src\bca\core\browser\endpoint.py", line 66, in discover_websocket
+    reader, writer = await asyncio.open_connection(address, port, limit=32768)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wutong\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: protocol, host, port, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wutong\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 1169, in create_connection
+    raise exceptions[0]
+  File "C:\Users\wutong\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 1144, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wutong\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 1043, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "C:\Users\wutong\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\proactor_events.py", line 724, in sock_connect
+    return await self._proactor.connect(sock, address)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wutong\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\windows_events.py", line 807, in _poll
+    value = callback(transferred, key, ov)
+  File "C:\Users\wutong\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\windows_events.py", line 600, in finish_connect
+    ov.getresult()
+    ~~~~~~~~~~~~^^
+ConnectionRefusedError: [WinError 1225] 远程计算机拒绝网络连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Project\BCA-lite\tests\lite\quiz_scoped_click_probe.py", line 405, in <module>
+    asyncio.run(
+    ~~~~~~~~~~~^
+        run(
+        ^^^^
+    ...<5 lines>...
+        )
+        ^
+    )
+    ^
+  File "C:\Users\wutong\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\wutong\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\wutong\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\Project\BCA-lite\tests\lite\quiz_scoped_click_probe.py", line 45, in run
+    await session.connect()
+  File "D:\Project\BCA-lite\src\bca\core\browser\session.py", line 188, in connect
+    await self._connection.connect(self._endpoint)
+  File "D:\Project\BCA-lite\src\bca\core\browser\connection.py", line 136, in connect
+    url = await discover_websocket(endpoint)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Project\BCA-lite\src\bca\core\browser\endpoint.py", line 71, in discover_websocket
+    raise CDPConnectionError("cannot connect to local discovery endpoint") from last_error
+bca.core.browser.errors.CDPConnectionError: cannot connect to local discovery endpoint

@@ -24,8 +24,8 @@ from bca.lite.vision_types import RecognitionStatus, VisionError
 from examples.browser_end_to_end import evaluate
 from tests.lite.quiz_owned_click_guard import check_capture, evidence_gate
 from tests.lite.quiz_perf_lab import environment
-from tests.lite.quiz_zoom80_geometry import restore_baseline_window, validate_zoom
-from tests.lite.test_real_addendum import TITLE, desktop_key, finish, metrics
+from tests.lite.quiz_zoom80_geometry import restore_baseline_window, settle_zoom80
+from tests.lite.test_real_addendum import TITLE, desktop_key, finish
 from tests.lite.test_vision_native import model_spec, result_record
 
 
@@ -142,17 +142,16 @@ async def run(output, root, bundle, *, zoom80_baseline=False, geometry_only=Fals
                     await evaluate(session, f"document.title={json.dumps(TITLE)}")
                     await session.send("Page.bringToFront")
                     await asyncio.sleep(0.6)
-                    desktop_key(0x30)
-                    baseline = await metrics(session)
-                    desktop_key(0xBD)
-                    desktop_key(0xBD)
-                    await asyncio.sleep(0.3)
-                    actual = await metrics(session)
-                    flow["zoom"] = dict(baseline=baseline, actual=actual)
-                    validate_zoom(flow["zoom"])
+                    flow["zoom"] = {}
+                    await settle_zoom80(session, target, document_url, flow["zoom"])
                 if zoom and zoom80_baseline:
                     flow["window_setup"] = {}
-                    await restore_baseline_window(session, target, flow["window_setup"])
+                    await restore_baseline_window(
+                        session,
+                        target,
+                        flow["window_setup"],
+                        expected_window=flow["zoom"]["initial"]["window"]["windowId"],
+                    )
                 start = time.monotonic()
                 try:
                     # The existing Coordinator gate spans ALL steps, including both clicks.
@@ -372,7 +371,7 @@ async def run(output, root, bundle, *, zoom80_baseline=False, geometry_only=Fals
                 except Exception as exc:
                     flow["error"] = repr(exc)
                     raise  # No retry and no further click flow after any failure.
-                if zoom:
+                if zoom and not zoom80_baseline:
                     desktop_key(0x30)
             close = await coordinator.aclose()
             report.setdefault("closes", []).append(dataclasses.asdict(close))
