@@ -9,7 +9,7 @@
 1. 延续上轮已实机证明的 `settle_zoom80()`：owned Target/WindowID/document/foreground固定、100→90→80依次单次快捷键和有界被动读回。将窗口恢复到 `normal` 状态后，用 `Browser.setWindowBounds` 在自有窗口上**显式设置宽高**，再完整读取回传 bounds、CSS viewport、DPR/zoom、Capture原图与Maa nonraw尺寸。
 2. 基于本机最大化时实测 CSS `2390×1335`、raw `2868×1602`、Maa `1289×720`，优先选择**缩窄窗口宽度、维持足够的可视高度**的配置，把Maa输入的长边降至约 `900` 像素或更低、短边接近 `720`，同时让自有Quiz完整可见。目标只是减少视觉成本，不代表放行条件。
 3. 最多实验**两个**预先说明的 normal-window 候选几何（每个只读、独立日志目录、可清楚区分）。用实际 WindowID、bounds、viewport 和图片大小决定是否达到目标；不要推断CSS视口等于外框、或仅凭预设数值认定正确。每个候选均记录窗口稳定性、业务页面布局是否完整、实际截图与图像缩放、来源身份、资源释放及整个读帧时效。
-4. 纯几何/性能探索与可授权场景分开：新候选尚不在 `PROFILES` 中，只允许走**只读试验入口**，代码上明确保证 `native_clicks=0`、`CDP click confirmations=0`。现有证据gate仍于连接Edge和构建输入对象前执行。不可用既有823/843/950等尺寸标签代替新几何证据。
+4. 纯几何/性能探索与可授权场景分开：新候选尚不在 `PROFILES` 中，只允许走**只读试验入口**，代码上明确保证 `native_clicks=0`、`CDP click confirmations=0`。现有证据gate仍于连接Edge和构建输入对象前执行。不可用既有843/950/1289等尺寸标签代替新几何证据。
 
 ## 2. 动作级来源时效初筛
 
