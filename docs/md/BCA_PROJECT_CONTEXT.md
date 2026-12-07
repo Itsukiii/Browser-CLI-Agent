@@ -1,11 +1,11 @@
 # BCA / BCA-lite — 项目总纲与跨会话共享上下文
 
 > **文件角色：** 项目级共享背景（Project Context），供新旧开发会话读取。
-> **版本：** v0.9（BCA-lite LITE-03 正式验收）
-> **更新日期：** 2026-11-26
-> **当前权威状态：** `lite` 分支 MaaFramework 路线：LITE-00 审计交付、**LITE-01 Accepted（2026-11-24）**、**LITE-02 Accepted（2026-11-26）**、**LITE-03 Accepted（2026-11-26）**，当前进入 LITE-04 Quiz Demo 设计与开发。`main` 为原 BCA-00～04 历史已验收基线；下方原 BCA 章节为历史资料，接口规划不得覆盖本节和 lite 源码。
+> **版本：** v1.0（BCA-lite LITE-04 首版固定场景正式验收）
+> **更新日期：** 2026-12-07
+> **当前权威状态：** `lite` 分支 MaaFramework 路线：LITE-00 审计交付、**LITE-01 Accepted（2026-11-24）**、**LITE-02 Accepted（2026-11-26）**、**LITE-03 Accepted（2026-11-26）**、**LITE-04 Quiz Demo Accepted（2026-12-07，首版自有 Quiz/DPR2 nonraw 场景）**；当前进入 LITE-05 雀魂实际网页适配。`main` 为原 BCA-00～04 历史已验收基线；下方原 BCA 章节为历史资料，接口规划不得覆盖本节和 lite 源码。
 
-## 0. BCA-lite 当前权威设计与交接（2026-11-26）
+## 0. BCA-lite 当前权威设计与交接（2026-12-07）
 
 ### 0.1 产品定位和技术路线
 
@@ -15,7 +15,8 @@
 - 浏览器 Target、CDP 截图和输入：复用 `src/bca/core/browser`、`Frame.pixel_to_css()`。
 - 适配基础：`src/bca/lite/bridge.py` 的 `CDPBridge` + `ObservationRef`，以及 `maa_controller.py` 的 `MaaCDPController`。
 - LITE-02 已交付：`MaaVisionFacade`（Controller/Resource/Tasker + 单 native worker），`BusinessPlugin`（纯业务），`ObservationCoordinator`（串行观察、通知、读取和一轮点击）；真实 Edge/长时/打包已验收，详情见第 0.7 节。
-- LITE-03 已交付：可安装 `bca-lite` 终端入口、严格 TOML/目标选择、prompt_toolkit 异步输入、状态去重、命令与安全退出，详见第 0.8 节；后续 LITE-04 Quiz Demo、LITE-05 雀魂、LITE-06 集成发布。
+- LITE-03 已交付：可安装 `bca-lite` 终端入口、严格 TOML/目标选择、prompt_toolkit 异步输入、状态去重、命令与安全退出，详见第 0.8 节。
+- LITE-04 已交付：正式 Quiz CLI 真实答题/视觉结算/查分闭环，首版固定自有页面 + DPR2 nonraw；见第 0.9 节。下一步 LITE-05 雀魂页面场景原型，LITE-06 集成发布。
 
 ### 0.2 已交付与验收状态
 
@@ -25,8 +26,9 @@
 | **LITE-01 · Maa CDP Bridge** | **正式 Accepted（2026-11-24）** | `docs/lite/LITE-01_ACCEPTANCE_2026-11-24.md`、`docs/lite/LITE-01_HANDOFF.md`、`docs/evidence/LITE-01-addendum/final-2026-11-24/` |
 | **LITE-02 · Vision & Plugin** | **正式 Accepted（2026-11-26）** | `docs/lite/LITE-02_ACCEPTANCE_2026-11-26.md`、`docs/lite/LITE-02_HANDOFF.md`、`docs/evidence/LITE-02/02.3/` |
 | **LITE-03 · Interactive CLI** | **正式 Accepted（2026-11-26）** | `docs/lite/LITE-03_ACCEPTANCE_2026-11-26.md`、`docs/lite/LITE-03_HANDOFF.md`、`docs/lite/CLI.md` |
-| **LITE-04 · Quiz Demo** | **设计准备** | `docs/lite/LITE-04_KICKOFF_2026-11-26.md`、`docs/md/BCA-LITE_MASTER_HANDOFF.md` 第 9 节 |
-| LITE-05～06 | 按阶段任务规划 | `docs/md/BCA-LITE_MASTER_HANDOFF.md` |
+| **LITE-04 · Quiz Demo** | **正式 Accepted（2026-12-07，受控自有页/DPR2 nonraw）** | `docs/lite/LITE-04_ACCEPTANCE_2026-12-07.md`、`docs/lite/LITE-04.3_QUIZ_CLI_PROTOTYPE_HANDOFF.md`、`docs/lite/QUIZ_CLI.md` |
+| **LITE-05 · 雀魂适配** | **开始 05.1 首个真实场景** | `docs/lite/LITE-05.1_MAJSOUL_SCENE_PROTOTYPE_TASK.md` |
+| LITE-06 · Release | 规划中 | `docs/md/BCA-LITE_MASTER_HANDOFF.md` |
 
 ### 0.3 LITE-01 可依赖的准确公共接口
 
@@ -105,6 +107,21 @@
 **限制：** 真实人工中文 IME 候选窗/退格/闪屏体验并未确认；当前正式 CLI 插件仅 `fixture`；旧 OpenCV 原生异常仍未归因；不同 OS / Python 3.12/3.13、长周期 RSS 与 native 永久卡死均需按后续阶段评估。CPU 成本为必须跟踪的性能风险，不能因为达到1Hz就声称轻量低耗。
 
 **LITE-04 接续重点：** 10s自动换题、A/B/C/D四选一、点选后确认与分数+1/-1、?即时视觉查分、跨两次操作的每步新截图+轮次证明、可见结算状态与含0的分数差、正确/错误多轮真机证据。先审设计再实现。全文见 `docs/lite/LITE-04_KICKOFF_2026-11-26.md`。
+
+---
+
+### 0.9 LITE-04 Quiz Demo 正式验收与下阶段边界（2026-12-07）
+
+**决定：LITE-04 在「自有 Quiz、CSS960×640、DPR2、100%页缩放、Capture1920×1280、Maa nonraw1080×720」的首版固定场景内正式 Accepted。** 正式裁决见 `docs/lite/LITE-04_ACCEPTANCE_2026-12-07.md`。功能实现/真实证据为 `lite@8b0ebc8e962da6997ad34274d2a6175627197f14`，实现提交 `5e53a9c9bd0041e399decaca9d34a85ce66d6787`。此处由架构会话复核源码和 GitHub 真实 Windows/Edge/Maa 原始日志，非架构端独立实机重跑。
+
+- **正式入口：** `bca-lite --config configs/quiz.example.toml --create-quiz`，创建隔离自有 Target 与每会话独立 loopback HTTP 页面；`--plugin quiz` 显式内置模式，模型/manifest 来源校验，原有 fixture/CLI 保持可用。
+- **R0+R1/R2 已组合为生产原型：** `src/bca/lite/quiz_flow.py` 中 `QuizSessionPlugin` 接入只读 Monitor；`QuizAnswerFlow` 以 Coordinator 同一独占门按步骤新截图执行选项/确认两次动作，再以新截图核对分数与回合；输入来源保持精确 ObservationRef、Frame/Target/session/document/geometry、2秒时效、唯一候选、native/CDP 双确认以及未知不重发。输入 `?` 单独获取新截图查分。
+- **真实终端示例：** 安装 wheel 的 `bca-lite.exe` 通过 ConPTY 在真实 Edge 上运行，先自动换题 `000001→000002`，输入 `a` 正确 `0→1`，输入 `A` 错误 `1→0`，共四次 native/CDP 双确认；`?` 新帧读 score=0；`quit` exit0、native released、CDP pending0/readerFalse、自有Target清理且原Target保留。故障用例在仅选项已确认后检测回合变化，停止确认；Target 消失后安全拒绝。
+- **频率和质量：** 最终短程 Monitor 含命令占用1.068Hz（空闲1.373Hz），Action最大来源age0.680秒；相关模型加载离线330 passed、29 browser deselected、1历史xfail，专项31通过；Ruff/mypy/构建及wheel安装来源一致性记录齐备。
+- **后续工作：** 当前环境CPU约3.54逻辑核、RSS峰值约160.33MiB；80%缩放/其他窗口与原生偶发故障、长时性能尚需逐步迭代。它们不自动阻塞已验证场景的完整原型验收。
+- **路线：** LITE-05 先用真实雀魂网页截图、Maa视觉与正式CLI完成一个可用场景识别→终端状态/新图查询→退出闭环，再增加牌面及动作；LITE-05.1 任务书 `docs/lite/LITE-05.1_MAJSOUL_SCENE_PROTOTYPE_TASK.md`。
+
+**长期开发制度：** 先明确场景 → 最小完整原型 → 真实端到端验收 → 随实际使用逐步增加其他场景、回归、压力和 debug；只由当前支持场景的安全/正确性风险阻断该阶段。详细规则已写入 `AGENTS.md`。
 
 ---
 
