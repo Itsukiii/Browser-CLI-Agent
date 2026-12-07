@@ -1,4 +1,11 @@
-# LITE-04 阶段进度（未完成，非最终验收）
+# LITE-04 阶段索引 · 正式 Accepted（2026-12-07，首版固定场景）
+
+> **当前权威状态：** LITE-04 首版受控 Quiz/DPR2 nonraw 正式 Accepted，见 [LITE-04_ACCEPTANCE_2026-12-07.md](LITE-04_ACCEPTANCE_2026-12-07.md)。已安装 CLI 真实答题/新帧查分、自动换题、正确错误结算及安全退出通过，详细原始证据见 [04.3-quiz-cli-prototype](../evidence/LITE-04/04.3-quiz-cli-prototype/)。
+> 实现与交接基线：`lite@8b0ebc8e962da6997ad34274d2a6175627197f14`，报告 [LITE-04.3_QUIZ_CLI_PROTOTYPE_HANDOFF.md](LITE-04.3_QUIZ_CLI_PROTOTYPE_HANDOFF.md)。进入 LITE-05，首轮任务 [LITE-05.1_MAJSOUL_SCENE_PROTOTYPE_TASK.md](LITE-05.1_MAJSOUL_SCENE_PROTOTYPE_TASK.md)。
+
+## 既往开发与实验裁决记录（以下仅保留时间顺序，不代表最新状态）
+
+**历史状态快照：** 2026-12-02 前期阶段尚未完成，以下描述按原实验时点保留供追溯。
 
 > 2026-12-02 Action精简交付：按`f62543c`裁决完成59/9/12请求计划，源码/证据`cfe0156`。DPR2 raw/nonraw等80帧小矩阵通过；80%真实缩放raw在2873×2454图像下仍超龄，故未启动受限Quiz点击。见[LITE-04.2_ACTION_STREAMLINING_HANDOFF.md](LITE-04.2_ACTION_STREAMLINING_HANDOFF.md)。旧xfail保留，整体验收仍待主会话。
 
