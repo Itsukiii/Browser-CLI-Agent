@@ -1,6 +1,6 @@
 # Browser CLI Agent (BCA)
 
-> **BCA-lite / `lite` 分支 — 当前研发路线。** 本分支采用 [MaaFramework v5.16.1](https://github.com/MaaXYZ/MaaFramework) 作为通用视觉与任务底座，BCA 自身保留 Chromium/Edge CDP Target 控制、可信观察授权与后续终端交互。**LITE-00 已交付；LITE-01 CDP × Maa 于 2026-11-24 Accepted；LITE-02 Vision & Plugin 和 LITE-03 Interactive CLI 均于 2026-11-26 正式 Accepted；当前启动 LITE-04 Quiz Demo。** 历史 BCA-00～04 的完整基线保留在 [main](https://github.com/Itsukiii/Browser-CLI-Agent/tree/main)。
+> **BCA-lite / `lite` 分支 — 当前研发路线。** 本分支采用 [MaaFramework v5.16.1](https://github.com/MaaXYZ/MaaFramework) 作为通用视觉与任务底座，BCA 自身保留 Chromium/Edge CDP Target 控制、可信观察授权与后续终端交互。**LITE-00 已交付；LITE-01/02/03 已正式 Accepted；LITE-04 Quiz Demo 于 2026-12-07 在自有 Quiz、DPR2 nonraw 场景下正式 Accepted；当前进入 LITE-05 雀魂真实页面适配。** 历史 BCA-00～04 的完整基线保留在 [main](https://github.com/Itsukiii/Browser-CLI-Agent/tree/main)。
 
 ### BCA-lite 当前进度
 
@@ -10,8 +10,18 @@
 | **LITE-01 · Maa CDP Bridge** | **Accepted（2026-11-24）** | [验收结论](docs/lite/LITE-01_ACCEPTANCE_2026-11-24.md) · [交接](docs/lite/LITE-01_HANDOFF.md) · [最终 G1/G2 证据](docs/evidence/LITE-01-addendum/final-2026-11-24/) |
 | **LITE-02 · Maa Vision / Plugin** | **Accepted（2026-11-26）** | [正式验收](docs/lite/LITE-02_ACCEPTANCE_2026-11-26.md) · [阶段索引](docs/lite/LITE-02_HANDOFF.md) · [02.3 证据](docs/evidence/LITE-02/02.3/README.md) |
 | **LITE-03 · Interactive CLI** | **Accepted（2026-11-26）** | [正式验收](docs/lite/LITE-03_ACCEPTANCE_2026-11-26.md) · [交接](docs/lite/LITE-03_HANDOFF.md) · [CLI 用法](docs/lite/CLI.md) |
-| **LITE-04 · Quiz Demo** | **设计准备** | [启动交接](docs/lite/LITE-04_KICKOFF_2026-11-26.md) · [完整规格](docs/md/BCA-LITE_MASTER_HANDOFF.md) |
-| LITE-05～06 · 雀魂 / Release | 规划中 | [总交接书](docs/md/BCA-LITE_MASTER_HANDOFF.md) |
+| **LITE-04 · Quiz Demo** | **Accepted（2026-12-07，首版固定配置）** | [正式验收](docs/lite/LITE-04_ACCEPTANCE_2026-12-07.md) · [Quiz CLI 使用说明](docs/lite/QUIZ_CLI.md) · [原始端到端证据](docs/evidence/LITE-04/04.3-quiz-cli-prototype/) |
+| **LITE-05 · 雀魂** | **开发中：首个真实场景原型** | [05.1 任务书](docs/lite/LITE-05.1_MAJSOUL_SCENE_PROTOTYPE_TASK.md) |
+| LITE-06 · Release | 规划中 | [总交接书](docs/md/BCA-LITE_MASTER_HANDOFF.md) |
+
+#### LITE-04 已验收的 Quiz CLI 端到端原型
+
+- **正式入口：** `bca-lite --config configs/quiz.example.toml --create-quiz`，创建独立自有 Quiz 页面；支持 DPR2/CSS 960×640/100% zoom、Capture1920×1280 与 Maa nonraw1080×720 的真实运行时校验。
+- **真实功能：** 自动换题观察、A/B/C/D大小写输入、每轮选项和确认双输入、正确/错误视觉结算、`?` 真正从新截图查分、`quit` 安全关闭。最终 wheel+ConPTY 真实轨迹两次答题、四次 Native/CDP 双确认，分数 `0→1→0`；换题竞争与 Target 消失有真实安全拒绝证据。
+- **验证：** 最终运行 Monitor 含命令占用1.068Hz；显式 OCR 模型 `tests/lite` 离线回归330通过/29浏览器测试deselected/1历史xfail；Ruff/mypy/构建和安装产物来源校验通过。
+- **边界：** 当前为固定场景完整原型，CPU约3.54逻辑核，80%缩放适配、跨窗口及长期性能由后续迭代逐步完善。
+
+使用说明见 [QUIZ_CLI.md](docs/lite/QUIZ_CLI.md)，验收结论见 [LITE-04_ACCEPTANCE_2026-12-07.md](docs/lite/LITE-04_ACCEPTANCE_2026-12-07.md)。下一阶段聚焦真实雀魂页面的第一个稳定可见场景。
 
 #### LITE-03 已验收的交互式 CLI
 
@@ -29,7 +39,7 @@ bca-lite --endpoint http://127.0.0.1:9341 --list-targets
 bca-lite --config configs/lite.example.toml --create-fixture
 ~~~
 
-完整使用方式见 [CLI.md](docs/lite/CLI.md)。目前生产 CLI 的内置插件为受控 `fixture`，LITE-04 将接入正式 Quiz 示例。
+Fixture 模式使用见 [CLI.md](docs/lite/CLI.md)；Quiz 模式使用见 [QUIZ_CLI.md](docs/lite/QUIZ_CLI.md)。
 
 #### LITE-02 已验收的 Vision / Plugin 基础
 
@@ -73,7 +83,7 @@ Browser CLI Agent（BCA）将浏览器连接、截图采集、页面状态解析
 
 **历史基线：BCA-00～04 均完成原架构阶段验收。** 这些源码和示例保留用于回归和参考；当前 lite 开发顺序为 LITE-04 Quiz → LITE-05 雀魂 → LITE-06 集成发布。
 
-> 当前 lite 分支具备已验收的 MaaFramework-CDP 控制器、视觉 OCR/模板、业务插件、持续观察和交互式 CLI；Quiz 与雀魂业务插件按后续阶段推进。
+> 当前 lite 分支具备已验收的 MaaFramework-CDP 控制器、视觉、交互式 CLI 与受控 Quiz 真实答题原型；LITE-05 正开展雀魂页面业务适配。
 
 ## 功能与模块
 
