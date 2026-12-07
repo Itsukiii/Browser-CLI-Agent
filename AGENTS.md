@@ -45,7 +45,7 @@
 - **只读观察不得扰动可见浏览器。** 周期截图、识别和主动刷新不得造成可见缩放、闪烁、窗口布局/焦点跳动、页面业务状态改变；无论原因来自页面脚本、CDP、Chrome/Edge 截图或模拟视口，均按产品缺陷处理。
 - **用户可见验收是核心安全/体验门槛。** 每个真实页面原型至少检查一轮正常连续观察时窗口稳定、切换 stop/resume 无额外显示扰动、独立页面功能正常，并记录真人观察或视频证据。截图正确、1Hz和自动化回归通过不能代替这个检查。
 - 保持 Target/Frame/document/geometry、一次性授权、输入双确认、unknown 不重复点击等安全协议；修复显示问题先定位 CDP 读图副作用，不以降低观察频率、隐藏窗口或放宽安全检查替代。
-- 当前 Quiz 用户实测显示闪烁及裁决参见 `docs/lite/LITE-04_NON_INTRUSIVE_OBSERVATION_DECISION_2026-12-07.md`；缺陷关闭前优先完成该定向修复与真人复验。
+- Quiz 周期截图闪烁已在 `lite@5be02b0` 技术修复，并由用户完成真人复验确认稳定；保留根因与经验见 `docs/lite/LITE-04_NON_INTRUSIVE_OBSERVATION_DECISION_2026-12-07.md`。之后的所有页面适配继续遵守非侵入式观察契约。
 
 ## Verification and delivery
 
