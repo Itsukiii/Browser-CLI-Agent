@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import math
 import time
 from collections.abc import Callable
@@ -198,15 +199,33 @@ class MaaVisionFacade:
             controller = self._native.controller
             assert controller is not None
             try:
-                succeeded = await self._submit(
-                    lambda: controller.post_click(*point).wait().succeeded
-                )
+
+                def native_click() -> bool:
+                    job = controller.post_click(*point).wait()
+                    logging.getLogger(__name__).info(
+                        "native_click frame=%s job=%s succeeded=%s",
+                        frame.frame_id,
+                        getattr(job, "job_id", None),
+                        job.succeeded,
+                    )
+                    return bool(job.succeeded)
+
+                succeeded = await self._submit(native_click)
             except asyncio.CancelledError:
                 self._bridge.finish_native_click(False)
                 raise
             except Exception:
                 return self._bridge.finish_native_click(False)
-            return self._bridge.finish_native_click(bool(succeeded))
+            cdp = self._bridge.input_outcome
+            outcome = self._bridge.finish_native_click(bool(succeeded))
+            logging.getLogger(__name__).info(
+                "input_confirmation frame=%s native=%s cdp=%s outcome=%s",
+                frame.frame_id,
+                succeeded,
+                cdp,
+                outcome,
+            )
+            return outcome
 
     async def _close(self) -> CloseReport:
         async with self._lock:

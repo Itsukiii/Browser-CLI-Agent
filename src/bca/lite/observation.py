@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import math
 import time
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, replace
 
 from .bridge import ObservationRef
@@ -46,6 +47,10 @@ class ObservationStats:
     dropped_notifications: int
     skipped_ticks: int
     last_duration: float
+
+
+class InputUncertainError(VisionError):
+    """Input may have happened; the coordinator must retire without replay."""
 
 
 class ObservationCoordinator:
@@ -262,6 +267,26 @@ class ObservationCoordinator:
                     return CommandResult(outcome, error, self._plugin.format_state(error.state))
                 after, _ = await self._refresh_locked()
                 return CommandResult(outcome, after, self._plugin.format_state(after.state))
+        except asyncio.CancelledError:
+            await self._cancel_cleanup()
+            raise
+
+    async def run_exclusive[T](self, operation: Callable[[MaaVisionFacade], Awaitable[T]]) -> T:
+        """Trusted application operation; shares the observation owner and cancellation policy."""
+        self._owner()
+        try:
+            async with self._gate:
+                self._check()
+                try:
+                    return await operation(self._facade)
+                except InputUncertainError:
+                    self._retired = True
+                    self._wake.set()
+                    raise
+                finally:
+                    if not self._facade.connected:
+                        self._retired = True
+                        self._wake.set()
         except asyncio.CancelledError:
             await self._cancel_cleanup()
             raise

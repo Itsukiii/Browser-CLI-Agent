@@ -43,6 +43,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         check=args.check,
                         once=args.once,
                         create_fixture=args.create_fixture,
+                        create_quiz=args.create_quiz,
                     )
                 except UnreleasedNativeError as exc:
                     print(

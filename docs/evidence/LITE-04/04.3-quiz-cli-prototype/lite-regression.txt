@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Project\BCA-lite
+configfile: pyproject.toml
+collected 348 items / 29 deselected / 319 selected
+
+tests\lite\test_cdp_bridge.py ...................                        [  5%]
+tests\lite\test_cli_config.py ........................                   [ 13%]
+tests\lite\test_click_outcome.py .........                               [ 16%]
+tests\lite\test_coordinator_lifecycle.py ............                    [ 20%]
+tests\lite\test_maa_native.py .....                                      [ 21%]
+tests\lite\test_observation.py ............                              [ 25%]
+tests\lite\test_quiz_action.py .......................x.....             [ 34%]
+tests\lite\test_quiz_click_gate.py .................................     [ 44%]
+tests\lite\test_quiz_controlled_probe.py ...............                 [ 49%]
+tests\lite\test_quiz_flow.py ...................                         [ 55%]
+tests\lite\test_quiz_monitor.py ......................                   [ 62%]
+tests\lite\test_quiz_ocr_probe.py ..                                     [ 63%]
+tests\lite\test_quiz_plugin.py ........................                  [ 70%]
+tests\lite\test_quiz_zoom80_geometry.py ..................               [ 76%]
+tests\lite\test_stop_settlement.py .                                     [ 76%]
+tests\lite\test_template_method.py ............                          [ 80%]
+tests\lite\test_terminal.py .....                                        [ 81%]
+tests\lite\test_vision_native.py ....................................... [ 94%]
+...................                                                      [100%]
+
+=========================== short test summary info ===========================
+XFAIL tests/lite/test_quiz_action.py::test_known_real_zoom_duplicate_must_reject - R1 blocked: real zoom-guards/0007 duplicate is below native filter
+=============== 318 passed, 29 deselected, 1 xfailed in 31.78s ================

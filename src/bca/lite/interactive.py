@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from collections import deque
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 
 from .observation import ObservationCoordinator, VisualObservation
 from .terminal import Terminal
@@ -25,7 +25,13 @@ def describe(observation: VisualObservation) -> str:
 
 
 async def interact(
-    coordinator: ObservationCoordinator, terminal: Terminal, connected: Callable[[], bool]
+    coordinator: ObservationCoordinator,
+    terminal: Terminal,
+    connected: Callable[[], bool],
+    *,
+    execute: Callable[[str], Awaitable[str]] | None = None,
+    format_observation: Callable[[VisualObservation], str] = describe,
+    help_text: str = HELP,
 ) -> None:
     active: asyncio.Task[None] | None = None
     done = asyncio.Event()
@@ -46,6 +52,8 @@ async def interact(
             elif text == "resume":
                 await coordinator.start()
                 await terminal.write("Observation resumed.")
+            elif execute is not None:
+                await terminal.write(await execute(text))
             else:
                 result = await coordinator.execute_text(text)
                 await terminal.write(f"Result: {result.outcome} {describe(result.observation)}")
@@ -71,7 +79,7 @@ async def interact(
                 if len(text) > 1024:
                     await terminal.write("Rejected: command exceeds 1024 characters.")
                 elif text == "help":
-                    await terminal.write(HELP)
+                    await terminal.write(help_text)
                 elif active is not None and not active.done():
                     await terminal.write(
                         "Busy: command rejected, not queued; submit again after result."
@@ -101,7 +109,7 @@ async def interact(
                     latest.expired,
                 )
                 if key != signature:
-                    await terminal.write("State: " + describe(latest))
+                    await terminal.write("State: " + format_observation(latest))
                     signature = key
             if not connected() and not lost_reported:
                 await terminal.write(
@@ -112,7 +120,7 @@ async def interact(
                 await active
             await asyncio.sleep(0.1)
 
-    await terminal.write(HELP)
+    await terminal.write(help_text)
     logger.handlers = [LogHandler()]
     tasks = [asyncio.create_task(read()), asyncio.create_task(updates())]
     try:

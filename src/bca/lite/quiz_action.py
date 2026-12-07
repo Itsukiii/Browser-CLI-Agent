@@ -1,9 +1,6 @@
-"""Experimental R1/R2 step observations, NOT approved for input authorization.
+"""Pure Quiz step plans/parsers for the approved owned-page CLI flow.
 
-The scoped plan follows LITE-04.2_ACTION_SCOPE_DECISION_2026-12-02.
-This module is deliberately not registered with the public CLI/Coordinator.
-Only a separately validated, owned-page experiment may consume these proposals.
-No execution, browser access or cached values.
+No browser access or cached authorization. Each action requires its exact fresh batch.
 """
 
 from __future__ import annotations

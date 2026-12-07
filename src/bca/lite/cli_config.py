@@ -30,7 +30,9 @@ def parser() -> argparse.ArgumentParser:
     result.add_argument("--config", type=Path, help="explicit TOML file; no automatic search")
     result.add_argument("--endpoint", help="loopback HTTP CDP origin")
     result.add_argument("--target", help="exact page Target ID; never a title/URL substring")
-    result.add_argument("--plugin", choices=["fixture"], help="installed built-in business plugin")
+    result.add_argument(
+        "--plugin", choices=["fixture", "quiz"], help="installed built-in business plugin"
+    )
     result.add_argument("--model", type=Path, help="explicit OCR directory (not downloaded)")
     result.add_argument("--manifest", type=Path, help="OCR source/license/SHA256 JSON")
     for key in ("interval", "callback-timeout", "max-frame-age"):
@@ -42,6 +44,9 @@ def parser() -> argparse.ArgumentParser:
     modes.add_argument("--check", action="store_true", help="validate config/resources offline")
     modes.add_argument("--once", action="store_true", help="one new visual observation then close")
     result.add_argument("--create-fixture", action="store_true", help="create and own a demo page")
+    result.add_argument(
+        "--create-quiz", action="store_true", help="own a fixed DPR2 Quiz demo page"
+    )
     return result
 
 
@@ -101,8 +106,8 @@ def load(args: argparse.Namespace) -> Settings:
         and not any(c.isspace() for c in settings.endpoint)
     ):
         raise ValueError("endpoint must be a loopback HTTP origin without credentials/query")
-    if settings.plugin != "fixture":
-        raise ValueError("unknown plugin; installed choices: fixture")
+    if settings.plugin not in ("fixture", "quiz"):
+        raise ValueError("unknown plugin; installed choices: fixture, quiz")
     if settings.log_level not in ("ERROR", "WARNING", "INFO", "DEBUG"):
         raise ValueError("unsupported log_level")
     if bool(settings.model) != bool(settings.manifest):
@@ -111,4 +116,17 @@ def load(args: argparse.Namespace) -> Settings:
         raise ValueError("--create-fixture and target are mutually exclusive")
     if args.create_fixture and (args.check or args.list_targets):
         raise ValueError("--create-fixture requires an observation session")
+    if args.create_quiz and (
+        settings.plugin != "quiz"
+        or settings.target
+        or args.create_fixture
+        or args.check
+        or args.list_targets
+    ):
+        raise ValueError("--create-quiz requires --plugin quiz and its own observation Target")
+    if settings.plugin == "quiz":
+        if not args.check and not args.list_targets and not args.create_quiz:
+            raise ValueError("Quiz prototype requires --create-quiz")
+        if args.create_fixture or settings.max_frame_age != 2 or settings.interval > 1:
+            raise ValueError("Quiz requires two-second sources and interval <= 1, no fixture")
     return settings

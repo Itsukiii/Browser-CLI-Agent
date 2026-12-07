@@ -1,0 +1,73 @@
+{
+  "events": [
+    {
+      "command": "a",
+      "kind": "correct",
+      "visible": [
+        "000002",
+        "6",
+        "6",
+        "7",
+        "2",
+        "0"
+      ],
+      "oracle": {
+        "round": "000003",
+        "score": "1"
+      },
+      "elapsed": 1.4997042999893893
+    },
+    {
+      "command": "A",
+      "kind": "wrong",
+      "visible": [
+        "000003",
+        "2",
+        "3",
+        "2",
+        "9",
+        "7"
+      ],
+      "oracle": {
+        "round": "000004",
+        "score": "0"
+      },
+      "elapsed": 1.5579541000188328
+    }
+  ],
+  "start": 1796624090.121435,
+  "command": [
+    "D:\\Project\\BCA-lite\\.venv\\Scripts\\bca-lite.exe",
+    "--config",
+    "D:\\Project\\BCA-lite\\configs\\lite.example.toml",
+    "--plugin",
+    "quiz",
+    "--create-quiz",
+    "--log-level",
+    "INFO"
+  ],
+  "target": "F02CD318D9B45E6B4DC299940DD5AB41",
+  "automatic_rounds": [
+    [
+      "000001",
+      "2",
+      "7",
+      "6",
+      "4",
+      "2"
+    ],
+    [
+      "000002",
+      "6",
+      "6",
+      "7",
+      "2",
+      "0"
+    ]
+  ],
+  "score_query": "bca-lite> ?\nbca-lite>INFO: quiz_monitor {\"frame\": \"0d004ec1-cb73-4bbb-a266-8284c4c1f79e\", \"round\": \"000004\", \"question\": 0, \"options\": [2, 0, 1, 4], \"completed\": 171010.3921941, \"ag\ne\": 0.28468339997925796}\nbca-lite>Score: 0 frame=dbee5e8a-142e-4674-a41e-68ecb6f3af61 (fresh screenshot)\nbca-lite>",
+  "exit_status": 0,
+  "remaining_owned": [],
+  "original_preserved": true,
+  "end": 1796624110.711092
+}

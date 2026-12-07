@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Project\BCA-lite\tests\lite\quiz_cli_probe.py", line 135, in <module>
+    asyncio.run(run(Path(sys.argv[1])))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\wutong\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\wutong\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\wutong\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 720, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\Project\BCA-lite\tests\lite\quiz_cli_probe.py", line 50, in run
+    await console.expect("Bound Target")
+  File "D:\Project\BCA-lite\tests\lite\test_real_cli.py", line 66, in expect
+    raise AssertionError(f"CLI exited before {text}: {self.plain()[-1500:]}")
+AssertionError: CLI exited before Bound Target: INFO CDP connected
+INFO CDP attached target=8796DFF5EFABBA8EE88F0D6D4C26B566 session=79802081E42651FE39885C2CFEB83B8F
+Close: released=True errors=()
+Quiz observations: ObservationStats(completed=1, valid=0, dropped_notifications=0, skipped_ticks=0, last_duration=0.6543328000116162)
+INFO CDP invalidated category=browser.disconnected
+CDP closed: pending=0 reader=False
+ValueError: Quiz startup visual validation failed: VisionError
+

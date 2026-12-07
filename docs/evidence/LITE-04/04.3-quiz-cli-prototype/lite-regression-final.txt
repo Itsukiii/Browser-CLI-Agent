@@ -1,0 +1,31 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Project\BCA-lite
+configfile: pyproject.toml
+collected 360 items / 29 deselected / 331 selected
+
+tests\lite\test_cdp_bridge.py ...................                        [  5%]
+tests\lite\test_cli_config.py ......................s.                   [ 12%]
+tests\lite\test_click_outcome.py .......s.                               [ 15%]
+tests\lite\test_coordinator_lifecycle.py sss.........                    [ 19%]
+tests\lite\test_maa_native.py .....                                      [ 20%]
+tests\lite\test_observation.py ..sssssss...                              [ 24%]
+tests\lite\test_quiz_action.py .......................x.....             [ 33%]
+tests\lite\test_quiz_click_gate.py .................................     [ 43%]
+tests\lite\test_quiz_controlled_probe.py ...............                 [ 47%]
+tests\lite\test_quiz_flow.py ...............................             [ 57%]
+tests\lite\test_quiz_monitor.py ......................                   [ 63%]
+tests\lite\test_quiz_ocr_probe.py ss                                     [ 64%]
+tests\lite\test_quiz_plugin.py ........................                  [ 71%]
+tests\lite\test_quiz_zoom80_geometry.py ..................               [ 77%]
+tests\lite\test_stop_settlement.py s                                     [ 77%]
+tests\lite\test_template_method.py ............                          [ 80%]
+tests\lite\test_terminal.py .....                                        [ 82%]
+tests\lite\test_vision_native.py ....................sssssssssssssssss.s [ 94%]
+s...............sss                                                      [100%]
+
+=========================== short test summary info ===========================
+SKIPPED [1] tests\lite\test_cli_config.py:116: explicit model required
+SKIPPED [36] tests\lite\test_vision_native.py:28: set BCA_OCR_MODEL to an explicitly provisioned ppocr-v3-en directory
+XFAIL tests/lite/test_quiz_action.py::test_known_real_zoom_duplicate_must_reject - R1 blocked: real zoom-guards/0007 duplicate is below native filter
+========= 293 passed, 37 skipped, 29 deselected, 1 xfailed in 17.30s ==========
