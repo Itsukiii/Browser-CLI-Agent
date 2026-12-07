@@ -22,6 +22,8 @@ from bca.lite.vision import MaaVisionFacade
 from bca.lite.vision_resources import ResourceSpec
 from bca.lite.vision_types import RecognitionStatus, VisionError
 from examples.browser_end_to_end import evaluate
+from tests.lite.quiz_controlled_guard import check_controlled_capture, controlled_gate
+from tests.lite.quiz_controlled_probe import CANDIDATES, set_window
 from tests.lite.quiz_owned_click_guard import check_capture, evidence_gate
 from tests.lite.quiz_perf_lab import environment
 from tests.lite.quiz_zoom80_geometry import restore_baseline_window, settle_zoom80
@@ -33,12 +35,16 @@ def gate(root):
     return evidence_gate(root, os.environ.get("BCA_QUIZ_OWNED_CLICK_EXPERIMENT"))
 
 
-async def run(output, root, bundle, *, zoom80_baseline=False, geometry_only=False):
+async def run(
+    output, root, bundle, *, zoom80_baseline=False, geometry_only=False, controlled=False
+):
     if geometry_only and not zoom80_baseline:
         raise VisionError("geometry-only requires zoom80 baseline setup")
     evidence = gate(root)  # Before connecting or creating any input-capable object.
+    profile = controlled_gate() if controlled else None
     output.mkdir(parents=True, exist_ok=False)
     report = dict(gate=evidence, environment=environment(), flows=[], confirmations=[])
+    report["controlled_profile"] = profile
     report["mode"] = "geometry-only" if geometry_only else "click"
     session = BrowserSession(os.environ["BCA_CDP_ENDPOINT"])
     capture, inputs = BrowserCaptureProvider(session), BrowserInputProvider(session)
@@ -61,7 +67,7 @@ async def run(output, root, bundle, *, zoom80_baseline=False, geometry_only=Fals
             (2, False, ("correct", "wrong")),
             (80, False, ("correct", "wrong")),
         ]
-        if zoom80_baseline:
+        if zoom80_baseline or controlled:
             configurations = [(80, False, ("correct", "wrong"))]
         for dpr, raw, commands in configurations:
             zoom = dpr == 80
@@ -142,9 +148,23 @@ async def run(output, root, bundle, *, zoom80_baseline=False, geometry_only=Fals
                     await evaluate(session, f"document.title={json.dumps(TITLE)}")
                     await session.send("Page.bringToFront")
                     await asyncio.sleep(0.6)
+                    if controlled:
+                        flow["focus"] = desktop_key(None)
                     flow["zoom"] = {}
                     await settle_zoom80(session, target, document_url, flow["zoom"])
-                if zoom and zoom80_baseline:
+                controlled_window = None
+                if zoom and controlled:
+                    flow["window_setup"] = {}
+                    controlled_window = await set_window(
+                        session,
+                        target,
+                        flow["zoom"]["initial"]["window"]["windowId"],
+                        CANDIDATES["b"],
+                        flow["window_setup"],
+                    )
+                    if controlled_window["window"]["bounds"] != profile["bounds"]:
+                        raise VisionError("controlled window bounds not admitted")
+                elif zoom and zoom80_baseline:
                     flow["window_setup"] = {}
                     await restore_baseline_window(
                         session,
@@ -170,6 +190,7 @@ async def run(output, root, bundle, *, zoom80_baseline=False, geometry_only=Fals
                             target=target,
                             binding=bridge.binding,
                             document_url=document_url,
+                            controlled_window=controlled_window,
                             **expectations,
                         ):
                             coordinator._check()
@@ -208,7 +229,17 @@ async def run(output, root, bundle, *, zoom80_baseline=False, geometry_only=Fals
                                 or parsed.snapshot is None
                             ):
                                 raise VisionError("stop experiment: invalid fresh " + step)
-                            live = check_capture(batch, config, target, binding, document_url)
+                            if controlled:
+                                actual_window = await session.connection.send(
+                                    "Browser.getWindowForTarget", {"targetId": target}
+                                )
+                                if actual_window != controlled_window["window"]:
+                                    raise VisionError("controlled window drift")
+                                live = check_controlled_capture(
+                                    batch, config, target, binding, document_url, profile
+                                )
+                            else:
+                                live = check_capture(batch, config, target, binding, document_url)
                             frame_id = batch.capture.source_ref.frame.frame_id
                             if frame_id in seen_frames:
                                 raise VisionError("reused observation frame")
@@ -240,6 +271,7 @@ async def run(output, root, bundle, *, zoom80_baseline=False, geometry_only=Fals
                             target=target,
                             binding=bridge.binding,
                             document_url=document_url,
+                            controlled_window=controlled_window,
                         ):
                             coordinator._check()
                             if time.monotonic() - start >= 10:
@@ -265,7 +297,19 @@ async def run(output, root, bundle, *, zoom80_baseline=False, geometry_only=Fals
                             current_geometry = await measure_geometry(session)
                             if current_geometry != batch.capture.source_ref.geometry:
                                 raise VisionError("geometry changed before input")
-                            admission = check_capture(batch, config, target, binding, document_url)
+                            if controlled:
+                                actual_window = await session.connection.send(
+                                    "Browser.getWindowForTarget", {"targetId": target}
+                                )
+                                if actual_window != controlled_window["window"]:
+                                    raise VisionError("controlled window drift before input")
+                                admission = check_controlled_capture(
+                                    batch, config, target, binding, document_url, profile
+                                )
+                            else:
+                                admission = check_capture(
+                                    batch, config, target, binding, document_url
+                                )
                             age = admission["age"]
                             input_start = time.monotonic()
                             outcome = await facade.click(
@@ -371,7 +415,7 @@ async def run(output, root, bundle, *, zoom80_baseline=False, geometry_only=Fals
                 except Exception as exc:
                     flow["error"] = repr(exc)
                     raise  # No retry and no further click flow after any failure.
-                if zoom and not zoom80_baseline:
+                if zoom and not zoom80_baseline and not controlled:
                     desktop_key(0x30)
             close = await coordinator.aclose()
             report.setdefault("closes", []).append(dataclasses.asdict(close))
@@ -409,5 +453,6 @@ if __name__ == "__main__":
                 bundle,
                 zoom80_baseline="--zoom80-baseline" in sys.argv[3:],
                 geometry_only="--geometry-only" in sys.argv[3:],
+                controlled="--controlled" in sys.argv[3:],
             )
         )

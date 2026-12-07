@@ -96,6 +96,8 @@ def desktop_key(key):
     u.GetWindowTextW(ctypes.c_void_p(hwnd), title, 512)
     if hwnd != handles[0]:
         raise RuntimeError("Owned Edge fixture is not foreground; no keys sent")
+    if key is None:
+        return {"foreground_owned": True, "focus_only": True}
     u.keybd_event(0x11, 0, 0, 0)
     try:
         u.keybd_event(key, 0, 0, 0)

@@ -1,0 +1,17 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Project\BCA-lite
+configfile: pyproject.toml
+collected 177 items
+
+tests\lite\test_quiz_controlled_probe.py ...............                 [  8%]
+tests\lite\test_quiz_zoom80_geometry.py ..................               [ 18%]
+tests\lite\test_quiz_click_gate.py .................................     [ 37%]
+tests\lite\test_quiz_action.py .......................x.....             [ 53%]
+tests\lite\test_vision_native.py ....................................... [ 75%]
+...................                                                      [ 86%]
+tests\lite\test_cli_config.py ........................                   [100%]
+
+=========================== short test summary info ===========================
+XFAIL tests/lite/test_quiz_action.py::test_known_real_zoom_duplicate_must_reject - R1 blocked: real zoom-guards/0007 duplicate is below native filter
+======================= 176 passed, 1 xfailed in 17.08s =======================
