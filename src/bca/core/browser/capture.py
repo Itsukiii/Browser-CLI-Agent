@@ -181,7 +181,9 @@ class BrowserCaptureProvider(CaptureProvider):
                         x, y, w, h = region
                         if x + w > before.width or y + h > before.height:
                             raise ValidationError("capture region exceeds the visible viewport")
-                    # No CDP clip: avoid transient viewport emulation/resize during capture.
+                    # No clip: avoid additional viewport emulation. An already
+                    # emulated Target must also match its visible view to the
+                    # surface capture scale (owned Quiz setup does this once).
                     response = await session.send(
                         "Page.captureScreenshot",
                         {

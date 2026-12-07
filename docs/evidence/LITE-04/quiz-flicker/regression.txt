@@ -1,0 +1,77 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\Project\BCA-lite
+configfile: pyproject.toml
+collected 600 items / 33 deselected / 567 selected
+
+tests\lite\test_cdp_bridge.py ...................                        [  3%]
+tests\lite\test_cli_config.py ........................                   [  7%]
+tests\lite\test_click_outcome.py .........                               [  9%]
+tests\lite\test_coordinator_lifecycle.py ............                    [ 11%]
+tests\lite\test_maa_native.py .....                                      [ 12%]
+tests\lite\test_observation.py ............                              [ 14%]
+tests\lite\test_quiz_action.py .......................x.....             [ 19%]
+tests\lite\test_quiz_click_gate.py .................................     [ 25%]
+tests\lite\test_quiz_controlled_probe.py ...............                 [ 27%]
+tests\lite\test_quiz_flow.py ........................................... [ 35%]
+...................                                                      [ 38%]
+tests\lite\test_quiz_monitor.py ......................                   [ 42%]
+tests\lite\test_quiz_ocr_probe.py ..                                     [ 43%]
+tests\lite\test_quiz_plugin.py ........................                  [ 47%]
+tests\lite\test_quiz_view.py FFFF                                        [ 47%]
+tests\lite\test_quiz_zoom80_geometry.py ..................               [ 51%]
+tests\lite\test_stop_settlement.py .                                     [ 51%]
+tests\lite\test_template_method.py ............                          [ 53%]
+tests\lite\test_terminal.py .....                                        [ 54%]
+tests\lite\test_vision_native.py ....................................... [ 61%]
+...................                                                      [ 64%]
+tests\core\browser\test_capture.py ..................................... [ 71%]
+.................                                                        [ 74%]
+tests\core\browser\test_connection.py ........................           [ 78%]
+tests\core\browser\test_end_to_end.py ...................                [ 81%]
+tests\core\browser\test_input.py ....................................... [ 88%]
+....................                                                     [ 92%]
+tests\core\browser\test_navigation_debug.py ...............              [ 94%]
+tests\core\browser\test_refresh.py ...................                   [ 98%]
+tests\core\browser\test_session.py ...........                           [100%]
+
+================================== FAILURES ===================================
+______________ test_native_dpr_keeps_unit_input_scale[1.5-1-1.5] ______________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+___________ test_native_dpr_keeps_unit_input_scale[1.875-1.25-1.5] ____________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+________________ test_native_dpr_keeps_unit_input_scale[2-1-2] ________________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+_____________ test_initial_geometry_failure_does_not_mutate_view ______________
+async def functions are not natively supported.
+You need to install a suitable plugin for your async framework, for example:
+  - anyio
+  - pytest-asyncio
+  - pytest-tornasync
+  - pytest-trio
+  - pytest-twisted
+=========================== short test summary info ===========================
+XFAIL tests/lite/test_quiz_action.py::test_known_real_zoom_duplicate_must_reject - R1 blocked: real zoom-guards/0007 duplicate is below native filter
+FAILED tests/lite/test_quiz_view.py::test_native_dpr_keeps_unit_input_scale[1.5-1-1.5]
+FAILED tests/lite/test_quiz_view.py::test_native_dpr_keeps_unit_input_scale[1.875-1.25-1.5]
+FAILED tests/lite/test_quiz_view.py::test_native_dpr_keeps_unit_input_scale[2-1-2]
+FAILED tests/lite/test_quiz_view.py::test_initial_geometry_failure_does_not_mutate_view
+========== 4 failed, 562 passed, 33 deselected, 1 xfailed in 47.58s ===========

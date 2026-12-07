@@ -21,6 +21,22 @@ if TYPE_CHECKING:
 _RETAINED: list[object] = []
 
 
+async def configure_quiz_view(session: BrowserSession) -> float:
+    """Fix CSS size without overriding the platform DPR or input scale."""
+    from bca.core.browser.geometry import measure_geometry
+
+    initial = await measure_geometry(session)
+    native_scale = initial.dpr / initial.zoom
+    await session.send(
+        "Emulation.setDeviceMetricsOverride",
+        {"width": 960, "height": 640, "deviceScaleFactor": 0, "mobile": False},
+    )
+    # With native DPR, Chromium's surface capture uses dpfactor=1: its
+    # temporary widget size/scale already equal the normal visible view.
+    # Non-unit emulation scale would also alter CDP input hit testing.
+    return native_scale
+
+
 class UnreleasedNativeError(RuntimeError):
     """Dependencies retained; process termination is required, not normal loop shutdown."""
 
@@ -78,6 +94,7 @@ async def run(
         plugin: BusinessPlugin = FixturePlugin(resources, roi=settings.roi)
         quiz_plugin: QuizSessionPlugin | None = None
         document = ""
+        quiz_dpr = 2.0
         if check:
             print(
                 f"Config and {settings.plugin} resources valid; OCR provenance and SHA256 verified."
@@ -131,7 +148,9 @@ async def run(
                 raise ValueError("selected page Target no longer exists; no fallback")
         assert target is not None
         await session.bind(target)
-        if owned:
+        if create_quiz:
+            quiz_dpr = await configure_quiz_view(session)
+        elif owned:
             await session.send(
                 "Emulation.setDeviceMetricsOverride",
                 {
@@ -141,6 +160,7 @@ async def run(
                     "mobile": False,
                 },
             )
+        if owned:
             await session.send("Page.bringToFront")
         await capture.start()
         await inputs.start()
@@ -154,7 +174,9 @@ async def run(
             max_frame_age=settings.max_frame_age,
         )
         if create_quiz:
-            quiz_plugin = QuizSessionPlugin(resources, bridge.binding, document)
+            quiz_plugin = QuizSessionPlugin(
+                resources, bridge.binding, document, native_dpr=quiz_dpr
+            )
             plugin = quiz_plugin
         coordinator = ObservationCoordinator(
             MaaVisionFacade(bridge, plugin.resources, raw_size=not create_quiz),

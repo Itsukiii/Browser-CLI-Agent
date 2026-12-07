@@ -26,9 +26,15 @@ class QuizSessionPlugin:
     plugin_id = "quiz"
 
     def __init__(
-        self, resources: ResourceSpec, binding: tuple[str | None, str | None, int], document: str
+        self,
+        resources: ResourceSpec,
+        binding: tuple[str | None, str | None, int],
+        document: str,
+        *,
+        native_dpr: float = 2.0,
     ):
         self.resources, self.binding, self.document = resources, binding, document
+        self.native_dpr = native_dpr
         self.quiz = QuizPlugin(resources)
         self.monitor = QuizMonitor()
 
@@ -43,9 +49,9 @@ class QuizSessionPlugin:
             and f.session_id == self.binding[1]
             and g.document[0] == self.document
             and (c.width, c.height) == (1080, 720)
-            and (f.width, f.height) == (1920, 1280)
+            and (f.width, f.height) == (round(960 * self.native_dpr), round(640 * self.native_dpr))
             and (g.width, g.height) == (960, 640)
-            and math.isclose(g.dpr, 2, abs_tol=1e-6)
+            and math.isclose(g.dpr, self.native_dpr, abs_tol=1e-6)
             and math.isclose(g.zoom, 1, abs_tol=1e-6)
             and (v.width, v.height, v.capture_width, v.capture_height) == (960, 640, 960, 640)
             and (v.capture_x, v.capture_y, v.scroll_x, v.scroll_y, g.scroll_x, g.scroll_y)

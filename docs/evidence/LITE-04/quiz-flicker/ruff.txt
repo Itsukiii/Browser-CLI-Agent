@@ -1,0 +1,374 @@
+E401 [*] Multiple imports on one line
+ --> .tmp-flicker.py:1:1
+  |
+1 | import asyncio,ctypes,json,time,threading,base64,sys
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2 | from pathlib import Path
+3 | from contextlib import AsyncExitStack
+  |
+help: Split imports
+  |
+  - import asyncio,ctypes,json,time,threading,base64,sys
+1 + import asyncio
+2 + import ctypes
+3 + import json
+4 + import time
+5 + import threading
+6 + import base64
+7 + import sys
+8 | from pathlib import Path
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> .tmp-flicker.py:1:1
+  |
+1 | / import asyncio,ctypes,json,time,threading,base64,sys
+2 | | from pathlib import Path
+3 | | from contextlib import AsyncExitStack
+4 | | from bca.core.browser import BrowserSession
+5 | | from bca.lite.quiz_assets import quiz_html,quiz_vision_bundle
+6 | | from bca.lite.quiz_page import serve_quiz
+7 | | from examples.browser_end_to_end import evaluate
+  | |________________________________________________^
+8 |   u=ctypes.windll.user32
+9 |   CB=ctypes.WINFUNCTYPE(ctypes.c_bool,ctypes.c_void_p,ctypes.c_void_p)
+  |
+help: Organize imports
+   |
+   - import asyncio,ctypes,json,time,threading,base64,sys
+1  + import asyncio
+2  + import base64
+3  + import ctypes
+4  + import json
+5  + import sys
+6  + import threading
+7  + import time
+8  + from contextlib import AsyncExitStack
+9  | from pathlib import Path
+   - from contextlib import AsyncExitStack
+10 +
+11 | from bca.core.browser import BrowserSession
+   - from bca.lite.quiz_assets import quiz_html,quiz_vision_bundle
+12 + from bca.lite.quiz_assets import quiz_html, quiz_vision_bundle
+13 | from bca.lite.quiz_page import serve_quiz
+14 | from examples.browser_end_to_end import evaluate
+15 +
+16 | u=ctypes.windll.user32
+   |
+
+F401 [*] `contextlib.AsyncExitStack` imported but unused
+ --> .tmp-flicker.py:3:24
+  |
+1 | import asyncio,ctypes,json,time,threading,base64,sys
+2 | from pathlib import Path
+3 | from contextlib import AsyncExitStack
+  |                        ^^^^^^^^^^^^^^
+4 | from bca.core.browser import BrowserSession
+5 | from bca.lite.quiz_assets import quiz_html,quiz_vision_bundle
+  |
+help: Remove unused import: `contextlib.AsyncExitStack`
+  |
+2 | from pathlib import Path
+  - from contextlib import AsyncExitStack
+3 | from bca.core.browser import BrowserSession
+  |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:13:41
+   |
+11 |  out=[]
+12 |  def cb(h,_):
+13 |   name=ctypes.create_unicode_buffer(256);u.GetClassNameW(h,name,256)
+   |                                         ^
+14 |   title=ctypes.create_unicode_buffer(256);u.GetWindowTextW(h,title,256)
+15 |   r=(ctypes.c_long*4)();u.GetWindowRect(h,r)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:14:42
+   |
+12 |  def cb(h,_):
+13 |   name=ctypes.create_unicode_buffer(256);u.GetClassNameW(h,name,256)
+14 |   title=ctypes.create_unicode_buffer(256);u.GetWindowTextW(h,title,256)
+   |                                          ^
+15 |   r=(ctypes.c_long*4)();u.GetWindowRect(h,r)
+16 |   out.append(dict(hwnd=h,cls=name.value,title=title.value,rect=list(r)))
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:15:24
+   |
+13 |   name=ctypes.create_unicode_buffer(256);u.GetClassNameW(h,name,256)
+14 |   title=ctypes.create_unicode_buffer(256);u.GetWindowTextW(h,title,256)
+15 |   r=(ctypes.c_long*4)();u.GetWindowRect(h,r)
+   |                        ^
+16 |   out.append(dict(hwnd=h,cls=name.value,title=title.value,rect=list(r)))
+17 |   return True
+   |
+
+E701 Multiple statements on one line (colon)
+  --> .tmp-flicker.py:19:11
+   |
+17 |   return True
+18 |  c=CB(cb)
+19 |  if parent:u.EnumChildWindows(ctypes.c_void_p(parent),c,0)
+   |           ^
+20 |  else:u.EnumWindows(c,0)
+21 |  return out
+   |
+
+E701 Multiple statements on one line (colon)
+  --> .tmp-flicker.py:20:6
+   |
+18 |  c=CB(cb)
+19 |  if parent:u.EnumChildWindows(ctypes.c_void_p(parent),c,0)
+20 |  else:u.EnumWindows(c,0)
+   |      ^
+21 |  return out
+22 | async def main():
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:23:23
+   |
+21 |  return out
+22 | async def main():
+23 |  out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=False)
+   |                       ^
+24 |  s=BrowserSession('http://127.0.0.1:9341');await s.connect();target=None;report=[]
+25 |  try:
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:24:43
+   |
+22 | async def main():
+23 |  out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=False)
+24 |  s=BrowserSession('http://127.0.0.1:9341');await s.connect();target=None;report=[]
+   |                                           ^
+25 |  try:
+26 |   with quiz_vision_bundle() as bundle:
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:24:61
+   |
+22 | async def main():
+23 |  out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=False)
+24 |  s=BrowserSession('http://127.0.0.1:9341');await s.connect();target=None;report=[]
+   |                                                             ^
+25 |  try:
+26 |   with quiz_vision_bundle() as bundle:
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:24:73
+   |
+22 | async def main():
+23 |  out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=False)
+24 |  s=BrowserSession('http://127.0.0.1:9341');await s.connect();target=None;report=[]
+   |                                                                         ^
+25 |  try:
+26 |   with quiz_vision_bundle() as bundle:
+   |
+
+E501 Line too long (121 > 100)
+  --> .tmp-flicker.py:28:101
+   |
+26 |   with quiz_vision_bundle() as bundle:
+27 |    async with serve_quiz(quiz_html(bundle)) as url:
+28 |     target=(await s.connection.send('Target.createTarget',{'url':url,'newWindow':True}))['targetId'];await s.bind(target)
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^
+29 |     await evaluate(s,"document.title='BCA-flicker-isolation'")
+30 |     await s.send('Page.bringToFront');await asyncio.sleep(1)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:28:101
+   |
+26 |   with quiz_vision_bundle() as bundle:
+27 |    async with serve_quiz(quiz_html(bundle)) as url:
+28 |     target=(await s.connection.send('Target.createTarget',{'url':url,'newWindow':True}))['targetId'];await s.bind(target)
+   |                                                                                                     ^
+29 |     await evaluate(s,"document.title='BCA-flicker-isolation'")
+30 |     await s.send('Page.bringToFront');await asyncio.sleep(1)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:30:38
+   |
+28 |     target=(await s.connection.send('Target.createTarget',{'url':url,'newWindow':True}))['targetId'];await s.bind(target)
+29 |     await evaluate(s,"document.title='BCA-flicker-isolation'")
+30 |     await s.send('Page.bringToFront');await asyncio.sleep(1)
+   |                                      ^
+31 |     top=next(x for x in windows() if 'BCA-flicker-isolation' in x['title']);hwnd=top['hwnd']
+32 |     for mode in ('idle','surface','window','matched'):
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:31:76
+   |
+29 |     await evaluate(s,"document.title='BCA-flicker-isolation'")
+30 |     await s.send('Page.bringToFront');await asyncio.sleep(1)
+31 |     top=next(x for x in windows() if 'BCA-flicker-isolation' in x['title']);hwnd=top['hwnd']
+   |                                                                            ^
+32 |     for mode in ('idle','surface','window','matched'):
+33 |      params=dict(width=960,height=640,deviceScaleFactor=2,mobile=False)
+   |
+
+E701 Multiple statements on one line (colon)
+  --> .tmp-flicker.py:39:24
+   |
+37 |       params.update(scale=2/dpi,dontSetVisibleSize=True)
+38 |      await s.send('Emulation.setDeviceMetricsOverride',params)
+39 |      if mode=='matched':await s.send('Emulation.setVisibleSize',{'width':int(960*2/dpi),'height':int(640*2/dpi)})
+   |                        ^
+40 |      await asyncio.sleep(.5)
+41 |      samples=[];stop=threading.Event()
+   |
+
+E501 Line too long (113 > 100)
+  --> .tmp-flicker.py:39:101
+   |
+37 |       params.update(scale=2/dpi,dontSetVisibleSize=True)
+38 |      await s.send('Emulation.setDeviceMetricsOverride',params)
+39 |      if mode=='matched':await s.send('Emulation.setVisibleSize',{'width':int(960*2/dpi),'height':int(640*2/dpi)})
+   |                                                                                                     ^^^^^^^^^^^^^
+40 |      await asyncio.sleep(.5)
+41 |      samples=[];stop=threading.Event()
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:41:16
+   |
+39 |      if mode=='matched':await s.send('Emulation.setVisibleSize',{'width':int(960*2/dpi),'height':int(640*2/dpi)})
+40 |      await asyncio.sleep(.5)
+41 |      samples=[];stop=threading.Event()
+   |                ^
+42 |      def poll():
+43 |       while not stop.is_set():
+   |
+
+B023 Function definition does not bind loop variable `stop`
+  --> .tmp-flicker.py:43:17
+   |
+41 |      samples=[];stop=threading.Event()
+42 |      def poll():
+43 |       while not stop.is_set():
+   |                 ^^^^
+44 |        samples.append({'t':time.perf_counter(),'windows':windows(hwnd)});time.sleep(.005)
+45 |      thread=threading.Thread(target=poll);thread.start();events=[]
+   |
+
+B023 Function definition does not bind loop variable `samples`
+  --> .tmp-flicker.py:44:8
+   |
+42 |      def poll():
+43 |       while not stop.is_set():
+44 |        samples.append({'t':time.perf_counter(),'windows':windows(hwnd)});time.sleep(.005)
+   |        ^^^^^^^
+45 |      thread=threading.Thread(target=poll);thread.start();events=[]
+46 |      try:
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:44:73
+   |
+42 |      def poll():
+43 |       while not stop.is_set():
+44 |        samples.append({'t':time.perf_counter(),'windows':windows(hwnd)});time.sleep(.005)
+   |                                                                         ^
+45 |      thread=threading.Thread(target=poll);thread.start();events=[]
+46 |      try:
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:45:42
+   |
+43 |       while not stop.is_set():
+44 |        samples.append({'t':time.perf_counter(),'windows':windows(hwnd)});time.sleep(.005)
+45 |      thread=threading.Thread(target=poll);thread.start();events=[]
+   |                                          ^
+46 |      try:
+47 |       for i in range(5):
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:45:57
+   |
+43 |       while not stop.is_set():
+44 |        samples.append({'t':time.perf_counter(),'windows':windows(hwnd)});time.sleep(.005)
+45 |      thread=threading.Thread(target=poll);thread.start();events=[]
+   |                                                         ^
+46 |      try:
+47 |       for i in range(5):
+   |
+
+E501 Line too long (131 > 100)
+  --> .tmp-flicker.py:50:101
+   |
+48 |        t=time.perf_counter()
+49 |        if mode!='idle':
+50 |         response=await s.send('Page.captureScreenshot',{'format':'png','fromSurface':mode!='window','captureBeyondViewport':False})
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+51 |         (out/f'{mode}-{i}.png').write_bytes(base64.b64decode(response['data']))
+52 |        events.append([t,time.perf_counter()]);await asyncio.sleep(.75)
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:52:46
+   |
+50 |         response=await s.send('Page.captureScreenshot',{'format':'png','fromSurface':mode!='window','captureBeyondViewport':False})
+51 |         (out/f'{mode}-{i}.png').write_bytes(base64.b64decode(response['data']))
+52 |        events.append([t,time.perf_counter()]);await asyncio.sleep(.75)
+   |                                              ^
+53 |      finally:stop.set();thread.join()
+54 |      report.append(dict(mode=mode,params=params,top=top,samples=samples,events=events,geometry=await evaluate(s,'({w:innerWidth,h:inne…
+   |
+
+E701 Multiple statements on one line (colon)
+  --> .tmp-flicker.py:53:13
+   |
+51 |         (out/f'{mode}-{i}.png').write_bytes(base64.b64decode(response['data']))
+52 |        events.append([t,time.perf_counter()]);await asyncio.sleep(.75)
+53 |      finally:stop.set();thread.join()
+   |             ^
+54 |      report.append(dict(mode=mode,params=params,top=top,samples=samples,events=events,geometry=await evaluate(s,'({w:innerWidth,h:inne…
+55 |      (out/'report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+   |
+
+E702 Multiple statements on one line (semicolon)
+  --> .tmp-flicker.py:53:24
+   |
+51 |         (out/f'{mode}-{i}.png').write_bytes(base64.b64decode(response['data']))
+52 |        events.append([t,time.perf_counter()]);await asyncio.sleep(.75)
+53 |      finally:stop.set();thread.join()
+   |                        ^
+54 |      report.append(dict(mode=mode,params=params,top=top,samples=samples,events=events,geometry=await evaluate(s,'({w:innerWidth,h:inne…
+55 |      (out/'report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+   |
+
+E501 Line too long (168 > 100)
+  --> .tmp-flicker.py:54:101
+   |
+52 | …5)
+53 | …
+54 | …les,events=events,geometry=await evaluate(s,'({w:innerWidth,h:innerHeight,dpr:devicePixelRatio})')))
+   |                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+55 | …ding='utf-8')
+56 | …
+   |
+
+E701 Multiple statements on one line (colon)
+  --> .tmp-flicker.py:57:12
+   |
+55 |      (out/'report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+56 |  finally:
+57 |   if target:await s.connection.send('Target.closeTarget',{'targetId':target})
+   |            ^
+58 |   await s.close()
+59 | asyncio.run(main())
+   |
+
+Found 30 errors.
+[*] 3 fixable with `--fix`.

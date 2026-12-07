@@ -135,9 +135,11 @@ def test_quiz_explicit_mode():
 
 
 @pytest.mark.parametrize(
-    "fault", [None, "raw", "maa", "geometry", "document", "binding", "age", "expired", "crop"]
+    "fault",
+    [None, "raw", "maa", "geometry", "document", "binding", "age", "expired", "crop", "dpr"],
 )
-def test_owned_quiz_capture_guard(fault):
+@pytest.mark.parametrize("dpr", [1, 1.25, 1.5, 2])
+def test_owned_quiz_capture_guard(fault, dpr):
     import time
 
     from bca.lite.quiz_flow import QuizSessionPlugin
@@ -145,6 +147,7 @@ def test_owned_quiz_capture_guard(fault):
     plugin = object.__new__(QuizSessionPlugin)
     plugin.binding = ("target", "session", 2)
     plugin.document = "owned"
+    plugin.native_dpr = dpr
     v = NS(
         width=960,
         height=640,
@@ -155,13 +158,21 @@ def test_owned_quiz_capture_guard(fault):
         scroll_x=0,
         scroll_y=0,
     )
-    g = NS(width=960, height=640, dpr=2, zoom=1, document=("owned", 1), scroll_x=0, scroll_y=0)
-    frame = NS(width=1920, height=1280, page_id="target", session_id="session", viewport=v)
+    g = NS(width=960, height=640, dpr=dpr, zoom=1, document=("owned", 1), scroll_x=0, scroll_y=0)
+    frame = NS(
+        width=round(960 * dpr),
+        height=round(640 * dpr),
+        page_id="target",
+        session_id="session",
+        viewport=v,
+    )
     ref = NS(frame=frame, geometry=g, observed_at=time.monotonic())
     c = NS(binding=plugin.binding, width=1080, height=720, source_ref=ref)
     batch = NS(capture=c, source_current=True, expired=False)
     if fault == "raw":
-        frame.width = 1921
+        frame.width += 1
+    if fault == "dpr":
+        g.dpr += 0.1
     if fault == "maa":
         c.width = 1081
     if fault == "geometry":
