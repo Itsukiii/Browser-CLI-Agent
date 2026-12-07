@@ -1,5 +1,7 @@
 # LITE-05.1 · 雀魂真实页面场景读取：首个可用 CLI 原型
 
+> **执行顺序更新（2026-12-07）：** 在真实雀魂网页开发开始前，优先完成 `docs/lite/LITE-04_NON_INTRUSIVE_OBSERVATION_DECISION_2026-12-07.md` 的 Quiz 可见闪烁定向修复与手工复验。本任务书内容保留为后续开发范围。
+>
 > 日期：2026-12-07。目标分支：`lite`。依据：`docs/lite/LITE-04_ACCEPTANCE_2026-12-07.md`、`docs/md/BCA-LITE_MASTER_HANDOFF.md` §10 和 `AGENTS.md`。
 >
 > **本轮唯一产品目标：让正式 `bca-lite` CLI 对用户真实打开的一张雀魂页面，使用 MaaFramework 视觉识别并持续报告一个明确可辨认的实际场景（优先大厅），同时在不满足视觉证据时报告未知；用户可用 `?` 主动获取新的视觉状态。**
