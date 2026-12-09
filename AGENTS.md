@@ -54,3 +54,10 @@
 交付必须包含实际代码变更、源码引用、测试命令、原始证据、失败记录与未解决问题。
 
 阶段完成由架构主会话正式验收；Codex 不得自行宣布后续阶段已获批准。
+
+## Current Mahjong Soul milestone
+
+- **Approved 2026-12-09:** follow `docs/lite/LITE-05_MAJSOUL_VISION_TECHNICAL_DESIGN.md` and `docs/lite/LITE-05_STAGE_PLAN_AND_ACCEPTANCE.md` for the full multi-stage design and user-visible acceptance gates.
+- **Current executable task:** `docs/lite/LITE-05.1_MAJSOUL_OFFLINE_RECOGNITION_TASK.md` (stage 1A, complete off-line normal-game screenshot recognition). The earlier `LITE-05.1_MAJSOUL_SCENE_PROTOTYPE_TASK.md` is a historical redirect, not a competing implementation instruction.
+- Reference materials: `mjs-res-1/MahjongSoul_HD_Tiles/`, `mjs-res-1/MahjongSoul_Chinese_UI/`, `mjs-res-1/docs/`, and `mjs-res-1/examples/`. PC normal-game screenshots will be supplied later by the user; Android examples support preparation, not PC acceptance. Completion and user acceptance are distinct.
+- Implement the **offline, inspectable acceptance path first** (annotated image + structured JSON + readable report), then settlement recognition after field confirmation, batch evaluation, multi-rate CDP Observer, and authorized Executor in that order. Keep recognized semantic information and safety provenance reusable across stages.
