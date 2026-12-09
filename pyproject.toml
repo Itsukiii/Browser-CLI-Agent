@@ -12,18 +12,22 @@ dependencies = ["websockets>=15,<16", "Pillow>=12,<13"]
 
 [project.scripts]
 bca-lite = "bca.lite.cli:main"
+bca-majsoul = "majsoul.cli:main"
 
 [project.optional-dependencies]
 assets = ["numpy>=2.4,<3"]
 vision = ["numpy>=2.4,<3", "opencv-python-headless>=4.14,<5"]
 lite = ["maafw==5.16.1", "numpy>=2.4,<3", "prompt-toolkit>=3.0.51,<4"]
+majsoul = ["maafw==5.16.1", "numpy>=2.4,<3", "opencv-python-headless>=4.14,<5"]
 dev = ["pytest>=8,<10", "mypy>=1.14,<3", "ruff>=0.9,<1", "build>=1.2,<2", "psutil>=7,<8"]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["src", "plugins"]
+include = ["bca*", "majsoul*"]
 
 [tool.setuptools.package-data]
 bca = ["py.typed"]
+majsoul = ["ASSETS.md", "README.md", "res/*.json", "res/pipeline/*.json", "res/image/hand/*.png", "res/image/table_face/*.png", "res/image/buttons/*.png", "res/image/digits/*.png"]
 "bca.lite" = ["resources/fixture/*.html", "resources/fixture/*.md", "resources/fixture/image/*.png", "resources/fixture/pipeline/*.json", "resources/quiz/*.html", "resources/quiz/*.js", "resources/quiz/*.md", "resources/quiz/*.json", "resources/quiz/image/*.png", "resources/quiz/pipeline/*.json"]
 
 [tool.pytest.ini_options]

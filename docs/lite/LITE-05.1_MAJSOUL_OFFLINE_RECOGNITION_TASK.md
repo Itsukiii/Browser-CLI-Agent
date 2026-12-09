@@ -1,5 +1,7 @@
 # LITE-05.1 · Codex 任务书：雀魂 PC 静态截图完整视觉识别（阶段 1A）
 
+> 2026-12-09 资源迁移：本文 `mjs-res-1/` 路径仅为历史交接来源，已清理。当前运行资源见 `plugins/majsoul/res/`，来源结论见 `plugins/majsoul/ASSETS.md`，脱敏样本见 `tests/majsoul/data/`，运行见 [离线说明](MAJSOUL_OFFLINE_RECOGNITION.md)。正式 PC 验收仍待样本。
+
 > **任务状态：正式批准执行**（2026-12-09）。工作分支 `lite`；架构依据：
 > - `AGENTS.md`
 > - `docs/lite/LITE-05_MAJSOUL_VISION_TECHNICAL_DESIGN.md`

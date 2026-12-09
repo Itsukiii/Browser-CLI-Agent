@@ -108,7 +108,7 @@ _QUARANTINED: list[NativeVision] = []
 
 
 class NativeVision:
-    def __init__(self, bridge: CDPBridge, spec: ResourceSpec, raw_size: bool) -> None:
+    def __init__(self, bridge: CDPBridge | None, spec: ResourceSpec, raw_size: bool) -> None:
         self.thread = threading.get_ident()
         self.bridge, self.spec, self.raw_size = bridge, spec, raw_size
         self.controller: MaaCDPController | None = None
@@ -132,9 +132,10 @@ class NativeVision:
             raise VisionError("native lifetime adapter requires Python/native Maa v5.16.1")
         bundle = self.spec.bundle_path()
         model = self.spec.ocr.verify() if self.spec.ocr else None
-        self.controller = MaaCDPController(self.bridge, raw_size=self.raw_size)
-        if not self.controller.post_connection().wait().succeeded:
-            raise VisionError("native controller connection failed")
+        if self.bridge is not None:
+            self.controller = MaaCDPController(self.bridge, raw_size=self.raw_size)
+            if not self.controller.post_connection().wait().succeeded:
+                raise VisionError("native controller connection failed")
         self.resource = Resource()
         if not self.resource.post_bundle(bundle).wait().succeeded:
             raise VisionError("Maa resource bundle load failed")
@@ -143,12 +144,22 @@ class NativeVision:
                 raise VisionError("Maa OCR model load failed after checksum verification")
             self.ocr_loaded = True
         self.tasker = Tasker()
-        if not self.tasker.bind(self.resource, self.controller) or not self.tasker.inited:
+        if self.controller is None:
+            # v5.16.1 direct image recognition needs a resource, not a fake
+            # browser controller. Python bind() requires both; use its exact
+            # resource-only C call and retain the same lifetime holder.
+            self.tasker._resource_holder = self.resource
+            if not Library.framework().MaaTaskerBindResource(
+                self.tasker._handle, self.resource._handle
+            ):
+                raise VisionError("Maa image tasker resource binding failed")
+        elif not self.tasker.bind(self.resource, self.controller) or not self.tasker.inited:
             raise VisionError("Maa tasker binding failed")
 
     def capture(self) -> NDArray[np.uint8]:
         self._check_thread()
         assert self.controller is not None
+        assert self.bridge is not None
         job = self.controller.post_screencap().wait()
         if not job.succeeded:
             raise VisionError(f"native screenshot failed: {self.bridge.last_error}")

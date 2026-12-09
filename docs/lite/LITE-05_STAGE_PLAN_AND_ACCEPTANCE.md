@@ -1,5 +1,7 @@
 # LITE-05 · 雀魂视觉插件分阶段开发与用户验收计划
 
+> 2026-12-09 资源迁移：本文 `mjs-res-1/` 路径仅为历史交接来源，已清理。当前运行资源见 `plugins/majsoul/res/`，来源结论见 `plugins/majsoul/ASSETS.md`，脱敏样本见 `tests/majsoul/data/`，运行见 [离线说明](MAJSOUL_OFFLINE_RECOGNITION.md)。正式 PC 验收仍待样本。
+
 > 批准日期：2026-12-09；依据 `docs/lite/LITE-05_MAJSOUL_VISION_TECHNICAL_DESIGN.md`。开发执行由 Codex 负责；最终验收由用户和架构主会话完成。
 >
 > 原则：**每一阶段都提供你能自己运行的入口或直接查阅的可视化结果**。全量视觉类别与信息模型从第一阶段设计，分阶段增加「验证形式与运行环境」，而不是每局补几张牌面素材。

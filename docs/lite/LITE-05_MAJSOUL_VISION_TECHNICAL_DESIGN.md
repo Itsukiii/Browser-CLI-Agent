@@ -1,5 +1,7 @@
 # BCA-lite · LITE-05 雀魂视觉插件技术设计（批准版 v1.0）
 
+> 2026-12-09 资源迁移：本文 `mjs-res-1/` 路径仅为历史交接来源，已清理。当前运行资源见 `plugins/majsoul/res/`，来源结论见 `plugins/majsoul/ASSETS.md`，脱敏样本见 `tests/majsoul/data/`，运行见 [离线说明](MAJSOUL_OFFLINE_RECOGNITION.md)。正式 PC 验收仍待样本。
+
 > 决议日期：2026-12-09；用户已审核并认可 v0.1 方案，本文固化 25 项需求答复与后续技术讨论。
 >
 > 开发分支：`lite`。依循根目录 `AGENTS.md`、`docs/md/BCA-LITE_MASTER_HANDOFF.md` 和 `docs/lite/LITE-04_NON_INTRUSIVE_OBSERVATION_DECISION_2026-12-07.md`。
