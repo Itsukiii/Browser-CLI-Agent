@@ -83,3 +83,5 @@ bca-majsoul --image tests/majsoul/data/pc/13.png --output results/pc13 --model .
 主Agent负责实现、所有串行native/CLI测试、原图与脱敏对照、集成及提交；resource_migration子Agent仅完成样本索引/覆盖文档，主Agent逐张复核并校验SHA。无共享Maa并发、无模型配置改动。
 
 本报告随本轮提交；前台给出最终完整SHA，`git log -1`可核对。后续先由用户检查上述文件并确认具体错误，再由架构主会话决定1A状态；不得据本报告自动解锁1B。
+
+实现与原始测试证据提交：623d47731a94c89e2b575bc902051879dfd63877 。随后仅补本文提交索引；最终归档SHA以前台及远端lite为准。
