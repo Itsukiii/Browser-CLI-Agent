@@ -1,0 +1,707 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-10",
+  "source_count": 17,
+  "source_bytes": 67063612,
+  "source_format": "2590x1500 RGBA PNG",
+  "ordering": "natural filename timestamp order, also confirmed as east-1 then east-2 progression",
+  "exact_duplicate_png_groups": [],
+  "archive": {
+    "path": "plugins/majsoul/res/example/example.zip",
+    "bytes": 66972508,
+    "sha256": "bd0d28033ae75d088d6a72981d5edc2ec712755e12b0adf13b6d92415bb3f5e1",
+    "png_entries": 17,
+    "byte_identical_to_originals": 17
+  },
+  "sampling_limit": "Single friend-room versus computer session, two consecutive rounds. Near-adjacent frames are correlated; holdout is not independent-domain generalization. No independent human labels or accuracy claim.",
+  "split": {
+    "development": [
+      1,
+      5,
+      8,
+      12,
+      15
+    ],
+    "holdout": [
+      13
+    ],
+    "holdout_policy": "Coverage inspection only; no ROI, threshold, rule fitting or selection based on recognition results."
+  },
+  "image_boundary": "All show browser title/address/bookmark bars, left browser sidebar and game-side margins. Game table and own hand fit within screenshot; no observed missing whole edge of the game table.",
+  "privacy_policy": "Raw originals are not sanitized. Do not publish copies without masking browser chrome/bookmarks and nickname/avatar areas. This inventory makes no image modifications; preserve original SHA in later sanitization record.",
+  "missing_coverage": [
+    "independent sessions/layouts",
+    "nonzero honba beyond 1 and south round",
+    "multiple revealed dora indicators",
+    "own/right/left meld type and source examples",
+    "kan/tsumo/kita/abortive-draw/change-tiles/unveil normal-play action buttons",
+    "opponent sideways riichi discard positives",
+    "ordinary per-seat riichi-stick appearance; sample 15 uses custom glasses decoration",
+    "clear concealed/added-kan examples"
+  ],
+  "samples": [
+    {
+      "id": 1,
+      "file": "QQ_2026-12-10_21-36-53.png",
+      "sha256": "c006509d047e34f14d7aefa842ff3eead24602ffadf376971478699c0d430ceb",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 4065927,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-36-53.png",
+      "scene": "normal_turn",
+      "round_group": "east_1_sequence",
+      "use": "development_calibration",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "visible",
+        "dora_indicators": "visible",
+        "remaining_tiles": "visible",
+        "four_scores_seat_winds": "visible",
+        "self_hand": "visible",
+        "four_discards": "visible",
+        "separated_draw": "visible",
+        "sideways_riichi_discard": "not_visible",
+        "meld_tiles": "not_visible",
+        "meld_type_source": "not_visible",
+        "riichi_stick_regions": "pending_confirmation",
+        "turn_timer_x_plus_xx": "visible",
+        "single_part_timer": "not_visible",
+        "chinese_action_buttons": "not_visible"
+      },
+      "visual_notes": "东1开局；自家摸牌分离、白板、赤五及高亮；四家牌河多为空，不能据此验证四家检牌。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 2,
+      "file": "QQ_2026-12-10_21-37-03.png",
+      "sha256": "af90cc7a085a8f998cdf401e6dc235e84dfd5a68d146f225870dffb6bf43a0a5",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 4058909,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-37-03.png",
+      "scene": "normal_tile_selection",
+      "round_group": "east_1_sequence",
+      "use": "auxiliary_inspection",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "visible",
+        "dora_indicators": "visible",
+        "remaining_tiles": "visible",
+        "four_scores_seat_winds": "visible",
+        "self_hand": "visible",
+        "four_discards": "visible",
+        "separated_draw": "visible",
+        "sideways_riichi_discard": "not_visible",
+        "meld_tiles": "not_visible",
+        "meld_type_source": "not_visible",
+        "riichi_stick_regions": "pending_confirmation",
+        "turn_timer_x_plus_xx": "not_visible",
+        "single_part_timer": "visible",
+        "chinese_action_buttons": "not_visible"
+      },
+      "visual_notes": "与01近似；自家选中牌抬起、单段计时13；不是x+xx同时显示。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 3,
+      "file": "QQ_2026-12-10_21-37-15.png",
+      "sha256": "7fee8c350f5b8c854c963a1ffed9dca99fcb2d196b887ba147120e1d151e9837",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 4072489,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-37-15.png",
+      "scene": "normal_game",
+      "round_group": "east_1_sequence",
+      "use": "auxiliary_inspection",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "visible",
+        "dora_indicators": "visible",
+        "remaining_tiles": "visible",
+        "four_scores_seat_winds": "visible",
+        "self_hand": "visible",
+        "four_discards": "visible",
+        "separated_draw": "not_visible",
+        "sideways_riichi_discard": "not_visible",
+        "meld_tiles": "visible",
+        "meld_type_source": "pending_confirmation",
+        "riichi_stick_regions": "pending_confirmation",
+        "turn_timer_x_plus_xx": "not_visible",
+        "single_part_timer": "not_visible",
+        "chinese_action_buttons": "not_visible"
+      },
+      "visual_notes": "四家牌河已出现；对家右端有公开副露组。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 4,
+      "file": "QQ_2026-12-10_21-37-29.png",
+      "sha256": "6032bdaa615e66fe929bd303b82825e23cfe19571c032acde642d7654d9cb8e7",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 4063785,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-37-29.png",
+      "scene": "normal_game_animation",
+      "round_group": "east_1_sequence",
+      "use": "auxiliary_inspection",
+      "coverage": {
+        "match_class": "pending_confirmation",
+        "round_honba_dealer": "visible",
+        "dora_indicators": "visible",
+        "remaining_tiles": "visible",
+        "four_scores_seat_winds": "visible",
+        "self_hand": "visible",
+        "four_discards": "visible",
+        "separated_draw": "not_visible",
+        "sideways_riichi_discard": "not_visible",
+        "meld_tiles": "visible",
+        "meld_type_source": "pending_confirmation",
+        "riichi_stick_regions": "pending_confirmation",
+        "turn_timer_x_plus_xx": "not_visible",
+        "single_part_timer": "not_visible",
+        "chinese_action_buttons": "not_visible"
+      },
+      "visual_notes": "左上伸手动画覆盖部分左侧牌背/场类附近背景；HUD及本人手牌仍可见。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 5,
+      "file": "QQ_2026-12-10_21-37-42.png",
+      "sha256": "db80b4aa99cc63ea77e85693fdfb733213ccac26ee3c59a1f78909dfec6d5fcf",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 4141991,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-37-42.png",
+      "scene": "call_choice",
+      "round_group": "east_1_sequence",
+      "use": "development_calibration",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "visible",
+        "dora_indicators": "visible",
+        "remaining_tiles": "visible",
+        "four_scores_seat_winds": "visible",
+        "self_hand": "visible",
+        "four_discards": "visible",
+        "separated_draw": "not_visible",
+        "sideways_riichi_discard": "not_visible",
+        "meld_tiles": "visible",
+        "meld_type_source": "pending_confirmation",
+        "riichi_stick_regions": "pending_confirmation",
+        "turn_timer_x_plus_xx": "visible",
+        "single_part_timer": "not_visible",
+        "chinese_action_buttons": "visible"
+      },
+      "visual_notes": "吃、碰、跳过；5+6；左家最新弃牌紫色高亮；对家已有副露。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 6,
+      "file": "QQ_2026-12-10_21-38-30.png",
+      "sha256": "50c32dce26547811eeee905d29e8e0b971bdf59e58e0ea47a3d37e437aad9d30",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 4165734,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-38-30.png",
+      "scene": "call_choice",
+      "round_group": "east_1_sequence",
+      "use": "auxiliary_inspection",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "visible",
+        "dora_indicators": "visible",
+        "remaining_tiles": "visible",
+        "four_scores_seat_winds": "visible",
+        "self_hand": "visible",
+        "four_discards": "visible",
+        "separated_draw": "not_visible",
+        "sideways_riichi_discard": "not_visible",
+        "meld_tiles": "visible",
+        "meld_type_source": "pending_confirmation",
+        "riichi_stick_regions": "pending_confirmation",
+        "turn_timer_x_plus_xx": "not_visible",
+        "single_part_timer": "visible",
+        "chinese_action_buttons": "visible"
+      },
+      "visual_notes": "吃按钮、单段计时3；对家已有多组副露；四家牌河第二行。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 7,
+      "file": "QQ_2026-12-10_21-38-37.png",
+      "sha256": "014113cb9dca7870ac9b4c7aac1ad41e4ef3cc369760701a8cbae12c25ca27f5",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 4172848,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-38-37.png",
+      "scene": "riichi_choice",
+      "round_group": "east_1_sequence",
+      "use": "auxiliary_inspection",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "visible",
+        "dora_indicators": "visible",
+        "remaining_tiles": "visible",
+        "four_scores_seat_winds": "visible",
+        "self_hand": "visible",
+        "four_discards": "visible",
+        "separated_draw": "visible",
+        "sideways_riichi_discard": "not_visible",
+        "meld_tiles": "visible",
+        "meld_type_source": "pending_confirmation",
+        "riichi_stick_regions": "pending_confirmation",
+        "turn_timer_x_plus_xx": "not_visible",
+        "single_part_timer": "visible",
+        "chinese_action_buttons": "visible"
+      },
+      "visual_notes": "立直、跳过；单段计时2；摸牌与手牌分离；不能把立直按钮视为立直完成。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 8,
+      "file": "QQ_2026-12-10_21-38-55.png",
+      "sha256": "282325371d6b8d403a69a04cab750855bb5d633bba1738800878f005bd2db193",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 4189567,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-38-55.png",
+      "scene": "call_choice",
+      "round_group": "east_1_sequence",
+      "use": "development_calibration",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "visible",
+        "dora_indicators": "visible",
+        "remaining_tiles": "visible",
+        "four_scores_seat_winds": "visible",
+        "self_hand": "visible",
+        "four_discards": "visible",
+        "separated_draw": "not_visible",
+        "sideways_riichi_discard": "not_visible",
+        "meld_tiles": "visible",
+        "meld_type_source": "pending_confirmation",
+        "riichi_stick_regions": "pending_confirmation",
+        "turn_timer_x_plus_xx": "not_visible",
+        "single_part_timer": "visible",
+        "chinese_action_buttons": "visible"
+      },
+      "visual_notes": "碰、跳过；单段计时2；对家多组副露含横向牌；对家最新弃牌高亮。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 9,
+      "file": "QQ_2026-12-10_21-39-05.png",
+      "sha256": "3260d8382a16988d9996a6e4072fd791698d10ce4c2d5922adeee1c2898c7784",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 4135055,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-39-05.png",
+      "scene": "riichi_animation",
+      "round_group": "east_1_sequence",
+      "use": "auxiliary_inspection",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "visible",
+        "dora_indicators": "visible",
+        "remaining_tiles": "visible",
+        "four_scores_seat_winds": "occluded",
+        "self_hand": "occluded",
+        "four_discards": "occluded",
+        "separated_draw": "not_visible",
+        "sideways_riichi_discard": "occluded",
+        "meld_tiles": "occluded",
+        "meld_type_source": "pending_confirmation",
+        "riichi_stick_regions": "occluded",
+        "turn_timer_x_plus_xx": "not_visible",
+        "single_part_timer": "not_visible",
+        "chinese_action_buttons": "not_visible"
+      },
+      "visual_notes": "立直宣言人物/手臂动画大面积遮挡自家与右侧牌河、部分中央HUD及手牌；不能作为稳定横牌证据。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 10,
+      "file": "QQ_2026-12-10_21-39-35.png",
+      "sha256": "c7f286d389032f7ee85bf5ea35e1fc6eff0c5b0284375bc0e9a97d7c9ccce058",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 3740104,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-39-35.png",
+      "scene": "exhaustive_draw_display",
+      "round_group": "east_1_sequence",
+      "use": "out_of_1A_inventory_only",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "occluded",
+        "dora_indicators": "visible",
+        "remaining_tiles": "occluded",
+        "four_scores_seat_winds": "occluded",
+        "self_hand": "occluded",
+        "four_discards": "occluded",
+        "separated_draw": "not_visible",
+        "sideways_riichi_discard": "occluded",
+        "meld_tiles": "occluded",
+        "meld_type_source": "pending_confirmation",
+        "riichi_stick_regions": "occluded",
+        "turn_timer_x_plus_xx": "not_visible",
+        "single_part_timer": "not_visible",
+        "chinese_action_buttons": "not_visible"
+      },
+      "visual_notes": "荒牌流局/听牌展示，覆盖中央HUD及牌河；仅登记非1A场景。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 11,
+      "file": "QQ_2026-12-10_21-39-43.png",
+      "sha256": "95daea5f8e52652c5537d5c040ee7330026a3633adac3aa62bb5ef9b54d7ed93",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 3487365,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-39-43.png",
+      "scene": "round_settlement",
+      "round_group": "east_1_sequence",
+      "use": "out_of_1A_inventory_only",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "occluded",
+        "dora_indicators": "visible",
+        "remaining_tiles": "occluded",
+        "four_scores_seat_winds": "occluded",
+        "self_hand": "occluded",
+        "four_discards": "occluded",
+        "separated_draw": "not_visible",
+        "sideways_riichi_discard": "occluded",
+        "meld_tiles": "occluded",
+        "meld_type_source": "pending_confirmation",
+        "riichi_stick_regions": "occluded",
+        "turn_timer_x_plus_xx": "not_visible",
+        "single_part_timer": "not_visible",
+        "chinese_action_buttons": "not_visible"
+      },
+      "visual_notes": "东1局0本场结算面板遮挡牌桌；确认按钮不是正常对局操作按钮。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 12,
+      "file": "QQ_2026-12-10_21-40-11.png",
+      "sha256": "bff63b4470fc904da77e99663088a252dd9df63b86cc005759559af24d8bf0ed",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 4113943,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-40-11.png",
+      "scene": "normal_turn",
+      "round_group": "east_2_sequence",
+      "use": "development_calibration",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "visible",
+        "dora_indicators": "visible",
+        "remaining_tiles": "visible",
+        "four_scores_seat_winds": "visible",
+        "self_hand": "visible",
+        "four_discards": "visible",
+        "separated_draw": "visible",
+        "sideways_riichi_discard": "not_visible",
+        "meld_tiles": "not_visible",
+        "meld_type_source": "not_visible",
+        "riichi_stick_regions": "pending_confirmation",
+        "turn_timer_x_plus_xx": "visible",
+        "single_part_timer": "not_visible",
+        "chinese_action_buttons": "not_visible"
+      },
+      "visual_notes": "东2局；供托/本场计数变化；四家分数不同、座风轮转、摸牌分离、5+20。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 13,
+      "file": "QQ_2026-12-10_21-40-22.png",
+      "sha256": "519c1a2a61740732b4b0b82992feff3c355f2311642bebaec4a60d30083caa5c",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 4130152,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-40-22.png",
+      "scene": "riichi_choice",
+      "round_group": "east_2_sequence",
+      "use": "holdout_no_tuning",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "visible",
+        "dora_indicators": "visible",
+        "remaining_tiles": "visible",
+        "four_scores_seat_winds": "visible",
+        "self_hand": "visible",
+        "four_discards": "visible",
+        "separated_draw": "visible",
+        "sideways_riichi_discard": "not_visible",
+        "meld_tiles": "not_visible",
+        "meld_type_source": "not_visible",
+        "riichi_stick_regions": "pending_confirmation",
+        "turn_timer_x_plus_xx": "visible",
+        "single_part_timer": "not_visible",
+        "chinese_action_buttons": "visible"
+      },
+      "visual_notes": "东2正常操作选择；仅做场景覆盖普查；固定holdout，禁止用本图规则/阈值/ROI调参。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 14,
+      "file": "QQ_2026-12-10_21-40-26.png",
+      "sha256": "574383cca8739290ab89ba623c866f401efea39e60cf388359dfd4a2316a353a",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 4058179,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-40-26.png",
+      "scene": "riichi_tile_selection",
+      "round_group": "east_2_sequence",
+      "use": "auxiliary_inspection",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "visible",
+        "dora_indicators": "visible",
+        "remaining_tiles": "visible",
+        "four_scores_seat_winds": "visible",
+        "self_hand": "visible",
+        "four_discards": "visible",
+        "separated_draw": "visible",
+        "sideways_riichi_discard": "not_visible",
+        "meld_tiles": "not_visible",
+        "meld_type_source": "not_visible",
+        "riichi_stick_regions": "pending_confirmation",
+        "turn_timer_x_plus_xx": "not_visible",
+        "single_part_timer": "visible",
+        "chinese_action_buttons": "not_visible"
+      },
+      "visual_notes": "与13为近邻选牌状态；手牌大面积暗化、选中牌突出，取消图标及单段计时18。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 15,
+      "file": "QQ_2026-12-10_21-40-38.png",
+      "sha256": "2a9cb8f691b1f5c5ad0ad396156d3ea71de8a687c7bd65370b1e064194709e86",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 4147406,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-40-38.png",
+      "scene": "ron_choice",
+      "round_group": "east_2_sequence",
+      "use": "development_calibration",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "visible",
+        "dora_indicators": "visible",
+        "remaining_tiles": "visible",
+        "four_scores_seat_winds": "visible",
+        "self_hand": "visible",
+        "four_discards": "visible",
+        "separated_draw": "not_visible",
+        "sideways_riichi_discard": "visible",
+        "meld_tiles": "not_visible",
+        "meld_type_source": "not_visible",
+        "riichi_stick_regions": "pending_confirmation",
+        "turn_timer_x_plus_xx": "visible",
+        "single_part_timer": "not_visible",
+        "chinese_action_buttons": "visible"
+      },
+      "visual_notes": "和、跳过；4+12；自家牌河末张3p横置；中央自家侧眼镜装饰使立直棒外观需单独确认；供托x2。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 16,
+      "file": "QQ_2026-12-10_21-40-54.png",
+      "sha256": "171b02d28f1fd870cd1e2de470b3be632ee41edd5ff9b04cff4b91a9adacbeb4",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 2971850,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-40-54.png",
+      "scene": "win_display",
+      "round_group": "east_2_sequence",
+      "use": "out_of_1A_inventory_only",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "occluded",
+        "dora_indicators": "visible",
+        "remaining_tiles": "occluded",
+        "four_scores_seat_winds": "occluded",
+        "self_hand": "occluded",
+        "four_discards": "occluded",
+        "separated_draw": "not_visible",
+        "sideways_riichi_discard": "occluded",
+        "meld_tiles": "occluded",
+        "meld_type_source": "not_visible",
+        "riichi_stick_regions": "occluded",
+        "turn_timer_x_plus_xx": "not_visible",
+        "single_part_timer": "not_visible",
+        "chinese_action_buttons": "not_visible"
+      },
+      "visual_notes": "和牌牌型/得点展示覆盖牌桌；非1A，不定义结算schema。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    },
+    {
+      "id": 17,
+      "file": "QQ_2026-12-10_21-41-01.png",
+      "sha256": "596e63f8e1cd551725746dbc514fe36affc846c1fb94339b2f20cb840011db4c",
+      "size": [
+        2590,
+        1500
+      ],
+      "mode": "RGBA",
+      "bytes": 3348308,
+      "original_path": "plugins/majsoul/res/example/QQ_2026-12-10_21-41-01.png",
+      "scene": "round_settlement",
+      "round_group": "east_2_sequence",
+      "use": "out_of_1A_inventory_only",
+      "coverage": {
+        "match_class": "visible",
+        "round_honba_dealer": "occluded",
+        "dora_indicators": "visible",
+        "remaining_tiles": "occluded",
+        "four_scores_seat_winds": "occluded",
+        "self_hand": "occluded",
+        "four_discards": "occluded",
+        "separated_draw": "not_visible",
+        "sideways_riichi_discard": "occluded",
+        "meld_tiles": "occluded",
+        "meld_type_source": "not_visible",
+        "riichi_stick_regions": "occluded",
+        "turn_timer_x_plus_xx": "not_visible",
+        "single_part_timer": "not_visible",
+        "chinese_action_buttons": "not_visible"
+      },
+      "visual_notes": "东2局1本场结算面板遮挡牌桌；非1A。",
+      "privacy": [
+        "browser_bookmarks_and_ui",
+        "player_nickname",
+        "player_avatar"
+      ],
+      "truth_source": "codex_self_check_not_independently_confirmed"
+    }
+  ]
+}

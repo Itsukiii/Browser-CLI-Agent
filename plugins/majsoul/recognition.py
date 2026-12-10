@@ -70,8 +70,9 @@ class Recognizer:
             )
 
         candidates = []
+        padded = cv2.copyMakeBorder(query, 4, 4, 4, 4, cv2.BORDER_CONSTANT, value=(245, 245, 245))
         for _, code in distances:
-            result = self.vision.match(query, templates[code], code)
+            result = self.vision.match(padded, templates[code], code)
             score = result.best.score if result.best else 0.0
             color_delta = abs(red_ratio(query) - red_ratio(templates[code]))
             candidates.append(
@@ -101,6 +102,23 @@ class Recognizer:
 
     def tiles(self, region, seat="self", hand=False):
         detections = tile_faces(self.layout.image, self.boxes[region])
+        if self.layout.profile == "pc":
+            # Keep the full body detector's count. A brighter inset can exclude
+            # grey 3D thickness from the perspective warp without dropping tiles
+            # whose lit face is too fragmented for the second segmentation.
+            faces = tile_faces(self.layout.image, self.boxes[region], brightness=190)
+            for body in detections:
+                x, y, w, h = body["box"]
+                matches = []
+                for face in faces:
+                    fx, fy, fw, fh = face["box"]
+                    overlap = max(0, min(x + w, fx + fw) - max(x, fx)) * max(
+                        0, min(y + h, fy + fh) - max(y, fy)
+                    )
+                    if overlap / (fw * fh) > 0.9 and fw * fh / (w * h) > 0.45:
+                        matches.append(face)
+                if len(matches) == 1:
+                    body["quad"] = matches[0]["quad"]
         angle = 0 if hand or region == "dora_indicators" else self.config["directions"][seat]
         result = []
         for d in detections:
@@ -111,7 +129,12 @@ class Recognizer:
             # Hand requires full-height faces, not glyphs from overlays.
             if hand and not (h > 65 and 0.42 < w / h < 0.85):
                 continue
-            horizontal = (w / h > 1.3) if seat in ("self", "opposite") else (h / w > 1.05)
+            if self.layout.profile == "pc" and region.startswith("discards."):
+                if not (30 < w < 90 and 24 < h < 78 and 1000 < w * h < 4900):
+                    continue
+                if seat == "self" and h < 40:
+                    continue
+            horizontal = (w / h > 1.3) if seat in ("self", "opposite") else (h / w > 0.8)
             angles = [angle]
             if region.startswith("melds."):
                 angles = [0, 90, 180, 270]
@@ -182,7 +205,10 @@ class Recognizer:
         crop = self.layout.image[y : y + h, x : x + w]
         if rotation:
             crop = np.rot90(crop, rotation // 90).copy()
-        crop = cv2.resize(crop, None, fx=2, fy=2)
+        scale = (4 if region == "round" else 3) if self.layout.profile == "pc" else 2
+        if region == "turn_timer":
+            scale = 2
+        crop = cv2.resize(crop, None, fx=scale, fy=scale)
         result = self.vision.ocr(crop, region, only_rec)
         candidates = [dict(text=c.text, score=c.score, box=list(c.box)) for c in result.candidates]
         text = "".join(c.text or "" for c in result.candidates).replace(" ", "")
@@ -196,7 +222,7 @@ class Recognizer:
             confidence,
             None if valid else (result.diagnostic or "OCR absent, ambiguous or format rejected"),
             candidates=candidates,
-            candidate_coordinate_space="rotated_roi_pixels_at_2x",
+            candidate_coordinate_space=f"rotated_roi_pixels_at_{scale}x",
             raw_text=text,
             job_id=result.job_id,
         )
@@ -213,9 +239,15 @@ class Recognizer:
             if not len(xx):
                 continue
             template = rgba[yy.min() : yy.max() + 1, xx.min() : xx.max() + 1, :3]
-            for scale in (0.67, 0.83, 1.0):
+            masked = self.layout.profile == "pc"
+            if masked:
+                template = rgba[:, :, :3].copy()
+                template[rgba[:, :, 3] < 245] = [0, 255, 0]
+            for scale in (1.0,) if masked else (0.67, 0.83, 1.0):
                 t = cv2.resize(template, None, fx=scale, fy=scale)
-                result = self.vision.match(roi, t, entry["id"])
+                if t.shape[0] > h or t.shape[1] > w:
+                    continue
+                result = self.vision.match(roi, t, entry["id"], green_mask=masked)
                 for c in result.candidates:
                     if c.score < 0.86:
                         continue
@@ -262,6 +294,8 @@ class Recognizer:
         self.source_id = source_id
         self.observed_at = observed_at or datetime.now(UTC).isoformat()
         self.layout = locate(rgb)
+        layout_file = "layout-pc.json" if self.layout.profile == "pc" else "layout.json"
+        self.config = json.loads((self.resources / layout_file).read_text(encoding="utf-8"))
         self.boxes = {k: region_box(v) for k, v in self.config["regions"].items()}
         location_seconds = time.perf_counter() - start
         state = dict(
@@ -275,7 +309,9 @@ class Recognizer:
             ),
             observed_at=self.observed_at,
             layout_version=self.config["version"],
-            acceptance="awaiting_pc_samples",
+            acceptance="awaiting_user_review"
+            if self.layout.profile == "pc"
+            else "android_preparation",
             game_rect=self.layout.box([0, 0, 1600, 900]),
             regions={k: self.layout.box(v) for k, v in self.boxes.items()},
         )
@@ -288,7 +324,9 @@ class Recognizer:
             "valid" if scene_valid else "unknown",
             reason="hand and round visual evidence",
         )
-        state["match_class"] = self.text("match_class", r".+[之間之间].*[四三]人[東东南]")
+        state["match_class"] = self.text(
+            "match_class", r"(?:.+[之間之间].*[四三]人[東东南]|友人[场場].*[四三]人.*)"
+        )
         state["round"] = dict(
             name=round_field,
             honba=self.text("honba", r"[0-9]+"),
@@ -296,7 +334,16 @@ class Recognizer:
         )
         state["dora_indicators"] = self.tiles("dora_indicators")
         state["remaining_tiles"] = self.text("remaining_tiles", r"[余餘]?\d{1,2}")
-        state["self"] = dict(hand=hand, turn_timer=self.text("turn_timer", r"\d+\+\d+"))
+        timer = self.text("turn_timer", r"\d+(?:\+\d+)?")
+        if timer["status"] == "valid":
+            parts = timer["value"].split("+")
+            timer["parts"] = (
+                {"main": int(parts[0]), "reserve": int(parts[1])}
+                if len(parts) == 2
+                else {"main": None, "reserve": None}
+            )
+            timer["display_mode"] = "two_part" if len(parts) == 2 else "single_visible_number"
+        state["self"] = dict(hand=hand, turn_timer=timer)
         state["players"] = {}
         for seat in SEATS:
             rotation = self.config["directions"][seat]
@@ -309,6 +356,7 @@ class Recognizer:
                 "visible tiles retained; group type/source require "
                 "unambiguous grouping and sideways evidence"
             )
+            melds["groups"] = self.meld_groups(melds["value"], seat)
             # Inspect potential sticks but do not equate no positive match
             # with a confirmed negative without calibrated PC references.
             rx, ry, rw, rh = self.boxes["riichi." + seat]
@@ -319,6 +367,8 @@ class Recognizer:
                 reason="stick presence/absence not calibrated",
                 light_pixel_fraction=light,
             )
+            if self.layout.profile == "pc" and seat == "self":
+                riichi = self.self_riichi(patch)
             state["players"][seat] = dict(
                 score=score,
                 wind=winds,
@@ -333,6 +383,15 @@ class Recognizer:
             state["round"]["dealer"] = self.field(
                 "round", dealers[0], "valid", reason="four seat wind OCR results"
             )
+        if self.layout.profile == "pc" and not all(
+            p["wind"]["status"] == "valid" and p["score"]["status"] == "valid"
+            for p in state["players"].values()
+        ):
+            state["scene"].update(
+                value=None,
+                status="unknown",
+                reason="normal table not established; HUD obscured or unreadable",
+            )
         state["actions"] = self.actions()
         state["timing_seconds"] = dict(
             total=time.perf_counter() - start,
@@ -345,3 +404,86 @@ class Recognizer:
             (self.resources / "manifest.json").read_bytes()
         ).hexdigest()
         return state
+
+    def self_riichi(self, patch):
+        metadata = json.loads((self.resources / "hud.json").read_text(encoding="utf-8"))
+        matches = []
+        for entry in metadata["entries"]:
+            path = self.resources / entry["path"]
+            if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
+                raise ValueError("HUD template checksum mismatch")
+            result = self.vision.match(
+                patch, np.array(Image.open(path).convert("RGB")), entry["path"]
+            )
+            matches.append(
+                {
+                    "value": entry["value"],
+                    "score": result.best.score if result.best else 0,
+                    "job_id": result.job_id,
+                    "template": entry["path"],
+                }
+            )
+        accepted = [m for m in matches if m["score"] >= 0.95]
+        values = {m["value"] for m in accepted}
+        valid = len(values) == 1
+        return self.field(
+            "riichi.self",
+            next(iter(values)) if valid else None,
+            "valid" if valid else "unknown",
+            max(m["score"] for m in matches),
+            "calibrated self HUD glasses/empty appearance only; not deposit counter",
+            candidates=matches,
+        )
+
+    def meld_groups(self, tiles, seat):
+        """Only complete spatial triplets with a sideways tile imply a meld.
+
+        Do not complete an occluded group or manufacture a missing fourth kan.
+        """
+        if not tiles:
+            return []
+        # Order around the visible edge, retaining every original object index.
+        ordered = sorted(
+            tiles,
+            key=lambda t: t["local_box"][0] if seat in ("self", "opposite") else t["local_box"][1],
+        )
+        if len(ordered) % 3:
+            return [
+                {
+                    "type": "unknown",
+                    "from_seat": "unknown",
+                    "tile_indices": [t["visible_index"] for t in ordered],
+                    "reason": "incomplete or non-triplet geometry; kan not inferred",
+                }
+            ]
+        groups = []
+        for offset in range(0, len(ordered), 3):
+            ts = ordered[offset : offset + 3]
+            codes = [t["value"] for t in ts]
+            sideways = [t["visible_index"] for t in ts if t["horizontal"]]
+            kind = "unknown"
+            if all(codes) and len(sideways) == 1:
+                normalized = ["5" + c[1] if c[0] == "0" else c for c in codes]
+                if len(set(normalized)) == 1:
+                    kind = "pon"
+                elif len({c[1] for c in normalized}) == 1 and normalized[0][1] != "z":
+                    nums = sorted(int(c[0]) for c in normalized)
+                    if nums == list(range(nums[0], nums[0] + 3)):
+                        kind = "chi"
+            groups.append(
+                {
+                    "type": kind,
+                    "from_seat": {
+                        "self": "left",
+                        "right": "self",
+                        "opposite": "right",
+                        "left": "opposite",
+                    }[seat]
+                    if kind == "chi"
+                    else "unknown",
+                    "tile_indices": [t["visible_index"] for t in ts],
+                    "sideways_indices": sideways,
+                    "reason": "visible triplet and orientation; pon source not proven",
+                }
+            )
+        return groups

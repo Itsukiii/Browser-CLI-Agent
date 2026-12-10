@@ -40,7 +40,7 @@ def write_outputs(rgb, state, output):
     lines = [
         "# Mahjong Soul offline recognition",
         "",
-        "Stage: awaiting_pc_samples; Android preparation only.",
+        f"Stage: {state['acceptance']}; layout: {state['layout_version']}. Not user accepted.",
         "",
         f"Source SHA256: `{state['source']['id']}`",
         "",

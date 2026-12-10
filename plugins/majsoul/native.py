@@ -34,7 +34,7 @@ class ImageVision:
     def __exit__(self, *args):
         self.close()
 
-    def match(self, image, template, key):
+    def match(self, image, template, key, *, green_mask=False):
         start = time.perf_counter()
         self.native._check_thread()
         resource, tasker = self.native.resource, self.native.tasker
@@ -44,7 +44,9 @@ class ImageVision:
             raise VisionError("native image override failed")
         job = tasker.post_recognition(
             "TemplateMatch",
-            JTemplateMatch(template=["offline.png"], threshold=[0.0], method=5),
+            JTemplateMatch(
+                template=["offline.png"], threshold=[0.0], method=5, green_mask=green_mask
+            ),
             np.ascontiguousarray(cv2.cvtColor(image, cv2.COLOR_RGB2BGR)),
         ).wait()
         result = normalize(
