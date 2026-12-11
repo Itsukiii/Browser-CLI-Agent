@@ -106,3 +106,5 @@ resource_migration 子 Agent 仅实现 `melds.py/test_melds.py` 与纯逻辑测�
 补充裁决：用户确认05/08右家视角最左张横置，来自其左家，即输出坐标系 self。
 此前保守Unknown结果保留在 final/ 的原始记录；最终请以 accepted-rule/ 为准。
 三个交错进程性能中位数（含初始化关闭）：{'before': 4.674130499988678, 'after': 4.421579099987866} 秒。
+
+实现与输出提交：`f09dfac`；后续证据归档提交以前台完整 SHA 为准。
