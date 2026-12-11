@@ -28,7 +28,7 @@ def test_partial_or_uncertain_meld_never_completed():
         for i in range(3)
     ]
     assert rec.meld_groups(tiles, "self")[0]["type"] == "pon"
-    assert rec.meld_groups(tiles, "self")[0]["from_seat"] == "unknown"
+    assert rec.meld_groups(tiles, "self")[0]["from_seat"] == "left"
     assert rec.meld_groups(tiles[:2], "self")[0]["type"] == "unknown"
     tiles[1]["value"] = None
     assert rec.meld_groups(tiles, "self")[0]["type"] == "unknown"

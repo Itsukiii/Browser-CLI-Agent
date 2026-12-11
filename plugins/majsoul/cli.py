@@ -60,11 +60,16 @@ def write_outputs(rgb, state, output):
         draw.line([tuple(p) for p in quad] + [tuple(quad[0])], fill=color, width=2)
         if not isinstance(value, list):
             label = str(value) if value is not None else "?"
-            if "local_box" not in field:
+            if "tile_indices" in field:
+                group_id = name.rsplit("[", 1)[-1].rstrip("]")
+                source = "?" if field["from_seat"] == "unknown" else field["from_seat"]
+                label = f"G{group_id}:{field['type']}\nfrom:{source}"
+            elif "local_box" not in field:
                 label = name.split(".")[-1] + ":" + label
             x, y = min(p[0] for p in quad), min(p[1] for p in quad)
+            label_y = max(p[1] for p in quad) + 4 if "tile_indices" in field else max(0, y - 16)
             draw.text(
-                (x, max(0, y - 16)),
+                (x, label_y),
                 label,
                 fill=color,
                 font=font,

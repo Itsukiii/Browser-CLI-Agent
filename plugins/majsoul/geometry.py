@@ -178,3 +178,73 @@ def symbol(image):
         return np.full((72, 48, 3), 245, np.uint8), occupancy
     a = a[ys.min() : ys.max() + 1, xs.min() : xs.max() + 1]
     return cv2.resize(a, (48, 72)), occupancy
+
+
+def order_tiles(tiles, seat, *, linear=False):
+    """Cluster actual row centers before seat-relative visible order.
+
+    An absolute rounded screen bin can split one perspective row in two.
+    This is spatial order only: removed/called-away tiles cannot be recovered.
+    """
+    if linear:
+        return sorted(tiles, key=lambda t: t["local_box"][0])
+    projected = []
+    for tile in tiles:
+        x, y, w, h = tile["local_box"]
+        cx, cy = x + w / 2, y + h / 2
+        row, column, depth = {
+            "self": (cy, cx, h),
+            "opposite": (-cy, -cx, h),
+            "right": (cx, -cy, w),
+            "left": (-cx, cy, w),
+        }[seat]
+        projected.append((row, column, depth, tile))
+    rows = []
+    for item in sorted(projected, key=lambda v: (v[0], v[1])):
+        if not rows or abs(item[0] - np.median([v[0] for v in rows[-1]])) > (
+            0.55 * np.median([v[2] for v in rows[-1]])
+        ):
+            rows.append([])
+        rows[-1].append(item)
+    return [v[3] for row in rows for v in sorted(row, key=lambda v: v[1])]
+
+
+def hand_coverage(tiles, raw_detection_count, roi):
+    """Evidence for an unobstructed 13/14-face PC row, not hidden hand size.
+
+    Require complete bodies away from ROI edges, a common baseline, regular
+    widths/heights and no unexplained interior gap or filtered-out body.
+    Other layouts stay unknown rather than borrowing a count from game rules.
+    """
+    evidence = dict(status="unknown", scope="visible closed-hand row only")
+    if len(tiles) not in (13, 14) or raw_detection_count != len(tiles):
+        return dict(evidence, reason="not an unfiltered 13/14-face row")
+    boxes = [t["local_box"] for t in tiles]
+    width = float(np.median([b[2] for b in boxes]))
+    height = float(np.median([b[3] for b in boxes]))
+    x0, y0, rw, rh = roi
+    gaps = [b[0] - a[0] - a[2] for a, b in zip(boxes, boxes[1:], strict=False)]
+    bottom = [b[1] + b[3] for b in boxes]
+    bounded = all(
+        x > x0 + 2 and y > y0 + 2 and x + w < x0 + rw - 2 and y + h < y0 + rh - 2
+        for x, y, w, h in boxes
+    )
+    regular = all(
+        abs(w - width) < width * 0.15 and abs(h - height) < height * 0.15 for _, _, w, h in boxes
+    )
+    contiguous = all(
+        0 <= gap <= width * (0.65 if i == len(gaps) - 1 else 0.25) for i, gap in enumerate(gaps)
+    )
+    valid = bounded and regular and contiguous and max(bottom) - min(bottom) < height * 0.1
+    return dict(
+        evidence,
+        status="valid" if valid else "unknown",
+        reason="bounded complete bodies, regular row and no unexplained gap"
+        if valid
+        else "clipping, irregular geometry or unexplained gap",
+        raw_detection_count=raw_detection_count,
+        gaps=gaps,
+        boundary_clear=bounded,
+        regular=regular,
+        contiguous=contiguous,
+    )

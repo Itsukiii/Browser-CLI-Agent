@@ -11,7 +11,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
-from .geometry import locate, rectify, region_box, symbol, tile_faces
+from .geometry import hand_coverage, locate, order_tiles, rectify, region_box, symbol, tile_faces
+from .melds import infer_meld_groups
 
 SEATS = ("self", "right", "opposite", "left")
 
@@ -51,8 +52,8 @@ class Recognizer:
         query, occupation = symbol(crop)
         if occupation < 0.014:
             background = np.percentile(crop.reshape(-1, 3), 85, axis=0)
-            if float(background.max() - background.min()) > 35:
-                return None, 0.0, [], "blank colored surface is not proven white dragon"
+            if float(background.max() - background.min()) > 35 or background.min() < 180:
+                return None, 0.0, [], "blank dark/colored surface is not proven white dragon"
             return "5z", 1 - occupation, [], "neutral blank face after physical tile detection"
         templates = self.templates[group]
         distances = sorted(
@@ -93,6 +94,53 @@ class Recognizer:
             and margin >= self.config["tile_margin"]
             and best["color_delta"] <= 0.23
         )
+        # The PC raster loses fine bird/circle strokes at table scale. Retry only
+        # these diagnosed classes, with all competitors and unchanged thresholds.
+        # Baseline agreement and a strong original margin prevent class fishing.
+        if (
+            not accepted
+            and self.config["version"].startswith("pc-")
+            and best["code"] in ("1s", "8p")
+            and best["score"] >= 0.50
+            and margin >= 0.15
+            and best["color_delta"] <= 0.23
+        ):
+            smooth = cv2.GaussianBlur(query, (0, 0), 1.0)
+            padded = cv2.copyMakeBorder(
+                smooth, 4, 4, 4, 4, cv2.BORDER_CONSTANT, value=(245, 245, 245)
+            )
+            retry = []
+            for original in candidates:
+                code = original["code"]
+                match = self.vision.match(
+                    padded, cv2.GaussianBlur(templates[code], (0, 0), 1.0), code
+                )
+                retry.append(
+                    dict(
+                        original,
+                        score=match.best.score if match.best else 0.0,
+                        job_id=match.job_id,
+                        status=match.status,
+                        preprocessing="gaussian_sigma_1",
+                        baseline_score=original["score"],
+                        baseline_job_id=original["job_id"],
+                    )
+                )
+            retry.sort(key=lambda c: (c["color_delta"] > 0.23, -c["score"]))
+            winner = retry[0]
+            gap = winner["score"] - max(
+                (c["score"] for c in retry[1:] if c["color_delta"] <= 0.23), default=0
+            )
+            if (
+                winner["code"] == best["code"]
+                and winner["score"] >= self.config["tile_threshold"]
+                and gap >= self.config["tile_margin"]
+            ):
+                best, candidates, accepted = winner, retry, True
+            else:
+                # Preserve rejected second-pass evidence as well as the baseline.
+                for original in candidates:
+                    original["retry"] = next(c for c in retry if c["code"] == original["code"])
         return (
             best["code"] if accepted else None,
             best["score"],
@@ -156,6 +204,16 @@ class Recognizer:
                 and options[0][1] - options[1][1] < 0.10
             ):
                 label, reason = None, "orientation ambiguity"
+            if region == "dora_indicators" and label == "5z":
+                label, reason = (
+                    None,
+                    (
+                        "blank indicator face: white dragon and sweep-light erasure "
+                        "cannot be distinguished from this single frame"
+                    ),
+                )
+            if region == "dora_indicators" and label is None and reason is None:
+                reason = "indicator body detected; glyph obscured or ambiguous"
             item = self.field(
                 region,
                 label,
@@ -172,32 +230,33 @@ class Recognizer:
             item["quad"] = self.layout.points(d["quad"])
             result.append(item)
 
-        def order(v):
-            x, y, _, _ = v["local_box"]
-            if hand or region == "dora_indicators":
-                return (0, x)
-            if seat == "self":
-                return (round(y / 45), x)
-            if seat == "opposite":
-                return (-round(y / 35), -x)
-            if seat == "left":
-                return (-round(x / 45), y)
-            return (round(x / 45), -y)
-
-        result.sort(key=order)
+        result = order_tiles(result, seat, linear=hand or region == "dora_indicators")
         for i, item in enumerate(result):
             item["visible_index"] = i
             if hand:
                 gap = (item["local_box"][0] - sum(result[i - 1]["local_box"][::2])) if i else 0
                 item["separated"] = gap > 20
+        completeness = dict(
+            status="unknown",
+            scope="current visible collection; never disappeared history",
+            reason="no independent proof that detector found every visible face",
+        )
+        if hand and self.layout.profile == "pc":
+            completeness = hand_coverage(result, len(detections), self.boxes[region])
+        valid = completeness["status"] == "valid" and all(t["status"] == "valid" for t in result)
         return self.field(
             region,
             result,
-            # All detected tiles may be readable while another tile was missed.
-            # Do not label a whole river/meld complete from that alone.
-            "unknown",
-            reason="visible objects only; completeness not established by a single image",
+            "valid" if valid else "unknown",
+            reason=completeness["reason"] if valid else "unreadable objects or unproven coverage",
             detection_count=len(result),
+            completeness=completeness,
+            ordering=dict(
+                scope="visible spatial order, not reconstructed turn history",
+                seat=seat,
+                method="seat-relative row clustering",
+                called_away="unknown",
+            ),
         )
 
     def text(self, region, pattern=None, rotation=0, only_rec=False):
@@ -350,13 +409,28 @@ class Recognizer:
             score = self.text("score." + seat, r"-?\d{3,6}", rotation, False)
             winds = self.text("wind." + seat, r"[東东南西北]", rotation, False)
             melds = self.tiles("melds." + seat, seat)
-            melds["group_type"] = "unknown"
-            melds["from_seat"] = "unknown"
-            melds["reason"] = (
-                "visible tiles retained; group type/source require "
-                "unambiguous grouping and sideways evidence"
-            )
             melds["groups"] = self.meld_groups(melds["value"], seat)
+            for group in melds["groups"]:
+                members = [t for t in melds["value"] if t["visible_index"] in group["tile_indices"]]
+                points = [p for t in members for p in t["quad"]]
+                x0, y0 = min(p[0] for p in points), min(p[1] for p in points)
+                x1, y1 = max(p[0] for p in points), max(p[1] for p in points)
+                group.update(
+                    quad=[[x0, y0], [x1, y0], [x1, y1], [x0, y1]],
+                    source_id=self.source_id,
+                    observed_at=self.observed_at,
+                    value=group["type"] + "/" + group["from_seat"],
+                    type_status="valid" if group["type"] != "unknown" else "unknown",
+                    completeness=dict(
+                        status="valid" if group["type"] != "unknown" else "unknown",
+                        scope="this visible group only, not whole seat meld area",
+                    ),
+                )
+            kinds = {g["type"] for g in melds["groups"]}
+            sources = {g["from_seat"] for g in melds["groups"]}
+            melds["group_type"] = next(iter(kinds)) if len(kinds) == 1 else "unknown"
+            melds["from_seat"] = next(iter(sources)) if len(sources) == 1 else "unknown"
+            melds["reason"] = "per-group evidence below; whole area completeness unproven"
             # Inspect potential sticks but do not equate no positive match
             # with a confirmed negative without calibrated PC references.
             rx, ry, rw, rh = self.boxes["riichi." + seat]
@@ -436,54 +510,4 @@ class Recognizer:
         )
 
     def meld_groups(self, tiles, seat):
-        """Only complete spatial triplets with a sideways tile imply a meld.
-
-        Do not complete an occluded group or manufacture a missing fourth kan.
-        """
-        if not tiles:
-            return []
-        # Order around the visible edge, retaining every original object index.
-        ordered = sorted(
-            tiles,
-            key=lambda t: t["local_box"][0] if seat in ("self", "opposite") else t["local_box"][1],
-        )
-        if len(ordered) % 3:
-            return [
-                {
-                    "type": "unknown",
-                    "from_seat": "unknown",
-                    "tile_indices": [t["visible_index"] for t in ordered],
-                    "reason": "incomplete or non-triplet geometry; kan not inferred",
-                }
-            ]
-        groups = []
-        for offset in range(0, len(ordered), 3):
-            ts = ordered[offset : offset + 3]
-            codes = [t["value"] for t in ts]
-            sideways = [t["visible_index"] for t in ts if t["horizontal"]]
-            kind = "unknown"
-            if all(codes) and len(sideways) == 1:
-                normalized = ["5" + c[1] if c[0] == "0" else c for c in codes]
-                if len(set(normalized)) == 1:
-                    kind = "pon"
-                elif len({c[1] for c in normalized}) == 1 and normalized[0][1] != "z":
-                    nums = sorted(int(c[0]) for c in normalized)
-                    if nums == list(range(nums[0], nums[0] + 3)):
-                        kind = "chi"
-            groups.append(
-                {
-                    "type": kind,
-                    "from_seat": {
-                        "self": "left",
-                        "right": "self",
-                        "opposite": "right",
-                        "left": "opposite",
-                    }[seat]
-                    if kind == "chi"
-                    else "unknown",
-                    "tile_indices": [t["visible_index"] for t in ts],
-                    "sideways_indices": sideways,
-                    "reason": "visible triplet and orientation; pon source not proven",
-                }
-            )
-        return groups
+        return infer_meld_groups(tiles, seat, source_convention_verified=True)

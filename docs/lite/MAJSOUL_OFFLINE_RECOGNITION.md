@@ -43,3 +43,9 @@ python tests/majsoul/compare_hud.py --image tests/majsoul/data/pc/12.png --outpu
 复核样本为 Codex 自查，无独立真值；不能据此宣称泛化准确率。PC本轮结果和剩余错误见 LITE-05.1_MAJSOUL_PC_RECOGNITION_HANDOFF.md；先由用户检查第12、13、15张及第05、08张副露，再决定阶段验收。
 
 新增PC能力：完整Sprite透明区域使用Maa green_mask，避免背景污染。牌检测保留牌体数量，明亮正面仅用于透视校正；分类分数/阈值未用于宣称准确率。单段倒计时保留原数字并标single_visible_number，不伪造缺失的另一段。
+
+
+本轮 PC 语义结果见 [语义补全交接](LITE-05.1_MAJSOUL_SEMANTIC_COMPLETION_HANDOFF.md)。
+入口与 schema 不变；副露增加分组边界、逐组类型/来源/证据，未知字段不补猜。
+`13` 本轮已参与错误检查，不再视为新一轮独立留出。请检查新目录
+`docs/evidence/LITE-05/05.1-semantic/accepted-rule/`，不要将旧结果与新结果混用。
