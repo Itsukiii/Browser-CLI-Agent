@@ -30,7 +30,7 @@ def fields(value, path=""):
             yield from fields(item, path + f"[{i}]")
 
 
-def write_outputs(rgb, state, output):
+def render_outputs(rgb, state):
     image = Image.fromarray(rgb)
     draw = ImageDraw.Draw(image)
     try:
@@ -94,11 +94,16 @@ def write_outputs(rgb, state, output):
             "No click authority is emitted.",
         ]
     )
+    return image, "\n".join(lines) + "\n"
+
+
+def write_outputs(rgb, state, output):
+    image, report = render_outputs(rgb, state)
     image.save(output / "annotated.png")
     (output / "state.json").write_text(
         json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    (output / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (output / "report.md").write_text(report, encoding="utf-8")
 
 
 def main(argv=None):

@@ -41,6 +41,26 @@ def locate(rgb):
         a = upright.astype(np.float32)
         ex = (np.abs(np.diff(a, axis=1)).mean(axis=2) > 5).mean(axis=0)
         ey = (np.abs(np.diff(a, axis=0)).mean(axis=2) > 5).mean(axis=1)
+        # CDP content can fill the full height with patterned sidebars. Allow
+        # raster rounding of 16:9, but require two strong actual scene edges.
+        edges = (np.abs(np.diff(a, axis=1)).mean(axis=2) > 3).mean(axis=0)
+        borders = np.where(edges > 0.65)[0] + 1
+        pairs = [
+            (int(left), int(right))
+            for left in borders
+            for right in borders
+            if right > left and abs((right - left) - h * 16 / 9) <= 3
+        ]
+        if len(pairs) == 1:
+            left, right = pairs[0]
+            return Layout(
+                cv2.resize(upright[:, left:right], (1600, 900)),
+                (w0, h0),
+                False,
+                (left, 0, right - left, h),
+                0.85,
+                "pc",
+            )
         xs = np.where(ex > 0.55)[0] + 1
         ys = np.where(ey > 0.80)[0] + 1
         proposals = []
@@ -99,6 +119,7 @@ def locate(rgb):
         rotated,
         (x, y, w, h),
         confidence,
+        "android" if rotated else "pc",
     )
 
 
