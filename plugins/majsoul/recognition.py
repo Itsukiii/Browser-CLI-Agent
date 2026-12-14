@@ -30,6 +30,34 @@ def _unavailable(result):
     )
 
 
+def _split_side_pairs(bodies, faces):
+    """Require two separate inset faces before splitting a possible riichi tile."""
+    for body in bodies:
+        x, y, w, h = body["box"]
+        if 54 <= w <= 76 and 56 <= h <= 74:
+            inside = []
+            for face in faces:
+                a, b, u, v = face["box"]
+                if (
+                    0.78 * w <= u <= w
+                    and 24 <= v <= 35
+                    and x <= a
+                    and y <= b
+                    and a + u <= x + w
+                    and b + v <= y + h
+                ):
+                    inside.append(face)
+            if len(inside) == 2:
+                top, bottom = sorted(inside, key=lambda f: f["box"][1])
+                a, b, _, v = top["box"]
+                c, d, _, z = bottom["box"]
+                if abs(a - c) <= 9 and 1 <= d - b - v <= 8 and v + z >= 0.8 * h:
+                    yield top.copy()
+                    yield bottom.copy()
+                    continue
+        yield body
+
+
 class Recognizer:
     def __init__(self, resources, vision, *, backend="matrix"):
         self.resources = Path(resources)
@@ -207,17 +235,24 @@ class Recognizer:
             None if accepted else "low similarity or ambiguous classes",
         )
 
-    def tiles(self, region, seat="self", hand=False):
+    def tiles(self, region, seat="self", hand=False, *, river=None):
         domain_start = time.perf_counter()
         rotations = retries = 0
         domain_jobs = self.vision.jobs
         domain_native = self.vision.match_seconds
         detections = tile_faces(self.layout.image, self.boxes[region])
         if self.layout.profile == "pc":
-            # Keep the full body detector's count. A brighter inset can exclude
+            # A brighter inset can exclude
             # grey 3D thickness from the perspective warp without dropping tiles
             # whose lit face is too fragmented for the second segmentation.
             faces = tile_faces(self.layout.image, self.boxes[region], brightness=190)
+            if (
+                region in ("discards.left", "discards.right")
+                and self.layout.rect[3] < 900
+                and any(56 <= d["box"][3] <= 74 for d in detections)
+            ):
+                inset = tile_faces(self.layout.image, self.boxes[region], brightness=165)
+                detections = list(_split_side_pairs(detections, inset))
             for body in detections:
                 x, y, w, h = body["box"]
                 matches = []
@@ -232,6 +267,7 @@ class Recognizer:
                     body["quad"] = matches[0]["quad"]
         angle = 0 if hand or region == "dora_indicators" else self.config["directions"][seat]
         result = []
+        visible = []
         for d in detections:
             x, y, w, h = d["box"]
             # Dora backs only expose a short white panda band; not a full tile.
@@ -246,6 +282,18 @@ class Recognizer:
                 if seat == "self" and h < 40:
                     continue
             horizontal = (w / h > 1.3) if seat in ("self", "opposite") else (h / w > 0.8)
+            visible.append(dict(local_box=d["box"], local_quad=d["quad"], horizontal=horizontal))
+        if river is not None:
+            visible = order_tiles(visible, seat)
+            river.prepare(visible, self.layout.image)
+        for index, d in enumerate(visible):
+            horizontal = d["horizontal"]
+            if river is not None and (cached := river.reuse(index)) is not None:
+                cached.update(d, quad=self.layout.points(d["local_quad"]))
+                result.append(cached)
+                continue
+            before = self.vision.jobs
+            started = time.perf_counter()
             angles = [angle]
             if region.startswith("melds."):
                 angles = [0, 90, 180, 270]
@@ -254,7 +302,7 @@ class Recognizer:
             rotations += len(angles) - 1
             options = []
             for direction in angles:
-                crop = rectify(self.layout.image, d["quad"], direction, hand)
+                crop = rectify(self.layout.image, d["local_quad"], direction, hand)
                 label, score, candidates, reason = self.classify(
                     crop, "hand" if hand else "table_face"
                 )
@@ -288,14 +336,17 @@ class Recognizer:
                 candidates=candidates,
                 orientation=direction,
                 horizontal=horizontal,
-                local_box=d["box"],
-                local_quad=d["quad"],
+                local_box=d["local_box"],
+                local_quad=d["local_quad"],
                 called_away="unknown",
             )
-            item["quad"] = self.layout.points(d["quad"])
+            item["quad"] = self.layout.points(d["local_quad"])
+            if river is not None:
+                river.record(index, item, self.vision.jobs - before, time.perf_counter() - started)
             result.append(item)
 
-        result = order_tiles(result, seat, linear=hand or region == "dora_indicators")
+        if river is None:
+            result = order_tiles(result, seat, linear=hand or region == "dora_indicators")
         for i, item in enumerate(result):
             item["visible_index"] = i
             if hand:

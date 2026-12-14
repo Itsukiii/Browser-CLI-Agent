@@ -16,7 +16,7 @@ def test_fast_new_frame_unchanged_and_binding_invalidation():
     rec.resources = Path("plugins/majsoul/res")
     calls = []
 
-    def tiles(region, *args):
+    def tiles(region, *args, river=None):
         calls.append(region)
         return dict(
             value=[],
@@ -35,15 +35,19 @@ def test_fast_new_frame_unchanged_and_binding_invalidation():
 
     first, _ = fast.recognize(rgb, frame("one"), ("target", "session", 1))
     second, _ = fast.recognize(rgb, frame("two"), ("target", "session", 1))
-    assert len(calls) == 5
-    for domain in second["domains"].values():
+    assert calls.count("hand") == 1 and len(calls) == 9
+    for key, domain in second["domains"].items():
         assert domain["capture_frame_id"] == "two"
+        if key != "self.hand":
+            assert domain["classification_source_frame_id"] is None  # Empty river.
+            assert domain["reused_tiles"] == 0
+            continue
         assert domain["classification_source_frame_id"] == "one"
         assert domain["check_mode"] == "checked_unchanged"
     with pytest.raises(ValueError, match="new Frame"):
         fast.recognize(rgb, frame("two"), ("target", "session", 1))
     fast.recognize(rgb, frame("three"), ("target", "session", 2))
-    assert len(calls) == 10
+    assert len(calls) == 14
     # Change actual hand pixels, not state JSON.
     changed = rgb.copy()
     changed[1350:1360, 800:810] = [0, 255, 0]

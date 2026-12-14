@@ -295,7 +295,7 @@ def test_screening_does_not_cross_binding_epochs():
     rec = Recognizer(RES, None)
     fast = FastRecognizer(rec)
     rgb = np.array(Image.open(Path(__file__).parent / "data/pc/12.png").convert("RGB"))
-    rec.tiles = lambda *args: dict(
+    rec.tiles = lambda *args, **kwargs: dict(
         status="unknown", reason="test", value=[], performance=dict(jobs=0)
     )
     for n, binding in enumerate(
@@ -309,8 +309,11 @@ def test_screening_does_not_cross_binding_epochs():
     ):
         frame = SimpleNamespace(frame_id=str(n), captured_at=datetime.now(UTC))
         state, _ = fast.recognize(rgb, frame, binding)
-        for d in state["domains"].values():
+        for key, d in state["domains"].items():
             assert d["capture_frame_id"] == str(n)
-            assert d["classification_source_frame_id"] == str(0 if n == 1 else n)
+            if key == "self.hand":
+                assert d["classification_source_frame_id"] == str(0 if n == 1 else n)
+            elif n != 1:
+                assert d["resync_reason"] in ("initial_or_binding", "uncertain_scene")
     with pytest.raises(ValueError, match="new Frame"):
         fast.recognize(rgb, frame, binding)
