@@ -38,6 +38,13 @@ async def run(args):
     pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="majsoul-native")
     loop = asyncio.get_running_loop()
     worker = dashboard = None
+    full_worker = None
+    full_pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="majsoul-full")
+    full_future = None
+    latest_full = None
+    full_frame = None
+    full_epoch = None
+    next_full = 0.0
     quitting, enabled = asyncio.Event(), asyncio.Event()
     enabled.set()
     commands = None
@@ -98,6 +105,12 @@ async def run(args):
         except asyncio.CancelledError:
             worker = await initialization
             raise
+        full_initialization = loop.run_in_executor(full_pool, LiveWorker, spec)
+        try:
+            full_worker = await asyncio.shield(full_initialization)
+        except asyncio.CancelledError:
+            full_worker = await full_initialization
+            raise
         if args.debug_web:
             from .debug_web import Dashboard
 
@@ -116,13 +129,38 @@ async def run(args):
                 break
             begin = time.perf_counter()
             scan_epoch = control_epoch
-            geometry = await measure_geometry(session)
             generation = session.generation
             frame = await capture.capture(args.target)
             captured = time.perf_counter()
+            evidence = capture.last_evidence
+            if evidence is None or evidence[0] != frame.frame_id:
+                raise RuntimeError("capture evidence identity missing")
+            geometry = evidence[1]
+            binding = (frame.page_id, frame.session_id, generation, geometry, scan_epoch)
+            if scan_epoch != control_epoch or quitting.is_set():
+                discarded += 1
+                continue
+            if full_epoch != (binding, control_epoch):
+                latest_full = None
+            if full_future is not None and full_future.done():
+                full_state, _, full_timing, full_at = full_future.result()
+                if full_epoch == (binding, control_epoch):
+                    latest_full = dict(
+                        state=full_state,
+                        timing=full_timing,
+                        frame_id=full_frame.frame_id,
+                        captured_at=full_frame.captured_at.isoformat(),
+                        recognized_at=full_at,
+                    )
+                full_future = None
+            if full_future is None and time.perf_counter() >= next_full:
+                full_frame, full_epoch = frame, (binding, control_epoch)
+                full_future = loop.run_in_executor(full_pool, full_worker.scan, frame, False)
+                next_full = time.perf_counter() + 10
             state, annotated, timing, recognized_at = await loop.run_in_executor(
-                pool, worker.scan, frame
+                pool, worker.fast_scan, frame, binding
             )
+            timing.update(evidence[2])
             current = await measure_geometry(session)
             if generation != session.generation or current != geometry:
                 raise RuntimeError("binding/document/geometry changed; completed frame discarded")
@@ -136,11 +174,15 @@ async def run(args):
                 end_to_end_ms=(time.perf_counter() - begin) * 1000,
                 completed_hz=seq / (time.perf_counter() - started),
             )
+            published_at = datetime.now(UTC).isoformat()
+            for domain in state["domains"].values():
+                domain["published_at"] = published_at
             geo = asdict(geometry)
             geo["document"] = hashlib.sha256(repr(geometry.document).encode()).hexdigest()
             snapshot = dict(
                 scan_seq=seq,
                 state=state,
+                full=latest_full,
                 timing=timing,
                 status="running",
                 counters=dict(success=seq, failed=failures, discarded=discarded, queued=0),
@@ -156,17 +198,25 @@ async def run(args):
                 recognized_at=recognized_at,
                 published_at=datetime.now(UTC).isoformat(),
             )
+            publish_begin = time.perf_counter()
             if dashboard:
                 if not dashboard.publish(snapshot, frame.data, annotated):
                     await say("Dashboard memory budget exceeded; snapshot not displayed")
+            timing["publish_ms"] = (time.perf_counter() - publish_begin) * 1000
+            timing["complete_s"] = time.perf_counter() - started
+            timing["end_to_end_ms"] = (time.perf_counter() - begin) * 1000
             await say(
                 json.dumps(
                     dict(
                         scan_seq=seq,
                         frame_id=frame.frame_id,
-                        scene=state["scene"]["value"],
+                        full_frame_id=latest_full["frame_id"] if latest_full else None,
+                        rivers={
+                            k: [t["value"] for t in p["discards"]["value"]]
+                            for k, p in state["players"].items()
+                        },
                         hand=[t["value"] for t in state["self"]["hand"]["value"]],
-                        round=state["round"]["name"]["value"],
+                        domains=state["domains"],
                         timing=timing,
                     )
                 )
@@ -189,6 +239,15 @@ async def run(args):
             except BaseException as exc:
                 print(f"Native release unconfirmed: {type(exc).__name__}; terminating", flush=True)
                 os._exit(3)
+        if full_worker:
+            try:
+                full_report = await asyncio.shield(
+                    loop.run_in_executor(full_pool, full_worker.close)
+                )
+                await say("Full native close: " + json.dumps(full_report))
+            except BaseException:
+                os._exit(3)
+        full_pool.shutdown(wait=True)
         if dashboard:
             dashboard.close()
         await capture.close()

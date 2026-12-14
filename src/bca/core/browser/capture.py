@@ -6,6 +6,7 @@ import binascii
 import logging
 import math
 import struct
+import time
 from datetime import UTC, datetime
 from io import BytesIO
 
@@ -117,6 +118,8 @@ class BrowserCaptureProvider(CaptureProvider):
         self._started = False
         self._closed = False
         self._lock = asyncio.Lock()
+        self.measurement_timings: list[dict[str, float]] = []
+        self.last_evidence: tuple[str, Geometry, dict[str, float]] | None = None
 
     @property
     def available(self) -> bool:
@@ -147,7 +150,10 @@ class BrowserCaptureProvider(CaptureProvider):
 
     async def _measure(self) -> Geometry:
         try:
-            return await measure_geometry(self._session)
+            timing: dict[str, float] = {}
+            result = await measure_geometry(self._session, timings=timing)
+            self.measurement_timings.append(timing)
+            return result
         except GeometryError as exc:
             raise CaptureError(str(exc)) from exc
 
@@ -175,7 +181,10 @@ class BrowserCaptureProvider(CaptureProvider):
             async with asyncio.timeout(self._timeout):
                 async with self._lock:
                     check()
+                    self.measurement_timings = []
+                    capture_start = time.perf_counter()
                     before = await self._measure()
+                    measured_before = time.perf_counter()
                     check()
                     if region is not None:
                         x, y, w, h = region
@@ -193,6 +202,7 @@ class BrowserCaptureProvider(CaptureProvider):
                         },
                     )
                     captured_at = datetime.now(UTC)
+                    screenshot_done = time.perf_counter()
                     check()
                     encoded = response.get("data")
                     if not isinstance(encoded, str):
@@ -201,11 +211,13 @@ class BrowserCaptureProvider(CaptureProvider):
                         _decode_crop, encoded, before, region
                     )
                     check()
+                    decoded_at = time.perf_counter()
                     after = await self._measure()
+                    measured_after = time.perf_counter()
                     check()
                     if before != after:
                         raise CaptureError("document or viewport changed during screenshot")
-                    return Frame(
+                    frame = Frame(
                         width=width,
                         height=height,
                         data=data,
@@ -215,5 +227,23 @@ class BrowserCaptureProvider(CaptureProvider):
                         session_id=identity[2],
                         captured_at=captured_at,
                     )
+                    self.last_evidence = (
+                        frame.frame_id,
+                        before,
+                        {
+                            "geometry_rpc_count": float(len(self.measurement_timings) * 2),
+                            "layout_rpc_ms": sum(
+                                t.get("layout_rpc_ms", 0) for t in self.measurement_timings
+                            ),
+                            "runtime_rpc_ms": sum(
+                                t.get("runtime_rpc_ms", 0) for t in self.measurement_timings
+                            ),
+                            "geometry_before_ms": (measured_before - capture_start) * 1000,
+                            "screenshot_rpc_ms": (screenshot_done - measured_before) * 1000,
+                            "png_validate_crop_ms": (decoded_at - screenshot_done) * 1000,
+                            "geometry_after_ms": (measured_after - decoded_at) * 1000,
+                        },
+                    )
+                    return frame
         except TimeoutError as exc:
             raise CDPTimeoutError("capture exceeded its total timeout") from exc

@@ -27,7 +27,24 @@ class LiveWorker:
             self.vision.close()
             raise
 
-    def scan(self, frame):
+    def fast_scan(self, frame, binding):
+        from .fast import FastRecognizer
+
+        if not hasattr(self, "fast"):
+            self.fast = FastRecognizer(self.recognizer)
+        begin = time.perf_counter()
+        with Image.open(BytesIO(frame.data)) as image:
+            rgb = np.array(image.convert("RGB"))
+        decoded = time.perf_counter()
+        state, elapsed = self.fast.recognize(rgb, frame, binding)
+        return (
+            state,
+            None,
+            dict(decode_ms=(decoded - begin) * 1000, recognition_ms=elapsed),
+            datetime.now(UTC).isoformat(),
+        )
+
+    def scan(self, frame, overlay=True):
         start = time.perf_counter()
         with Image.open(BytesIO(frame.data)) as image:
             rgb = np.array(image.convert("RGB"))
@@ -44,9 +61,10 @@ class LiveWorker:
         state["source"]["business_revision"] = None
         state["timing_seconds"]["maa_template"] -= before[0]
         state["timing_seconds"]["maa_ocr"] -= before[1]
-        annotated, _ = render_outputs(rgb, state)
         output = BytesIO()
-        annotated.save(output, format="PNG")
+        if overlay:
+            annotated, _ = render_outputs(rgb, state)
+            annotated.save(output, format="PNG")
         timing = dict(
             decode_ms=(decoded - start) * 1000,
             recognition_ms=(recognized - decoded) * 1000,

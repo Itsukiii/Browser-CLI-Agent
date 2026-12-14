@@ -11,6 +11,7 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from .candidate_screen import screen
 from .geometry import hand_coverage, locate, order_tiles, rectify, region_box, symbol, tile_faces
 from .melds import infer_meld_groups
 
@@ -29,6 +30,7 @@ class Recognizer:
                 raise ValueError("resource path escapes bundle")
             if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
                 raise ValueError(f"resource checksum mismatch: {entry['path']}")
+        self.screen_candidates = True
         self.templates = {}
         for entry in self.manifest["tiles"]:
             image = np.array(Image.open(self.resources / entry["path"]).convert("RGB"))
@@ -48,7 +50,8 @@ class Recognizer:
             **extra,
         )
 
-    def classify(self, crop, group):
+    def classify(self, crop, group, *, exhaustive=False):
+        screening = not exhaustive and self.screen_candidates
         query, occupation = symbol(crop)
         if occupation < 0.014:
             background = np.percentile(crop.reshape(-1, 3), 85, axis=0)
@@ -56,11 +59,7 @@ class Recognizer:
                 return None, 0.0, [], "blank dark/colored surface is not proven white dragon"
             return "5z", 1 - occupation, [], "neutral blank face after physical tile detection"
         templates = self.templates[group]
-        distances = sorted(
-            (float(np.mean((query.astype(float) - a) ** 2)), code)
-            for code, a in templates.items()
-            if code != "5z"
-        )
+        codes = [code for code in templates if code != "5z"]
 
         def red_ratio(pixels):
             f = pixels.astype(float)
@@ -70,27 +69,50 @@ class Recognizer:
                 / max(1, ink.sum())
             )
 
+        if not hasattr(self, "_colors"):
+            self._colors = {}
+        if group not in self._colors:
+            self._colors[group] = {c: red_ratio(templates[c]) for c in codes}
+        query_red = red_ratio(query)
         candidates = []
         padded = cv2.copyMakeBorder(query, 4, 4, 4, 4, cv2.BORDER_CONSTANT, value=(245, 245, 245))
-        for _, code in distances:
-            result = self.vision.match(padded, templates[code], code)
-            score = result.best.score if result.best else 0.0
-            color_delta = abs(red_ratio(query) - red_ratio(templates[code]))
+        scores = dict(screen(padded, {c: templates[c] for c in codes})) if screening else {}
+        ordered = sorted(
+            codes,
+            key=lambda c: (
+                abs(query_red - self._colors[group][c]) > 0.23,
+                -scores.get(c, 0),
+            ),
+        )
+        verified = set(ordered[:2]) if screening else set(ordered)
+        for code in ordered:
+            result = self.vision.match(padded, templates[code], code) if code in verified else None
+            score = (
+                (result.best.score if result.best else 0.0) if result else max(0.0, scores[code])
+            )
             candidates.append(
                 dict(
                     code=code,
                     score=score,
-                    color_delta=color_delta,
-                    status=result.status,
-                    job_id=result.job_id,
+                    color_delta=abs(query_red - self._colors[group][code]),
+                    status=result.status if result else "SCREENED",
+                    job_id=result.job_id if result else None,
+                    screen_score=scores.get(code),
                 )
             )
         candidates.sort(key=lambda c: (c["color_delta"] > 0.23, -c["score"]))
         best = candidates[0]
+        if screening and any(
+            c["job_id"] is not None and abs(c["score"] - max(0.0, c["screen_score"])) > 0.003
+            for c in candidates
+        ):
+            # Resolve discrepant peaks with the original all-native competition.
+            return self.classify(crop, group, exhaustive=True)
         rivals = [c["score"] for c in candidates[1:] if c["color_delta"] <= 0.23]
         margin = best["score"] - max(rivals, default=0)
         accepted = (
-            best["score"] >= self.config["tile_threshold"]
+            best["job_id"] is not None
+            and best["score"] >= self.config["tile_threshold"]
             and margin >= self.config["tile_margin"]
             and best["color_delta"] <= 0.23
         )
@@ -110,29 +132,44 @@ class Recognizer:
                 smooth, 4, 4, 4, 4, cv2.BORDER_CONSTANT, value=(245, 245, 245)
             )
             retry = []
-            for original in candidates:
+            blurred = {
+                c["code"]: cv2.GaussianBlur(templates[c["code"]], (0, 0), 1.0) for c in candidates
+            }
+            scores = dict(screen(padded, blurred)) if screening else {}
+            ordered = sorted(
+                candidates, key=lambda c: (c["color_delta"] > 0.23, -scores.get(c["code"], 0))
+            )
+            verified = {c["code"] for c in ordered[:2]} if screening else set(blurred)
+            for original in ordered:
                 code = original["code"]
-                match = self.vision.match(
-                    padded, cv2.GaussianBlur(templates[code], (0, 0), 1.0), code
-                )
+                match = self.vision.match(padded, blurred[code], code) if code in verified else None
                 retry.append(
                     dict(
                         original,
-                        score=match.best.score if match.best else 0.0,
-                        job_id=match.job_id,
-                        status=match.status,
+                        score=(match.best.score if match.best else 0.0)
+                        if match
+                        else max(0.0, scores[code]),
+                        job_id=match.job_id if match else None,
+                        status=match.status if match else "SCREENED",
                         preprocessing="gaussian_sigma_1",
                         baseline_score=original["score"],
                         baseline_job_id=original["job_id"],
+                        screen_score=scores.get(code),
                     )
                 )
             retry.sort(key=lambda c: (c["color_delta"] > 0.23, -c["score"]))
             winner = retry[0]
+            if screening and any(
+                c["job_id"] is not None and abs(c["score"] - max(0.0, c["screen_score"])) > 0.003
+                for c in retry
+            ):
+                return self.classify(crop, group, exhaustive=True)
             gap = winner["score"] - max(
                 (c["score"] for c in retry[1:] if c["color_delta"] <= 0.23), default=0
             )
             if (
-                winner["code"] == best["code"]
+                winner["job_id"] is not None
+                and winner["code"] == best["code"]
                 and winner["score"] >= self.config["tile_threshold"]
                 and gap >= self.config["tile_margin"]
             ):
@@ -149,6 +186,10 @@ class Recognizer:
         )
 
     def tiles(self, region, seat="self", hand=False):
+        domain_start = time.perf_counter()
+        rotations = retries = 0
+        domain_jobs = self.vision.jobs
+        domain_native = self.vision.match_seconds
         detections = tile_faces(self.layout.image, self.boxes[region])
         if self.layout.profile == "pc":
             # Keep the full body detector's count. A brighter inset can exclude
@@ -188,12 +229,14 @@ class Recognizer:
                 angles = [0, 90, 180, 270]
             elif horizontal and not hand:
                 angles = [(angle + 90) % 360, (angle + 270) % 360]
+            rotations += len(angles) - 1
             options = []
             for direction in angles:
                 crop = rectify(self.layout.image, d["quad"], direction, hand)
                 label, score, candidates, reason = self.classify(
                     crop, "hand" if hand else "table_face"
                 )
+                retries += int(any("retry" in c or "preprocessing" in c for c in candidates))
                 options.append((label, score, candidates, reason, direction))
             options.sort(key=lambda o: -o[1])
             label, score, candidates, reason, direction = options[0]
@@ -250,6 +293,13 @@ class Recognizer:
             "valid" if valid else "unknown",
             reason=completeness["reason"] if valid else "unreadable objects or unproven coverage",
             detection_count=len(result),
+            performance=dict(
+                rotations=rotations,
+                retries=retries,
+                jobs=self.vision.jobs - domain_jobs,
+                native_ms=(self.vision.match_seconds - domain_native) * 1000,
+                total_ms=(time.perf_counter() - domain_start) * 1000,
+            ),
             completeness=completeness,
             ordering=dict(
                 scope="visible spatial order, not reconstructed turn history",

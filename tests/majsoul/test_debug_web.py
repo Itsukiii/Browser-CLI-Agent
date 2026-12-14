@@ -171,3 +171,71 @@ def test_duplicate_host_and_origin_headers_denied(dashboard):
 def test_snapshot_paths_do_not_accept_queries_or_absolute_urls(dashboard):
     assert request(dashboard, "/api?callback=evil")[0] == 404
     assert request(dashboard, "http://evil.example/api")[0] == 403
+
+
+def test_client_overlay_stores_single_image_and_separates_full(dashboard):
+    snapshot = {
+        "scan_seq": 4,
+        "source": {"frame_id": "fast-4"},
+        "state": {
+            "self": {"hand": {"value": [{"value": "1s", "quad": [[1, 2], [3, 2], [3, 4], [1, 4]]}]}}
+        },
+        "full": {
+            "source": {"frame_id": "full-1"},
+            "captured_at": "earlier",
+            "state": {"round": "east1"},
+        },
+    }
+    assert dashboard.publish(snapshot, b"only-original")
+    response = request(dashboard, "/snapshot/4.json")[1]
+    data = json.loads(response)
+    assert data["_debug_overlay"] == "client_quads"
+    assert data["source"]["frame_id"] == "fast-4"
+    assert data["full"]["source"]["frame_id"] == "full-1"
+    assert "_debug_overlay" not in snapshot
+    assert "round" not in data["state"]
+    assert request(dashboard, "/snapshot/4/annotated.png")[1] == b"only-original"
+    info = json.loads(request(dashboard, "/api")[1])
+    assert info["bytes"] == len(response) + len(b"only-original")
+
+
+def test_overlay_javascript_uses_original_quads_and_never_full():
+    import shutil
+    import subprocess
+
+    from majsoul.debug_web import _PAGE
+
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node unavailable for pure JavaScript checks")
+    script = _PAGE.decode().split("<script>", 1)[1].split("</script>", 1)[0]
+    # Execute actual drawing and section-splitting functions with a tiny canvas
+    # test double. No Edge, native objects, image encoding or remote scripts.
+    functions = script.split("function drawQuads", 1)[1].split("async function refresh", 1)[0]
+    harness = (
+        r"""
+const calls=[];
+const context={drawImage(){},beginPath(){},closePath(){},stroke(){},fillText(){},
+ moveTo(...p){calls.push(p)},lineTo(...p){calls.push(p)}};
+global.document={createElement(){return {getContext(){return context}}}};
+"""
+        + "function drawQuads"
+        + functions
+        + r"""
+const input={state:{tile:{value:'1s',status:'valid',
+ quad:[[10,20],[30,20],[30,40],[10,40]],local_quad:[[1,2],[3,2],[3,4],[1,4]]}},
+ source:{frame:'fast'},full:{state:{tile:{quad:[[90,90],[99,90],[99,99],[90,99]]}},
+ source:{frame:'old'}}};
+const split=separateSnapshots(input);
+if(split.fast.full || split.full.source.frame!=='old')throw Error('mixed sources');
+const canvas=drawQuads({naturalWidth:100,naturalHeight:80},split.fast.state);
+if(canvas.width!==100 || canvas.height!==80)throw Error('wrong coordinate size');
+if(JSON.stringify(calls)!=='[[10,20],[30,20],[30,40],[10,40]]')throw Error('wrong quads');
+drawQuads({naturalWidth:100,naturalHeight:80},{bad:{quad:[[NaN,2],[1,2],[1,2],[1,2]]}});
+if(calls.length!==4)throw Error('invalid quad drawn');
+"""
+    )
+    syntax = subprocess.run([node, "--check"], input=script, text=True, capture_output=True)
+    assert syntax.returncode == 0, syntax.stderr
+    result = subprocess.run([node], input=harness, text=True, capture_output=True)
+    assert result.returncode == 0, result.stderr

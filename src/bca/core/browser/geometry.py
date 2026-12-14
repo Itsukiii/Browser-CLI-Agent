@@ -2,6 +2,7 @@
 
 import logging
 import math
+import time
 from dataclasses import dataclass
 
 from bca.core.protocol import JsonObject
@@ -52,8 +53,13 @@ def _same(a: float, b: float) -> bool:
     return math.isclose(a, b, rel_tol=0, abs_tol=1e-6)
 
 
-async def measure_geometry(session: BrowserSession) -> Geometry:
+async def measure_geometry(
+    session: BrowserSession, *, timings: dict[str, float] | None = None
+) -> Geometry:
+    started = time.perf_counter()
     metrics = await session.send("Page.getLayoutMetrics")
+    if timings is not None:
+        timings["layout_rpc_ms"] = (time.perf_counter() - started) * 1000
     visual, layout = metrics.get("cssVisualViewport"), metrics.get("cssLayoutViewport")
     if not isinstance(visual, dict) or not isinstance(layout, dict):
         raise GeometryError("CDP CSS viewport metrics are missing")
@@ -72,7 +78,10 @@ async def measure_geometry(session: BrowserSession) -> Geometry:
     # equal sizes (scrollbars/emulation/rounding). At their shared origin,
     # only their intersection is both visible and part of the content area.
     width, height = min(visual_width, layout_width), min(visual_height, layout_height)
+    started = time.perf_counter()
     result = await session.send("Runtime.evaluate", {"expression": _MEASURE, "returnByValue": True})
+    if timings is not None:
+        timings["runtime_rpc_ms"] = (time.perf_counter() - started) * 1000
     remote = result.get("result")
     values = remote.get("value") if isinstance(remote, dict) else None
     if "exceptionDetails" in result or not isinstance(values, dict):

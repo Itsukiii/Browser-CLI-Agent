@@ -13,7 +13,7 @@ _PAGE = r"""<!doctype html>
 <style>body{background:#171b24;
 color:#eee;
 font:15px system-ui;
-margin:20px}img{max-width:49%;
+margin:20px}img,canvas{max-width:49%;
 vertical-align:top}pre{white-space:pre-wrap;
 overflow-wrap:anywhere;
 background:#242b38;
@@ -31,9 +31,11 @@ padding:14px}button,select{padding:8px}h1{font-size:22px}</style>
 <img id="original" alt="Original frame">
 <img id="annotated" alt="Algorithm annotation">
 </div>
-<h2>Full state, source and timing</h2>
+<h2>Fast / current scan: state, source and timing</h2>
 <p>Absent timing fields are unmeasured. Page polling is not scan throughput.</p>
 <pre id="data">Waiting for a completed scan.</pre>
+<h2>Full / independent older scan (never overlaid on Fast)</h2>
+<pre id="full">No Full snapshot available.</pre>
 <script>
 let selected=null,shown=null,busy=false,urls=[];
 
@@ -50,6 +52,35 @@ refresh()};
 async function fetchOK(url){const r=await fetch(url,{cache:'no-store'});
 if(!r.ok)throw Error('HTTP '+r.status);
 return r}
+function drawQuads(image,state){
+ const canvas=document.createElement('canvas');
+ canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+ const ctx=canvas.getContext('2d');ctx.drawImage(image,0,0);
+ ctx.font='16px sans-serif';ctx.lineWidth=2;
+ function walk(value,path){
+  if(!value || typeof value!=='object')return;
+  if(Array.isArray(value)){value.forEach((v,i)=>walk(v,path+'['+i+']'));return}
+  const quad=value.candidate_quad || value.quad;
+  if(Array.isArray(quad) && quad.length===4 && quad.every(p=>
+   Array.isArray(p) && p.length===2 && p.every(Number.isFinite))){
+   ctx.strokeStyle=value.status==='valid'?'#43e59a':'#ffb74d';
+   ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();
+   quad.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.stroke();
+   const code=typeof value.value==='string'?value.value:value.type;
+   const label=path+': '+(code || value.status || 'unknown')
+    +(value.horizontal?' sideways':'');
+   ctx.fillText(label,Math.max(0,quad[0][0]),Math.max(16,quad[0][1]-3));
+  }
+  Object.entries(value).forEach(([k,v])=>{
+   if(k!=='quad' && k!=='local_quad' && k!=='candidate_quad')walk(v,path?path+'.'+k:k);
+  });
+ }
+ walk(state,'');return canvas;
+}
+function separateSnapshots(snapshot){
+ const {full,_debug_overlay,...fast}=snapshot;
+ return {fast,full:full || null};
+}
 async function refresh(){if(busy)return;
 busy=true;
 try{
@@ -71,11 +102,13 @@ return o}));
  if(target!==null && target!==shown){
   const prefix='/snapshot/'+target;
 
-  const [state,a,b]=await Promise.all([fetchOK(prefix+'.json').then(r=>r.json()),
-fetchOK(prefix+'/original.png').then(r=>r.blob()),
-fetchOK(prefix+'/annotated.png').then(r=>r.blob())]);
+  const state=await (await fetchOK(prefix+'.json')).json();
+  const blobs=await Promise.all([
+   fetchOK(prefix+'/original.png').then(r=>r.blob()),
+   ...(state._debug_overlay==='client_quads'?[]:
+    [fetchOK(prefix+'/annotated.png').then(r=>r.blob())])]);
 
-  const next=[URL.createObjectURL(a),URL.createObjectURL(b)];
+  const next=blobs.map(blob=>URL.createObjectURL(blob));
 
   const imgs=await Promise.all(next.map(src=>new Promise((resolve,reject)=>{
 const im=new Image();
@@ -85,6 +118,7 @@ im.src=src}))).catch(e=>{
 next.forEach(URL.revokeObjectURL);
 throw e});
 
+  if(state._debug_overlay==='client_quads')imgs.push(drawQuads(imgs[0],state.state));
   imgs[0].id='original';
 imgs[0].alt='Original frame';
 imgs[1].id='annotated';
@@ -93,7 +127,10 @@ imgs[1].alt='Algorithm annotation';
   el('original').replaceWith(imgs[0]);
 el('annotated').replaceWith(imgs[1]);
 
-  el('data').textContent=JSON.stringify(state,null,2);
+  const sections=separateSnapshots(state);
+el('data').textContent=JSON.stringify(sections.fast,null,2);
+el('full').textContent=sections.full?JSON.stringify(sections.full,null,2):
+ 'No Full snapshot available. No older values merged into Fast.';
 el('identity').textContent='Displayed scan '+target;
 
   urls.forEach(URL.revokeObjectURL);
@@ -252,13 +289,16 @@ class Dashboard:
             )
             self._thread.start()
 
-    def publish(self, snapshot, original_png, annotated_png):
+    def publish(self, snapshot, original_png, annotated_png=None):
         seq = snapshot.get("scan_seq")
         if type(seq) is not int or seq < 0:
             raise ValueError("scan_seq must be a nonnegative integer")
-        payload = json.dumps(snapshot, ensure_ascii=False, allow_nan=False).encode("utf-8")
-        original, annotated = bytes(original_png), bytes(annotated_png)
-        size = len(payload) + len(original) + len(annotated)
+        record = dict(snapshot)
+        record["_debug_overlay"] = "client_quads" if annotated_png is None else "server_png"
+        payload = json.dumps(record, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        original = bytes(original_png)
+        annotated = None if annotated_png is None else bytes(annotated_png)
+        size = len(payload) + len(original) + (len(annotated) if annotated is not None else 0)
         with self._lock:
             if self._closed:
                 raise RuntimeError("dashboard is closed")
@@ -271,7 +311,7 @@ class Dashboard:
             self._bytes += size
             while len(self._history) > self.max_history or self._bytes > self.max_bytes:
                 _, old = self._history.popitem(last=False)
-                self._bytes -= sum(map(len, old))
+                self._bytes -= sum(len(part) for part in old if part is not None)
                 self._evicted += 1
             return True
 
@@ -308,7 +348,7 @@ class Dashboard:
                 if path == prefix + "/original.png":
                     return 200, original, "image/png"
                 if path == prefix + "/annotated.png":
-                    return 200, annotated, "image/png"
+                    return 200, original if annotated is None else annotated, "image/png"
         return 404, b"", "text/plain"
 
     def close(self):

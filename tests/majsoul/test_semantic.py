@@ -79,6 +79,9 @@ def test_blank_dora_cannot_be_claimed_white_dragon(monkeypatch):
     from majsoul.geometry import region_box
 
     rec = object.__new__(Recognizer)
+    from types import SimpleNamespace
+
+    rec.vision = SimpleNamespace(jobs=0, match_seconds=0.0)
     rec.config = json.loads((RES / "layout-pc.json").read_text(encoding="utf8"))
     rec.layout = locate(np.array(Image.open(ROOT / "tests/majsoul/data/pc/12.png").convert("RGB")))
     rec.boxes = {k: region_box(v) for k, v in rec.config["regions"].items()}
