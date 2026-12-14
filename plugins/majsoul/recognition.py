@@ -5,13 +5,15 @@ import json
 import re
 import time
 from datetime import UTC, datetime
+from io import BytesIO
 from pathlib import Path
+from types import MappingProxyType
 
 import cv2
 import numpy as np
 from PIL import Image
 
-from .candidate_screen import screen
+from .candidate_screen import ScreeningBank, red_ratio, screen
 from .geometry import hand_coverage, locate, order_tiles, rectify, region_box, symbol, tile_faces
 from .melds import infer_meld_groups
 
@@ -19,22 +21,33 @@ SEATS = ("self", "right", "opposite", "left")
 
 
 class Recognizer:
-    def __init__(self, resources, vision):
+    def __init__(self, resources, vision, *, backend="cached"):
         self.resources = Path(resources)
         self.vision = vision
         self.config = json.loads((self.resources / "layout.json").read_text(encoding="utf-8"))
         self.manifest = json.loads((self.resources / "manifest.json").read_text(encoding="utf-8"))
-        for entry in self.manifest["tiles"] + self.manifest["buttons"]:
+        groups = {"hand": {}, "table_face": {}}
+        for entry in self.manifest["buttons"] + self.manifest["tiles"]:
             path = (self.resources / entry["path"]).resolve()
             if not path.is_relative_to(self.resources.resolve()):
                 raise ValueError("resource path escapes bundle")
-            if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
+            data = path.read_bytes()
+            if hashlib.sha256(data).hexdigest() != entry["sha256"]:
                 raise ValueError(f"resource checksum mismatch: {entry['path']}")
+            if "set" in entry:
+                group, code = entry["set"], entry["code"]
+                if group not in groups or code in groups[group]:
+                    raise ValueError("unknown group or duplicate tile")
+                with Image.open(BytesIO(data)) as image:
+                    groups[group][code] = symbol(np.array(image.convert("RGB")))[0]
         self.screen_candidates = True
-        self.templates = {}
-        for entry in self.manifest["tiles"]:
-            image = np.array(Image.open(self.resources / entry["path"]).convert("RGB"))
-            self.templates.setdefault(entry["set"], {})[entry["code"]] = symbol(image)[0]
+        self.banks = MappingProxyType(
+            {
+                k: ScreeningBank(self.manifest["asset_version"], k, v, backend)
+                for k, v in groups.items()
+            }
+        )
+        self.templates = MappingProxyType({k: b.templates for k, b in self.banks.items()})
 
     def field(self, region, value=None, status="unknown", confidence=None, reason=None, **extra):
         return dict(
@@ -58,29 +71,19 @@ class Recognizer:
             if float(background.max() - background.min()) > 35 or background.min() < 180:
                 return None, 0.0, [], "blank dark/colored surface is not proven white dragon"
             return "5z", 1 - occupation, [], "neutral blank face after physical tile detection"
-        templates = self.templates[group]
-        codes = [code for code in templates if code != "5z"]
-
-        def red_ratio(pixels):
-            f = pixels.astype(float)
-            ink = np.min(f, axis=2) < 125
-            return float(
-                ((f[:, :, 0] > f[:, :, 1] * 1.3) & (f[:, :, 0] > f[:, :, 2] * 1.3) & ink).sum()
-                / max(1, ink.sum())
-            )
-
-        if not hasattr(self, "_colors"):
-            self._colors = {}
-        if group not in self._colors:
-            self._colors[group] = {c: red_ratio(templates[c]) for c in codes}
+        bank = self.banks[group]
+        templates = bank.templates
+        codes = bank.fixed
+        if exhaustive:
+            bank.counts["exhaustive"] += 1
         query_red = red_ratio(query)
         candidates = []
         padded = cv2.copyMakeBorder(query, 4, 4, 4, 4, cv2.BORDER_CONSTANT, value=(245, 245, 245))
-        scores = dict(screen(padded, {c: templates[c] for c in codes})) if screening else {}
+        scores = dict(bank.rank(padded)) if screening else {}
         ordered = sorted(
             codes,
             key=lambda c: (
-                abs(query_red - self._colors[group][c]) > 0.23,
+                abs(query_red - bank.colors[c]) > 0.23,
                 -scores.get(c, 0),
             ),
         )
@@ -94,7 +97,7 @@ class Recognizer:
                 dict(
                     code=code,
                     score=score,
-                    color_delta=abs(query_red - self._colors[group][code]),
+                    color_delta=abs(query_red - bank.colors[code]),
                     status=result.status if result else "SCREENED",
                     job_id=result.job_id if result else None,
                     screen_score=scores.get(code),
@@ -534,7 +537,8 @@ class Recognizer:
         matches = []
         for entry in metadata["entries"]:
             path = self.resources / entry["path"]
-            if hashlib.sha256(path.read_bytes()).hexdigest() != entry["sha256"]:
+            data = path.read_bytes()
+            if hashlib.sha256(data).hexdigest() != entry["sha256"]:
                 raise ValueError("HUD template checksum mismatch")
             result = self.vision.match(
                 patch, np.array(Image.open(path).convert("RGB")), entry["path"]
