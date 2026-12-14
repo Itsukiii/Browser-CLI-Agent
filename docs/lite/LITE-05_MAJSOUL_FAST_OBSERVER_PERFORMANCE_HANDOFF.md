@@ -78,3 +78,9 @@ self.hand、players.self.discards、players.right.discards、players.opposite.di
 全程平均采集 1072 ms（截图 RPC 861 ms），Fast 识别 1828 ms，发布 28 ms。首局稀疏、首局密集、第二局密集平均五域 Job 为 43、96、109，原生模板耗时 120、496、580 ms，识别 741、2830、3049 ms。优先离线剖析逐牌预筛、重复模板校验、图像处理和 Full 竞争，不能将剩余耗时全部归因于单一原因。CPU 采样从开局约第 17 秒开始，进程累计 CPU 差除以墙钟差约 2.28 核，抽样 RSS 峰值 342.4 MiB。
 
 debug.jsonl 抽查 70 份快照，均与 CLI 帧 ID、五域记录一致。Full 有未确认场景，未合并旧值。第 116 帧起的部分缓存原图在用户授权后导出本机，可能引入额外负载。close.log 两线程均 released=true，CDP pending=0。随后相同 Target 和 Debug 端口再次绑定成功。此为限帧自动退出，交互 stop/resume/quit 仍待专项验证。用户截图及完整业务 JSON 只存本机忽略目录，不进入 Git。
+
+### 第三、四局与终局留样
+
+用户授权后，在同一 Target 开始第二批采集，期间有关闭及重绑定间隙。临时本机脚本在 Dashboard.publish 中保存新帧原始 PNG 和识别 JSON，未改线上识别代码。game-02/ 包含 55 帧脱敏记录，174.70 秒，含换局及无手牌阶段，全窗 0.315 Hz。平均发布含写盘 65 ms，不能直接与第一批归因对比。第三局 1–17 帧仅 58.89 秒，含 15–16 帧手牌暂时未检出，未满足 60 秒窗口。第四局 22–43 帧 85.30 秒，全窗 0.258 Hz，区间 0.254 Hz。44–55 连续未检出手牌，采集脚本按上限退出，不能以此自动推断终局。双 worker 释放，CDP pending=0，8765 已无监听。
+
+用户另行确认当前为终局后，单独使用 BrowserCaptureProvider 获取 3 帧并关闭连接，pending=0。人工核对第二张可见终局排名和四家点数，未开发或验收结算 OCR。两批合计 190 个 Observer 帧，额外 3 帧终局留样。仅本机 .test-artifacts/majsoul-private/ 保留 78 个不同的原始 PNG（2054×1071，共 144087823 字节，已验证 PNG 与 SHA-256）。rounds-01/ 为第一批缓存 116–135，rounds-02/ 为第二批 1–55，final-points/ 为单独留样及人工标注。前两目录有对应 index-01.jsonl、index-02.jsonl 索引。更早画面没有回溯原图。原图可能包含昵称、头像，未经脱敏不发布。
