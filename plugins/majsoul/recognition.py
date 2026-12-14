@@ -20,8 +20,18 @@ from .melds import infer_meld_groups
 SEATS = ("self", "right", "opposite", "left")
 
 
+def _unavailable(result):
+    return (
+        result is None
+        or result.job_id is None
+        or result.status not in ("MATCHED", "AMBIGUOUS", "NOT_FOUND")
+        or (result.best is None) != (result.status == "NOT_FOUND")
+        or (result.best is not None and not np.isfinite(result.best.score))
+    )
+
+
 class Recognizer:
-    def __init__(self, resources, vision, *, backend="cached"):
+    def __init__(self, resources, vision, *, backend="matrix"):
         self.resources = Path(resources)
         self.vision = vision
         self.config = json.loads((self.resources / "layout.json").read_text(encoding="utf-8"))
@@ -79,7 +89,15 @@ class Recognizer:
         query_red = red_ratio(query)
         candidates = []
         padded = cv2.copyMakeBorder(query, 4, 4, 4, 4, cv2.BORDER_CONSTANT, value=(245, 245, 245))
-        scores = dict(bank.rank(padded)) if screening else {}
+        scores = (
+            dict(
+                bank.rank(
+                    padded, query_red, self.config["tile_threshold"], self.config["tile_margin"]
+                )
+            )
+            if screening
+            else {}
+        )
         ordered = sorted(
             codes,
             key=lambda c: (
@@ -90,6 +108,8 @@ class Recognizer:
         verified = set(ordered[:2]) if screening else set(ordered)
         for code in ordered:
             result = self.vision.match(padded, templates[code], code) if code in verified else None
+            if code in verified and _unavailable(result):
+                return None, 0.0, candidates, "native candidate unavailable"
             score = (
                 (result.best.score if result.best else 0.0) if result else max(0.0, scores[code])
             )
@@ -105,10 +125,7 @@ class Recognizer:
             )
         candidates.sort(key=lambda c: (c["color_delta"] > 0.23, -c["score"]))
         best = candidates[0]
-        if screening and any(
-            c["job_id"] is not None and abs(c["score"] - max(0.0, c["screen_score"])) > 0.003
-            for c in candidates
-        ):
+        if screening and bank.disagrees(padded, candidates):
             # Resolve discrepant peaks with the original all-native competition.
             return self.classify(crop, group, exhaustive=True)
         rivals = [c["score"] for c in candidates[1:] if c["color_delta"] <= 0.23]
@@ -146,6 +163,8 @@ class Recognizer:
             for original in ordered:
                 code = original["code"]
                 match = self.vision.match(padded, blurred[code], code) if code in verified else None
+                if code in verified and _unavailable(match):
+                    return None, 0.0, candidates, "native retry unavailable"
                 retry.append(
                     dict(
                         original,

@@ -67,6 +67,24 @@ def summarize(stage):
     return out
 
 
+def pressure():
+    path = OUT / "pressure.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text())
+    assert len(data["close"]) == 2 and all(c["released"] for c in data["close"])
+    groups = {}
+    for busy in [False, True]:
+        for debug in [False, True]:
+            rows = [r for r in data["rows"] if r["i"] and r["full"] == busy and r["debug"] == debug]
+            assert len(rows) == 10 and all(r["equal"] for r in rows)
+            groups[f"full={busy},debug={debug}"] = {
+                key: stats(r[key] for r in rows) for key in ("ms", "cpu", "ms_publish", "rss_after")
+            }
+    return groups
+
+
 if __name__ == "__main__":
     result = {mode: summarize(mode) for mode in ("p0", "p1") if (OUT / f"{mode}.json").exists()}
+    result["pressure"] = pressure()
     (OUT / "summary.json").write_text(json.dumps(result), encoding="utf8")
