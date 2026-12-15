@@ -129,3 +129,37 @@ def test_real_fast_binding_and_freshness(monkeypatch):
     with pytest.raises(RuntimeError):
         read(19)
     assert not fast.cache
+
+
+@pytest.mark.parametrize(
+    "width,height,expected", [(47, 37, True), (60, 37, False), (47, 32, False)]
+)
+def test_left_perspective_uses_both_sideways_directions(monkeypatch, width, height, expected):
+    from majsoul import recognition
+    from majsoul.geometry import Layout
+
+    rec = object.__new__(Recognizer)
+    rec.vision = SimpleNamespace(jobs=0, match_seconds=0)
+    rec.boxes = {"discards.left": [0, 0, 100, 100]}
+    rec.config = {"directions": {"left": 90}}
+    rec.source_id = "a"
+    rec.observed_at = "now"
+    rec.layout = Layout(
+        np.zeros((900, 1600, 3), np.uint8), (1600, 900), False, (0, 0, 1600, 900), 1, "pc"
+    )
+    quad = [[0, 0], [width, 0], [width, height], [0, height]]
+    monkeypatch.setattr(
+        recognition, "tile_faces", lambda *a, **kw: [dict(box=[0, 0, width, height], quad=quad)]
+    )
+    attempts = []
+
+    def classify(*args):
+        attempts.append(True)
+        return str(len(attempts)), 0.9, [], None
+
+    rec.classify = classify
+    t = rec.tiles("discards.left", "left")["value"][0]
+    assert t["horizontal"] is expected
+    assert len(attempts) == 1 + expected
+    if expected:
+        assert t["value"] is None and t["reason"] == "orientation ambiguity"

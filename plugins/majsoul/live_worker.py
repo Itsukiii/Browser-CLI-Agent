@@ -8,9 +8,19 @@ from io import BytesIO
 import numpy as np
 from PIL import Image
 
+from bca.core.browser.capture import CapturedRGB
+
 from .cli import render_outputs
 from .native import ImageVision
 from .recognition import Recognizer
+
+
+def _pixels(source):
+    if isinstance(source, CapturedRGB):
+        f = source.frame
+        return f, np.frombuffer(source.rgb, np.uint8).reshape(f.height, f.width, 3)
+    with Image.open(BytesIO(source.data)) as image:
+        return source, np.array(image.convert("RGB"))
 
 
 class LiveWorker:
@@ -33,8 +43,7 @@ class LiveWorker:
         if not hasattr(self, "fast"):
             self.fast = FastRecognizer(self.recognizer)
         begin = time.perf_counter()
-        with Image.open(BytesIO(frame.data)) as image:
-            rgb = np.array(image.convert("RGB"))
+        frame, rgb = _pixels(frame)
         decoded = time.perf_counter()
         state, elapsed = self.fast.recognize(rgb, frame, binding)
         return (
@@ -46,8 +55,7 @@ class LiveWorker:
 
     def scan(self, frame, overlay=True):
         start = time.perf_counter()
-        with Image.open(BytesIO(frame.data)) as image:
-            rgb = np.array(image.convert("RGB"))
+        frame, rgb = _pixels(frame)
         decoded = time.perf_counter()
         before = self.vision.match_seconds, self.vision.ocr_seconds
         state = self.recognizer.recognize(rgb, frame.frame_id, frame.captured_at.isoformat())

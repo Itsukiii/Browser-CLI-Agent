@@ -282,9 +282,19 @@ class Recognizer:
                 if seat == "self" and h < 40:
                     continue
             horizontal = (w / h > 1.3) if seat in ("self", "opposite") else (h / w > 0.8)
+            # A sideways tile in a perspective side row can be slightly
+            # wider than tall. Ordinary faces are substantially wider.
+            if (
+                region == "discards.left"
+                and self.layout.profile == "pc"
+                and 40 <= w <= 51
+                and 35 <= h <= 45
+                and h / w >= 0.75
+            ):
+                horizontal = True
             visible.append(dict(local_box=d["box"], local_quad=d["quad"], horizontal=horizontal))
         if river is not None:
-            visible = order_tiles(visible, seat)
+            visible = order_tiles(visible, seat, linear=hand)
             river.prepare(visible, self.layout.image)
         for index, d in enumerate(visible):
             horizontal = d["horizontal"]

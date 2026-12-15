@@ -130,7 +130,8 @@ async def run(args):
             begin = time.perf_counter()
             scan_epoch = control_epoch
             generation = session.generation
-            frame = await capture.capture(args.target)
+            sample = await capture.capture_rgb(args.target)
+            frame = sample.frame
             captured = time.perf_counter()
             evidence = capture.last_evidence
             if evidence is None or evidence[0] != frame.frame_id:
@@ -155,11 +156,12 @@ async def run(args):
                 full_future = None
             if full_future is None and time.perf_counter() >= next_full:
                 full_frame, full_epoch = frame, (binding, control_epoch)
-                full_future = loop.run_in_executor(full_pool, full_worker.scan, frame, False)
+                full_future = loop.run_in_executor(full_pool, full_worker.scan, sample, False)
                 next_full = time.perf_counter() + 10
             state, annotated, timing, recognized_at = await loop.run_in_executor(
-                pool, worker.fast_scan, frame, binding
+                pool, worker.fast_scan, sample, binding
             )
+            del sample
             timing.update(evidence[2])
             current = await measure_geometry(session)
             if generation != session.generation or current != geometry:

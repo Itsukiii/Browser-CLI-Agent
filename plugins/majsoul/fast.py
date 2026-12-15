@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 import cv2
 import numpy as np
 
-from .geometry import Layout, locate, region_box
+from .geometry import Layout, locate, rectify, region_box
 
 DOMAINS = ("hand", "discards.self", "discards.right", "discards.opposite", "discards.left")
 
@@ -119,6 +119,46 @@ class RiverCheck:
         )
 
 
+class HandCheck:
+    """Match only the same slot, same geometry and bit-identical classifier input."""
+
+    def __init__(self, previous):
+        self.old = previous or []
+        self.entries = []
+        self.saved = self.reused = 0
+        self.failed = False
+
+    def prepare(self, visible, image):
+        self.visible = visible
+        self.image = image
+
+    def reuse(self, i):
+        d = self.visible[i]
+        if i >= len(self.old):
+            return None
+        item, crop, jobs = self.old[i]
+        if (
+            item["local_quad"] != d["local_quad"]
+            or item["local_box"] != d["local_box"]
+            or item["status"] != "valid"
+        ):
+            return None
+        if not np.array_equal(crop, rectify(self.image, d["local_quad"], 0, True)):
+            return None
+        self.entries.append(self.old[i])
+        self.reused += 1
+        self.saved += jobs
+        return copy.deepcopy(item)
+
+    def record(self, i, t, jobs, elapsed):
+        t.update(
+            classified_at=datetime.now(UTC).isoformat(),
+            classification_source_frame_id=t["source_id"],
+        )
+        self.failed |= bool(t["reason"] and "native" in t["reason"])
+        self.entries.append((copy.deepcopy(t), rectify(self.image, t["local_quad"], 0, True), jobs))
+
+
 class FastRecognizer:
     def __init__(self, recognizer):
         self.rec = recognizer
@@ -200,6 +240,7 @@ class FastRecognizer:
             pixels = rec.layout.image[y : y + h, x : x + w]
             prior = self.cache.get(name)
             river = None
+            hand_check = None
             if name != "hand" and rec.layout.profile == "pc":
                 river = RiverCheck(prior, reason)
             unchanged = river is None and prior is not None and np.array_equal(pixels, prior[0])
@@ -213,11 +254,26 @@ class FastRecognizer:
                 )
                 classification_id = classified_at = None
             else:
-                field = rec.tiles(
-                    name, name.split(".")[-1] if name != "hand" else "self", name == "hand"
-                )
+                if name == "hand" and rec.layout.profile == "pc":
+                    hand_check = HandCheck(self.cache.get("slots"))
+                    field = rec.tiles(name, "self", True, river=hand_check)
+                    self.cache["slots"] = (
+                        None
+                        if hand_check.failed or reason == "uncertain_scene"
+                        else hand_check.entries
+                    )
+                else:
+                    field = rec.tiles(
+                        name, name.split(".")[-1] if name != "hand" else "self", name == "hand"
+                    )
                 classification_id, classified_at = frame.frame_id, datetime.now(UTC).isoformat()
-                for t in field["value"]:
+                if hand_check and field["value"]:
+                    oldest = min(field["value"], key=lambda t: t["classified_at"])
+                    classification_id, classified_at = (
+                        oldest["classification_source_frame_id"],
+                        oldest["classified_at"],
+                    )
+                for t in field["value"] if not hand_check else []:
                     t.update(
                         classification_source_frame_id=classification_id,
                         classified_at=classified_at,
@@ -228,6 +284,8 @@ class FastRecognizer:
                     classification_id,
                     classified_at,
                 )
+                if hand_check and hand_check.failed:
+                    self.cache.pop(name, None)
             checked = datetime.now(UTC).isoformat()
             for t in field["value"]:
                 t.update(capture_frame_id=frame.frame_id, checked_at=checked)
@@ -262,6 +320,17 @@ class FastRecognizer:
                 jobs=0 if unchanged else field["performance"]["jobs"],
                 check_ms=(time.perf_counter() - begin) * 1000,
             )
+            if name == "hand":
+                reused = (
+                    len(field["value"]) if unchanged else hand_check.reused if hand_check else 0
+                )
+                domains[domain].update(
+                    reused_tiles=reused,
+                    newly_classified_tiles=len(field["value"]) - reused,
+                    native_jobs_saved=hand_check.saved if hand_check else 0,
+                )
+                if hand_check and reused:
+                    domains[domain]["check_mode"] = "hand_slots_checked"
             if river is not None:
                 domains[domain].update(river.metrics())
                 domains[domain]["changed"] = bool(

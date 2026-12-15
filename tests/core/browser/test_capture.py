@@ -155,13 +155,14 @@ def test_full_frame_and_fractional_region_use_actual_pixels(dpr, zoom, pixels):
         {"data": base64.b64encode(png()[:16] + b"\x00\x00\x00\x01" + png()[20:]).decode()},
     ],
 )
-def test_malformed_image_or_dimensions_fail(response):
+@pytest.mark.parametrize("method", ["capture", "capture_rgb"])
+def test_malformed_image_or_dimensions_fail(response, method):
     async def scenario():
         async with CapturePeer() as peer:
             peer.screenshot = response
             session, provider = await ready(peer)
             with pytest.raises(CaptureError):
-                await provider.capture("page-a")
+                await getattr(provider, method)("page-a")
             assert session.connection.pending_count == 0
             await provider.close()
             await session.close()
@@ -170,7 +171,8 @@ def test_malformed_image_or_dimensions_fail(response):
 
 
 @pytest.mark.parametrize("change", ["resize", "scroll", "dpr", "zoom", "navigate"])
-def test_geometry_or_document_changes_discard_capture(change):
+@pytest.mark.parametrize("method", ["capture", "capture_rgb"])
+def test_geometry_or_document_changes_discard_capture(change, method):
     async def scenario():
         async with CapturePeer() as peer:
 
@@ -190,7 +192,7 @@ def test_geometry_or_document_changes_discard_capture(change):
             peer.after_capture = mutate
             session, provider = await ready(peer)
             with pytest.raises(CaptureError, match="changed"):
-                await provider.capture("page-a")
+                await getattr(provider, method)("page-a")
             await session.close()
 
     asyncio.run(scenario())
@@ -210,12 +212,13 @@ def test_geometry_or_document_changes_discard_capture(change):
         "timeout",
     ],
 )
-def test_capture_interruption_and_cleanup(operation):
+@pytest.mark.parametrize("method", ["capture", "capture_rgb"])
+def test_capture_interruption_and_cleanup(operation, method):
     async def scenario():
         async with CapturePeer() as peer:
             session, provider = await ready(peer, timeout=0.2 if operation == "timeout" else 2)
             peer.gate.clear()
-            task = asyncio.create_task(provider.capture("page-a"))
+            task = asyncio.create_task(getattr(provider, method)("page-a"))
             await peer.seen("Page.captureScreenshot")
             error = TargetLostError
             if operation == "unbind":
@@ -491,3 +494,47 @@ def test_desktop_zoom_scroll_measurement_precision(delta, accepted):
                 await session.close()
 
     asyncio.run(scenario())
+
+
+def test_rgb_snapshot_keeps_verified_frame_with_unshared_readonly_pixels():
+    async def scenario():
+        async with CapturePeer() as peer:
+            session, provider = await ready(peer)
+            try:
+                first = await provider.capture_rgb("page-a")
+                assert isinstance(first.rgb, bytes)
+                assert first.rgb == bytes((10, 20, 30)) * 200 * 100
+                peer.screenshot["data"] = base64.b64encode(png(125, 65)).decode()
+                second = await provider.capture_rgb("page-a")
+                assert first.frame.frame_id != second.frame.frame_id
+                assert provider.last_evidence[0] == second.frame.frame_id
+                assert second.frame.pixel_to_css(62.5, 32.5) == (50, 25)
+                for sample in (first, second):
+                    with Image.open(BytesIO(sample.frame.data)) as im:
+                        assert im.convert("RGB").tobytes() == sample.rgb
+                assert memoryview(first.rgb).readonly
+            finally:
+                await provider.close()
+                await session.close()
+
+    asyncio.run(scenario())
+
+
+def test_rgb_limits_crop_and_crc():
+    from bca.core.browser.capture import _decode_crop
+    from bca.core.browser.geometry import Geometry
+
+    g = Geometry(90, 45, 0, 0, 2, 1, ("local", 0), (90, 45), (90, 45), (0, 0), (100, 50))
+    raw = png()
+    data, w, h, _, rgb = _decode_crop(base64.b64encode(raw).decode(), g, None, True)
+    assert (w, h) == (180, 90)
+    with Image.open(BytesIO(data)) as image:
+        assert image.tobytes() == rgb
+    for bad in (
+        raw[:16] + bytes.fromhex("0000100000001000") + raw[24:],
+        raw[:-16] + bytes([raw[-16] ^ 1]) + raw[-15:],
+    ):
+        with pytest.raises(CaptureError):
+            _decode_crop(base64.b64encode(bad).decode(), g, None, True)
+    with pytest.raises(CaptureError, match="byte limit"):
+        _decode_crop("x" * 16_000_001, g, None, True)

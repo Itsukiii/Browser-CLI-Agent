@@ -71,3 +71,75 @@ def test_content_scene_with_patterned_sidebars_and_raster_rounding():
     result = locate(rgb)
     assert result.profile == "pc"
     assert result.rect == (93, 0, 2397, 1349)
+
+
+def test_rgb_control_epoch_drops_stop_frame(monkeypatch):
+    import asyncio
+    import json
+    from types import SimpleNamespace
+
+    from majsoul import live, live_worker
+
+    from bca.lite import terminal
+    from tests.core.browser.test_capture import CapturePeer
+
+    async def scenario():
+        gate = asyncio.Queue()
+        published = []
+        seen = []
+        closed = []
+
+        class Commands:
+            async def read(self, prompt):
+                return await gate.get()
+
+            async def write(self, text):
+                if text.startswith("{"):
+                    published.append(json.loads(text))
+                    gate.put_nowait("quit")
+                    await asyncio.sleep(0)
+
+        class Worker:
+            def __init__(self, spec):
+                pass
+
+            def scan(self, sample, overlay):
+                assert not overlay
+                return {}, None, {}, None
+
+            def fast_scan(self, sample, binding):
+                frame, rgb = live_worker._pixels(sample)
+                assert not rgb.flags.writeable
+                seen.append((frame.frame_id, binding[-1]))
+                return dict(self=dict(hand=dict(value=[])), players={}, domains={}), None, {}, None
+
+            def close(self):
+                closed.append(True)
+                return dict(released=True)
+
+        monkeypatch.setattr(terminal, "PromptTerminal", Commands)
+        monkeypatch.setattr(live_worker, "LiveWorker", Worker)
+        async with CapturePeer() as peer:
+            dropped = []
+
+            def stop():
+                peer.after_capture = None
+                dropped.append(True)
+                gate.put_nowait("stop")
+                gate.put_nowait("resume")
+
+            peer.after_capture = stop
+            args = SimpleNamespace(
+                endpoint=peer.endpoint,
+                target="page-a",
+                model=Path("."),
+                manifest=Path("."),
+                debug_web=False,
+                scans=0,
+                list_targets=False,
+            )
+            await asyncio.wait_for(live.run(args), 5)
+        assert dropped and len(closed) == 2 and len(published) == 1
+        assert seen == [(published[0]["frame_id"], 1)]
+
+    asyncio.run(scenario())

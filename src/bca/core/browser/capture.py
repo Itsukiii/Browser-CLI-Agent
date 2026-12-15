@@ -7,6 +7,7 @@ import logging
 import math
 import struct
 import time
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from io import BytesIO
 
@@ -32,9 +33,20 @@ _MAX_PIXELS = 16_000_000
 _MAX_BYTES = 12_000_000
 
 
+@dataclass(frozen=True, slots=True)
+class CapturedRGB:
+    """One capture and its immutable, tightly packed RGB raster, owned by the caller."""
+
+    frame: Frame
+    rgb: bytes = field(repr=False)
+
+
 def _decode_crop(
-    encoded: str, geometry: Geometry, region: tuple[float, float, float, float] | None
-) -> tuple[bytes, int, int, Viewport]:
+    encoded: str,
+    geometry: Geometry,
+    region: tuple[float, float, float, float] | None,
+    keep_rgb: bool = False,
+) -> tuple[bytes, int, int, Viewport, bytes | None]:
     try:
         if len(encoded) > (_MAX_BYTES + 2) // 3 * 4:
             raise CaptureError("screenshot exceeds encoded byte limit")
@@ -74,11 +86,16 @@ def _decode_crop(
                 bottom = min(max_bottom, math.ceil((y + h) * height / sh))
             if right <= left or bottom <= top:
                 raise CaptureError("capture region contains no complete content pixel")
+            rgb = None
             if (left, top, right, bottom) != (0, 0, width, height):
                 with pixels.crop((left, top, right, bottom)) as cropped:
                     output = BytesIO()
                     cropped.save(output, format="PNG")
                     data = output.getvalue()
+                    if keep_rgb:
+                        rgb = cropped.convert("RGB").tobytes()
+            elif keep_rgb:
+                rgb = pixels.tobytes() if pixels.mode == "RGB" else pixels.convert("RGB").tobytes()
             # Derive coverage from the raster; never multiply CSS coordinates by DPR.
             x0, y0 = left * sw / width, top * sh / height
             x1, y1 = (
@@ -96,7 +113,7 @@ def _decode_crop(
                 scroll_x=geometry.scroll_x,
                 scroll_y=geometry.scroll_y,
             )
-            return data, right - left, bottom - top, viewport
+            return data, right - left, bottom - top, viewport, rgb
     except (
         ValueError,
         OSError,
@@ -137,7 +154,14 @@ class BrowserCaptureProvider(CaptureProvider):
         self._started = False
 
     async def capture(self, page_id: str) -> Frame:
-        return await self._capture(page_id, None)
+        return (await self._capture(page_id, None))[0]
+
+    async def capture_rgb(self, page_id: str) -> CapturedRGB:
+        """Retain pixels from the verified decode without a shared last-frame cache."""
+        frame, rgb = await self._capture(page_id, None, keep_rgb=True)
+        if rgb is None or len(rgb) != frame.width * frame.height * 3:
+            raise CaptureError("missing or invalid RGB raster")
+        return CapturedRGB(frame, rgb)
 
     async def capture_region(
         self, page_id: str, *, x: float, y: float, width: float, height: float
@@ -146,7 +170,7 @@ class BrowserCaptureProvider(CaptureProvider):
         number(y, "y", minimum=0)
         positive(width, "width")
         positive(height, "height")
-        return await self._capture(page_id, (x, y, width, height))
+        return (await self._capture(page_id, (x, y, width, height)))[0]
 
     async def _measure(self) -> Geometry:
         try:
@@ -158,8 +182,12 @@ class BrowserCaptureProvider(CaptureProvider):
             raise CaptureError(str(exc)) from exc
 
     async def _capture(
-        self, page_id: str, region: tuple[float, float, float, float] | None
-    ) -> Frame:
+        self,
+        page_id: str,
+        region: tuple[float, float, float, float] | None,
+        *,
+        keep_rgb: bool = False,
+    ) -> tuple[Frame, bytes | None]:
         token(page_id, "page_id")
         if not self.available:
             raise CapabilityUnavailableError("capture provider is not ready")
@@ -207,8 +235,8 @@ class BrowserCaptureProvider(CaptureProvider):
                     encoded = response.get("data")
                     if not isinstance(encoded, str):
                         raise CaptureError("screenshot response has no encoded data")
-                    data, width, height, viewport = await asyncio.to_thread(
-                        _decode_crop, encoded, before, region
+                    data, width, height, viewport, rgb = await asyncio.to_thread(
+                        _decode_crop, encoded, before, region, keep_rgb
                     )
                     check()
                     decoded_at = time.perf_counter()
@@ -244,6 +272,6 @@ class BrowserCaptureProvider(CaptureProvider):
                             "geometry_after_ms": (measured_after - decoded_at) * 1000,
                         },
                     )
-                    return frame
+                    return frame, rgb
         except TimeoutError as exc:
             raise CDPTimeoutError("capture exceeded its total timeout") from exc
