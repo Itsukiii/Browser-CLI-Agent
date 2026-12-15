@@ -4,9 +4,24 @@
 > **仓库**：Itsukiii/Browser-CLI-Agent  
 > **工作分支**：lite；不得覆盖、强制重置或合并 main。  
 > **本文件编写所依据的最新业务代码 HEAD**：77a1e49a4fc0221ef26d9d400f05af2973575958。  
-> **刚发布的当前执行任务书提交**：05f0a3f9d7088e389d91810392e98258749a765d。  
-> **最新当前执行任务书**：docs/lite/LITE-05_INCREMENTAL_LIVE_0_5HZ_RETEST_TASK_2026-12-15.md。  
+> **上轮真实Edge复验任务书提交**：05f0a3f9d7088e389d91810392e98258749a765d；已由用户实际执行并反馈高DPR数据。  
+> **当前最新执行任务书**：docs/lite/LITE-05_HIGH_DPR_CAPTURE_FAST_OPTIMIZATION_TASK_2026-12-15.md（提交ce628beccf658f8e8c8c2b365a2fe995e8d128e1）。  
 > **开工规则**：任何新会话或Codex必须**首先访问远端 lite 最新HEAD**，核实它是否已超越本交接日期；后续状态优先以新提交/源码/实际日志为准，不能从本文倒推最新HEAD。当前阶段没有宣告完整LITE-05.1/1A或Stage3 Accepted。
+
+## 最新追记：2026-12-15 夜间 Live-River 高DPR实测
+
+**晚于本文原交接初稿，优先采用本段更新。** 用户已执行增量Observer真实Edge复验并停止采集，本机私有目录 `.test-artifacts/majsoul-private/live-river/` 已保存56张原始PNG（约116.5MiB，2298×1227、DPR1.5），其中55帧已发布、1帧在退出时处理完毕但未发布；结算画面另已保存。用户报告所有PNG及SHA256校验通过、双Native释放、CDP断开且游戏页面保留。原图和性能日志尚未上传GitHub，**主会话目前没有直接复核这些私有原始文件**。
+
+最新用户提供的现场指标：
+
+|窗口|时长|完成Hz|平均截图|平均识别|平均Maa Job|
+|---|---:|---:|---:|---:|---:|
+|稀疏|30.72s|0.456Hz|1144ms|827ms|38.1|
+|密集|62.84s|0.318Hz|1208ms|1551ms|103.2|
+
+稀疏时长和频率均不满足正式要求，密集频率也未通过。高分辨率下截图约1.2秒、识别约1.55秒，二者合计约2.76秒；按0.318Hz倒数平均约3.14秒周期，差额与尾延迟必须交由本机日志重算。与之前1368×714/DPR1实验的0.343Hz**不是相同分辨率和场景的严格A/B**。用户指出截图、手牌及左家牌河为明显瓶颈，这仍需逐域数据核实。
+
+**下一轮正式任务已发布**：[LITE-05_HIGH_DPR_CAPTURE_FAST_OPTIMIZATION_TASK_2026-12-15.md](LITE-05_HIGH_DPR_CAPTURE_FAST_OPTIMIZATION_TASK_2026-12-15.md)；提交 `ce628beccf658f8e8c8c2b365a2fe995e8d128e1`。Codex应在本机检查live-river的56图/性能日志，优先拆解截图RPC、重复PNG验证/解码、手牌反复全类识别及左河频繁local_recheck/重同步，选择有证据的低风险优化并推送lite。本轮暂不再开启真实牌局。完整Fast五域真实≥0.5Hz、1A/正式Stage3仍待用户验收。
 
 ## 0. 一分钟结论（请新会话先看）
 
@@ -86,9 +101,9 @@ BCA-lite 是建立在用户独立运行的 Edge/Chromium 上的 CLI 浏览器智
 - src/bca/core/browser/{capture,geometry,session}.py、src/bca/lite/{vision_resources,_native_vision,observation,bridge}.py：权威CDP/Frame安全与模型资源生命周期；勿因性能修复破坏旧Quiz。
 - tests/majsoul/{test_river,dense_probe,dense_bench,dense_pressure}.py、docs/evidence/LITE-05/live-p1-dense/：关键复现入口。脚本运行需私图、本机模型，详见正式HANDOFF命令。
 
-## 5. 下一轮唯一当前正式可执行任务
+## 5. 上一轮真实Edge复验任务（历史记录；最新任务见顶部追记）
 
-**任务书（已发布）**：docs/lite/LITE-05_INCREMENTAL_LIVE_0_5HZ_RETEST_TASK_2026-12-15.md  
+**上一轮任务书（已执行用户测试）**：docs/lite/LITE-05_INCREMENTAL_LIVE_0_5HZ_RETEST_TASK_2026-12-15.md  
 **该任务书提交SHA**：05f0a3f9d7088e389d91810392e98258749a765d。
 
 工作方法：
