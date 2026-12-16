@@ -5,8 +5,20 @@
 > **工作分支**：lite；不得覆盖、强制重置或合并 main。  
 > **本文件编写所依据的最新业务代码 HEAD**：77a1e49a4fc0221ef26d9d400f05af2973575958。  
 > **上轮真实Edge复验任务书提交**：05f0a3f9d7088e389d91810392e98258749a765d；已由用户实际执行并反馈高DPR数据。  
-> **当前最新执行任务书**：docs/lite/LITE-05_HIGH_DPR_CAPTURE_FAST_OPTIMIZATION_TASK_2026-12-15.md（提交ce628beccf658f8e8c8c2b365a2fe995e8d128e1）。  
+> **最新当前任务书**：docs/lite/LITE-05_HIGH_DPR_LIVE_VALIDATION_AND_CAPTURE_RPC_TASK_2026-12-16.md（提交670af20e767f0585a3fde3500fa4c7aca1af25ef）。上轮高DPR离线优化任务书已完成。  
 > **开工规则**：任何新会话或Codex必须**首先访问远端 lite 最新HEAD**，核实它是否已超越本交接日期；后续状态优先以新提交/源码/实际日志为准，不能从本文倒推最新HEAD。当前阶段没有宣告完整LITE-05.1/1A或Stage3 Accepted。
+
+## 最新追记：2026-12-16 高DPR生产优化及下一步
+
+远端 `lite@f964a768878cf9b8a61c163dd4d1a6eaef0cbf71` 完成高DPR专项。生产修改为：`BrowserCaptureProvider.capture_rgb()` 从原有已验证PNG提取不可变RGB，供Fast/Full同Frame复用；`HandCheck` 对同槽位、同几何、同校正牌面RGB的有效手牌复用分类；左河特定窄框增加合法横牌方向候选。仍保留旧capture/capture_region API、Frame/Geometry/PNG校验、Maa v5.16.1候选复核、拒识与无输入/非侵入合同。
+
+正式报告：`docs/lite/LITE-05_MAJSOUL_HIGH_DPR_PERFORMANCE_HANDOFF.md`；脱敏证据：`docs/evidence/LITE-05/high-dpr/`。56张新DPR1.5私图、旧62+78私图、6公开PC图总计202图/6627对象进行回归。高DPR密集离线total中位293→188.7ms、P95 336.9→254.9ms；Job均值103.2→61.9；左河Unknown 56/206→42/206，手牌Unknown 5/281不变；同一左河横牌15次观测人工核对其方向正确。不代表独立整局真值。
+
+定向682 passed、全量1243 passed/111 skipped/1历史xfail，Ruff、现有mypy配置、构建/干净wheel/六图/双Native释放通过。主会话裁决：**生产优化离线技术验证通过，可开展新版真实Edge复验，但真实密集与稀疏五域≥0.5Hz仍未通过验收**。
+
+上一轮真实Edge优化前高DPR密集仅0.318Hz；截图均值1208ms中Page.captureScreenshot RPC约912ms，识别含其它开销约1551ms，Worker重复PNG解码约231ms。这次RGB共享**没有改变CDP截图RPC**。离线188.7ms总耗时无法直接替代旧在线1551ms Fast，需重新测真实Fast/Full/发布差异。
+
+**新正式任务**：`docs/lite/LITE-05_HIGH_DPR_LIVE_VALIDATION_AND_CAPTURE_RPC_TASK_2026-12-16.md`；优先在用户控制的Edge下做稀疏/密集各≥60s五域双频率与P95、完整生命周期和人工视觉抽查；再以独立非侵入短时脚本对照截图RPC及可能的原生clip。旧 `live-river/run.py` 钩子可能依赖capture()接口，须调整成 capture_rgb() 后再复用。私人PNG及账号细节仅在用户Windows本地；该任务未再取得新在线数据。
 
 ## 最新追记：2026-12-15 夜间 Live-River 高DPR实测
 
