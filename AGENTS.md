@@ -12,6 +12,18 @@
 
 已批准的架构设计与安全不变量优先于 Agent 自行提出的替代实现。需要实质性调整时，先提交证据和设计偏差，交架构主会话裁决。
 
+## Shared multi-developer Codex handoff
+
+本仓库有多名Collaborator、多个Codex会话并行开发。`AGENTS.md`是统一入口，**必须阅读**：
+- `docs/lite/collab/README.md`：双方共用的交接规则、PR和未合并分支查阅方法；
+- `docs/lite/collab/HANDOFF_TEMPLATE.md`：可直接复制的任务交接格式；
+- `docs/lite/collab/handoffs/`：各独立任务/PR的实际交接；
+- 当前涉及的技术路线（雀魂：`docs/lite/LITE-05_DUAL_CODEX_COLLAB_PROTOCOL_2026-12-16.md`）。
+
+**每次开发交付都需要可被另一个Codex独立接手的HANDOFF**：每个独立任务或PR新建一份`docs/lite/collab/handoffs/YYYY-MM-DD_<topic>_HANDOFF.md`，随同代码与测试提交；同一PR多次commit持续更新这一份，不必为每个微小commit新建。若已有更完整的正式阶段HANDOFF，可以在公共目录建短索引链接。至少包含base/head SHA、分支或PR、真实修改、接口与数据、实际测试/性能证据、遗留风险和下一步协作请求。
+
+开始工作前检查`origin/lite`、开放PR与其他分支中相关HANDOFF；尚未合并的HANDOFF应从其实际PR/head分支读取。对方每次更新后，按最新SHA核对代码；讨论通过PR评论，结论沉淀到本人HANDOFF。双方自行协商分工与文件写入归属，共享文件修改时先约定接口与集成顺序。Collaborator可推送原仓库自己的功能分支并创建指向`lite`的PR，合并按仓库权限与审核约定执行。
+
 ## Subagent orchestration
 
 允许 Codex 根据任务复杂度、独立性和决策风险，使用子 Agent 并行完成有边界的工作。
