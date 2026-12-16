@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>牌面诊断 · BCA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10161e;color:#e8eef5;font:14px/1.6 "Microsoft YaHei",sans-serif;--mint:#52dcc3;--sub:#a4b3c6;--line:#324151}
+header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{padding:16px 2.2vw;border-bottom:1px solid var(--line);background:#161f2b}b{color:var(--mint);letter-spacing:1px}h1,h2,p{margin:0}h1{font-size:19px}h2{font-size:16px}small,.sub{color:var(--sub);font-size:12px}button,select{background:#212d3b;border:1px solid #405166;border-radius:6px;color:inherit;padding:7px 11px;cursor:pointer;font:inherit}button:hover,button.on{color:var(--mint);border-color:var(--mint)}button:disabled{opacity:.4}input{accent-color:var(--mint)}main{max-width:1960px;margin:auto;padding:18px 2.2vw}nav{margin-bottom:16px}#slider{flex:1;min-width:120px}#msg{margin-left:auto;color:var(--mint)}
+.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(385px,1fr);gap:18px;align-items:start}.panel{border:1px solid var(--line);background:#18212d;border-radius:12px;padding:15px;min-width:0}.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}#map{width:100%;display:block;background:#0d131b;max-height:76vh}.tags{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;margin:12px 0}label{cursor:pointer;white-space:nowrap}#tiles{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}#tiles button{padding:4px 6px;font:12px monospace;border-bottom:2px solid var(--c)}#tiles .on{background:#426076;outline:1px solid white}
+#pics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0}figure{margin:0;text-align:center;font-size:11px;color:#bac8dc}figure img{display:block;width:100%;height:85px;background:#0d141d;object-fit:contain;image-rendering:pixelated;border-radius:5px;margin-bottom:3px;cursor:zoom-in}dialog{background:#111a24;color:white;border:1px solid #73879d;border-radius:8px}dialog img{max-width:80vw;height:68vh;image-rendering:pixelated}dialog::backdrop{background:#000b}.table{max-height:233px;overflow:auto;margin-top:8px}table{width:100%;border-collapse:collapse;font:13px/2.2 monospace;text-align:right}td,th{padding:1px 6px;border-bottom:1px solid var(--line)}th{position:sticky;top:0;background:#202e3e;color:#b6c8df}tbody tr{cursor:pointer}tbody tr:hover,.pick{background:#26434c;color:#7fffe3}#info{padding:9px 0;border-bottom:1px solid var(--line)}#note{color:#f3c578}#viewport{overflow:auto}svg polygon{cursor:pointer}svg text{pointer-events:none;font-weight:bold;paint-order:stroke;stroke:#101820;stroke-width:3px}#busy{position:fixed;inset:0;z-index:10;background:#101620ab;place-content:center;font-size:17px}#busy:not([hidden]){display:grid}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}figure img{height:115px}}
+</style>
+<header><b>BCA / V1</b><h1>麻将牌面诊断</h1><small>Fast 五区域 · 本机私有回放</small><span id="msg"></span></header>
+<main><nav><button id="prev">← 上一帧</button><select id="frame"></select><button id="next">下一帧 →</button><input id="slider" type="range" min="0"><span id="pos"></span><button id="hide">隐藏原图</button></nav>
+<div class="layout"><section class="panel"><div class="bar"><h2>牌桌总览</h2><span id="summary"></span></div>
+<div id="viewport"><svg id="map" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div class="tags" id="options"></div><div class="tags"><span style="color:#61e3ac">● 已分类</span><span style="color:#ff7979">● 未知</span><span style="color:#ffce65">● 临界 ±0.04</span><span style="color:#74baff">◆ 缓存复用</span><span style="color:#d9a6ff">虚线框 · 几何异常提示</span></div>
+<div class="row"><select id="zone"></select><select id="filter"><option value="all">全部牌面</option><option value="bad">仅未知</option><option value="edge">仅临界</option><option value="cache">仅复用</option><option value="geo">几何提示</option></select><button id="zoom">放大区域</button><button id="fail">下一个未知</button></div>
+<div id="tiles"></div><p id="meta" class="sub"></p>
+</section><section class="panel"><div class="bar"><h2 id="title">选取一张牌</h2><b id="code"></b></div>
+<div id="info"></div><p id="note"></p><div id="pics"></div><p class="sub" id="hint"></p>
+<div class="bar" style="margin-top:16px"><h2>候选对照</h2><small>点击候选切换模板</small></div>
+<div id="scores"></div><div class="table"><table><thead><tr><th>牌</th><th>初筛</th><th>结果</th><th>色差</th><th>来源</th></tr></thead><tbody id="list"></tbody></table></div>
+</section></div>
+<p class="sub" style="margin:14px 0">← → 切帧 · ↑ ↓ 切牌 · 点击图像放大。几何提示仅指同区同方向宽高偏离中位数超过 30%，不代表分割错误。显示顺序为当前可见顺序。</p></main>
+<dialog id="big"><img id="large"><p>点击关闭</p></dialog><div id="busy" hidden></div>
+<script>
+const $=id=>document.getElementById(id), txt=(id,v)=>$(id).textContent=v, fmt=v=>v==null?'—':v.toFixed(3)
+const zones={'hand':'自家手牌','discards.self':'自家河','discards.right':'右家河','discards.opposite':'对家河','discards.left':'左家河'}
+const layers=['ROI','轮廓','角点','编号','牌种','分数','缓存']
+$('options').innerHTML=layers.map((n,i)=>'<label><input type="checkbox" '+([1,4,6].includes(i)?'checked':'')+'>'+n+'</label>').join('')
+$('zone').innerHTML='<option value="">五区域</option>'+Object.entries(zones).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')
+let data,picture,selected=0,zoom=false,hidden=false,req=0,loading=false
+const get=async(path,blob=false)=>{let r=await fetch(path,{headers:{'X-Viewer':'local'}});if(!r.ok)throw Error(r.status);return blob?r.blob():r.json()}
+const col=t=>!t.code?'#ff7979':t.low?'#ffce65':'#61e3ac'
+const median=a=>a.sort((a,b)=>a-b)[Math.floor(a.length/2)]
+function ids(){return data.items.flatMap((t,i)=>(!$('zone').value||t.key==$('zone').value)&&({all:true,bad:!t.code,edge:t.low,cache:t.cached,geo:t.geo})[$('filter').value]?[i]:[])}
+async function load(n){
+ if(loading||n<0||data&&n>=data.names.length)return
+ loading=true;req++;$('busy').hidden=false;txt('busy','按采集顺序重放中…')
+ try{
+ let d=await get('/frame/'+n),pic=await get('/png/'+n,true)
+ if(picture)URL.revokeObjectURL(picture);picture=URL.createObjectURL(pic);data=d
+ d.items.forEach(t=>{let a=d.items.filter(v=>v.key===t.key&&v.side===t.side);t.geo=a.length>=3&&[2,3].some(k=>Math.abs(t.box[k]/median(a.map(x=>x.box[k]))-1)>.3)})
+ if(!$("frame").options.length)d.names.forEach((v,i)=>$("frame").add(new Option(v,i)))
+ $('slider').max=d.names.length-1;$('slider').value=$('frame').value=n
+ $('prev').disabled=n==0;$('next').disabled=n==d.names.length-1
+ txt('pos',(n+1)+' / '+d.names.length);txt('msg',d.size.join(' × ')+'  ·  '+new Date(d.stamp).toLocaleString())
+ txt('summary','检出 '+d.items.length+'　未知 '+d.items.filter(t=>!t.code).length+'　复用 '+d.items.filter(t=>t.cached).length)
+ txt('meta',d.fields.map(f=>zones[f.key]+' '+d.items.filter(t=>t.key==f.key).length).join('　'))
+ reset()
+ }catch(e){txt('msg','加载失败，请刷新重试 '+e)}finally{loading=false;$('busy').hidden=true}
+}
+function reset(){let a=ids();pick(a.find(i=>!data.items[i].code)??a[0])}
+function draw(){
+ let a=ids(),d=data,box=[0,0,...d.size],on=[...$('options').querySelectorAll('input')].map(x=>x.checked)
+ let area=$('zone').value||d.items[selected]?.key
+ if(zoom&&area){let q=d.fields.find(f=>f.key==area).quad;box=[q[0][0]-15,q[0][1]-15,q[2][0]-q[0][0]+30,q[2][1]-q[0][1]+30]}
+ let map=$('map');map.setAttribute('viewBox',box.join(' '));map.style.aspectRatio=box[2]+'/'+box[3]
+ let html=hidden?'':'<image href="'+picture+'" width="'+d.size[0]+'" height="'+d.size[1]+'"/>'
+ if(on[0])for(let f of d.fields)html+='<polygon points="'+f.quad.join(' ')+'" fill="none" stroke="#9acafa" stroke-dasharray="6 4" stroke-width="2"/>'
+ for(let i of a){
+ let t=d.items[i],c=col(t),q=t.q,x=q[0][0],y=q[0][1],s=i===selected
+ html+='<g data-i="'+i+'"><polygon points="'+q.join(' ')+'" fill="'+c+'" fill-opacity="'+(s?.26:.04)+'" stroke="'+(s?'white':on[1]?c:'none')+'" stroke-width="'+(s?4:2)+'"/>'
+ if(t.geo)html+='<polygon points="'+q.join(' ')+'" stroke="#df92ff" stroke-width="3" stroke-dasharray="4 3" fill="none"/>'
+ if(on[2])for(let p of q)html+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="yellow"/>'
+ let labels=[on[3]?t.num:'',on[4]?t.code||'?':'',on[5]?t.score.toFixed(2):''].filter(Boolean)
+ if(on[6]&&t.cached)html+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="#60aaff"/>'
+ labels.forEach((v,k)=>html+='<text x="'+(x+3)+'" y="'+(y+15+14*k)+'" font-size="14" fill="'+c+'">'+v+'</text>')
+ html+='</g>'
+ }
+ map.innerHTML=html
+ $('tiles').innerHTML=a.map(i=>{let t=d.items[i];return '<button data-i="'+i+'" class="'+(i===selected?'on':'')+'" style="--c:'+col(t)+'">'+zones[t.key][0]+(t.key=='hand'?'手':'河')+t.num+' '+(t.code||'?')+'</button>'}).join('')||'该筛选条件下没有检出牌面'
+}
+async function pick(i,rank=0){
+ let seq=++req;selected=i;draw();let t=data.items[i]
+ for(let k of ['code','info','note','pics','hint','scores','list'])txt(k,'')
+ if(!t){txt('title','当前没有选中牌面');return}
+ txt('title',zones[t.key]+' · 第 '+t.num+' 张');txt('code',(t.code||'未知')+'  '+fmt(t.score))
+ txt('info',t.angle+'° · '+(t.side?'横置':'普通')+' · '+t.box.slice(2).join(' × ')+' px（标准空间）')
+ txt('note',(t.cached?'复用自 '+t.source+'，候选分数来自历史帧，图像按当前帧重建。':'本帧分类。')+(t.reason||''))
+ try{
+ let r=await get('/tile/'+data.n+'/'+i+'/'+rank);if(seq!==req)return
+ let keys=['原始局部','四角轮廓','未旋转矫正','分类方向','背景补偿','前景掩码','标准字形','对齐字形','模板 '+(r.candidates[rank]?.code||''),'绝对差异','前景重叠']
+ $('pics').innerHTML=r.images.map((src,k)=>'<figure><img alt="'+keys[k]+'" src="'+src+'"><figcaption>'+keys[k]+'</figcaption></figure>').join('')
+ txt('hint','前景占比 '+(r.occ*100).toFixed(1)+'%'+(r.offset?' · 当前图 OpenCV '+fmt(r.cv)+' · 偏移 '+r.offset.join(', ')+' px。热图越亮差异越大。叠图白为重合，青为仅实图，红为仅模板。':' · 无候选，检查空白面或原生失败原因。'))
+ let cs=r.candidates,b=cs[0],second=cs.slice(1).find(c=>c.color_delta<=.23)
+ txt('scores','阈值 '+fmt(data.threshold)+' · 要求领先 '+fmt(data.margin)+(b?' · 同色领先 '+fmt(b.score-(second?.score||0)):''))
+ $('list').innerHTML=cs.map((c,j)=>'<tr data-r="'+j+'" class="'+(rank==j?'pick':'')+'"><td>'+c.code+'</td><td>'+fmt(c.screen_score)+'</td><td>'+fmt(c.score)+'</td><td>'+fmt(c.color_delta)+'</td><td>'+(c.job_id==null?'初筛':'Maa')+(c.preprocessing?' 高斯':'')+'</td></tr>').join('')
+ }catch(e){if(seq==req)txt('note','请重新载入该帧 '+e)}
+}
+for(let k of ['map','tiles'])$(k).onclick=e=>{let g=e.target.closest('[data-i]');if(g)pick(+g.dataset.i)}
+$('list').onclick=e=>{let tr=e.target.closest('tr');if(tr)pick(selected,+tr.dataset.r)}
+$('pics').onclick=e=>{if(e.target.tagName=='IMG'){$('large').src=e.target.src;$('big').showModal()}}
+$('big').onclick=()=>$('big').close()
+$('hide').onclick=()=>{hidden=!hidden;txt('hide',hidden?'显示原图':'隐藏原图');draw()}
+$('zoom').onclick=()=>{zoom=!zoom;txt('zoom',zoom?'完整牌桌':'放大区域');draw()}
+$('options').onchange=draw;$('zone').onchange=$('filter').onchange=reset
+$('prev').onclick=()=>load(data.n-1);$('next').onclick=()=>load(data.n+1)
+$('frame').onchange=$('slider').onchange=e=>load(+e.target.value)
+function step(k,bad=false){let a=ids();if(bad)a=a.filter(i=>!data.items[i].code);if(a.length)pick(a[(a.indexOf(selected)+k+a.length)%a.length])}
+$('fail').onclick=()=>step(1,true)
+onkeydown=e=>{if(!data||loading||$('big').open||['SELECT','INPUT'].includes(e.target.tagName))return
+let k=e.key;if(k.startsWith('Arrow')){e.preventDefault();if(['ArrowUp','ArrowDown'].includes(k))step(k=='ArrowUp'?-1:1);else load(data.n+(k=='ArrowLeft'?-1:1))}}
+load(0)
+</script></html>
