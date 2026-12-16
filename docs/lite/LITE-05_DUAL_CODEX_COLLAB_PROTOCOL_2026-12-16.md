@@ -70,7 +70,7 @@
 
 ## 6. 自由分工下的协作与Git
 
-**本协议不指定任务负责人、文件唯一owner或分支名称。** 双方在各自Codex开工前自行协调将修改哪些现有文件、避免同时编辑同一路径；可以各自创建独立工作树，或通过Fork+PR共享结果。
+**本协议不指定任务负责人、文件唯一owner或分支名称。** 双方在各自Codex开工前自行协调将修改哪些现有文件、避免同时编辑同一路径；可以使用独立clone或worktree。双方现均可采用Collaborator权限直接推送各自功能分支，并通过指向lite的PR审核与合流。统一交接入口见`docs/lite/collab/README.md`和根目录`AGENTS.md`。
 
 GitHub公开仓库的贡献者可以读取、Fork、在自己的Fork上Push并向`Itsukiii/Browser-CLI-Agent:lite`创建PR，**无需仓库所有者预先授予原仓库写权限**。若要直接`git push`到原仓库的新分支，则需要GitHub赋予对应Write权限。任何分支最终合并进入lite要遵守仓库本身合并权限与主项目代码审查；不改写main。
 
