@@ -6,6 +6,8 @@
 
 [雀魂视觉识别进展与联合验证计划（2026-12-17）](handoffs/2026-12-17_R1-R2G-public-plan_HANDOFF.md) · R1、R2-G 待审分支、复现入口与后续计划。
 
+[R4 提案 · 雀魂自适应时序采样实验章程（2026-12-17）](handoffs/2026-12-17_R4-adaptive-sampling_HANDOFF.md) · 稳定窗口、宝牌周期、事件时延与验收口径。
+
 ## 1. 每次开始开发
 
 1. `git fetch origin`，确认当前分支、当前提交、`origin/lite` 的真实SHA、`git status`，查看远端现有相关分支及尚未合并的PR。比较自己起点与最新主线的变化。
