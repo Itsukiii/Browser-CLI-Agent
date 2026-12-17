@@ -26,3 +26,9 @@ python tools/majsoul_visualizer/run.py --check
 - --check 不启动网页，逐帧检查识别结果及每张牌的首选候选详情能否生成，打印统计和释放结果。此检查不评判牌值准确率。
 
 仅使用可信数据。请将私人截图、归档和标注保存在仓库外。该工具从源码树运行，不随 wheel 分发。
+
+## R1 实验
+
+追加 --opencv 仅切换牌面精确复核。默认仍用 Maa。示例为 python tools/majsoul_visualizer/run.py --opencv --check。页面区分初筛、Maa 和 OpenCV，OpenCV 没有原生作业号。
+
+安装项目 majsoul 和 dev 依赖后，可从临时工作目录运行 compare_r1.py。参数为与仓库清单匹配的中文 OCR 模型目录。请在运行前将源码树的 src 和 plugins 加入 PYTHONPATH。输出为逐行 JSON。五轮交替后端顺序，每轮每个后端各创建一个 worker，首个后端作当轮参考。same 比较五域的牌值、状态、方向、横置、四角与分类来源，top2_same 另比候选顺序。Full 用原生 OCR 和按钮检测，不生成标注图。脚本不访问浏览器。
