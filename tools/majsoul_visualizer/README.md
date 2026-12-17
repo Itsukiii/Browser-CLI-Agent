@@ -32,3 +32,15 @@ python tools/majsoul_visualizer/run.py --check
 追加 --opencv 仅切换牌面精确复核。默认仍用 Maa。示例为 python tools/majsoul_visualizer/run.py --opencv --check。页面区分初筛、Maa 和 OpenCV，OpenCV 没有原生作业号。
 
 安装项目 majsoul 和 dev 依赖后，可从临时工作目录运行 compare_r1.py。参数为与仓库清单匹配的中文 OCR 模型目录。请在运行前将源码树的 src 和 plugins 加入 PYTHONPATH。输出为逐行 JSON。五轮交替后端顺序，每轮每个后端各创建一个 worker，首个后端作当轮参考。same 比较五域的牌值、状态、方向、横置、四角与分类来源，top2_same 另比候选顺序。Full 用原生 OCR 和按钮检测，不生成标注图。脚本不访问浏览器。
+
+## R2-G 侧河几何实验
+
+在仓库根目录运行以下命令，启用 PC 左右牌河精修及 R1 复核。
+
+~~~powershell
+python tools/majsoul_visualizer/run.py --edges --opencv
+~~~
+
+只加 --edges 可保留 Maa 复核。两个开关都不加时沿用原识别路径。查看 PC 图片时勾选“侧河梯度”，红色表示横向亮度变化，绿色表示纵向亮度变化。建议选择左家或右家再放大，配合角点图层检查牌缝。此图层只作辅助，无法反映拟合时的梯度正负。
+
+compare_r2g.py 在与 R1 相同的临时工作目录中运行，无需 OCR 模型参数。使用 --rounds 5 交错测试两种后端与两种几何路径。每行 JSON 记录一次 Fast 调用（含 PNG 解码），只按侧河可见顺序评分。corners 为样本 13 每个参考框的四角距离与 IoU。forward 是首轮 OpenCV 后端下额外执行的投影试验，记录目标类别的排名和单牌耗时，未计入 Fast。公开参考为 AI 看图转录，并非人工复核真值。

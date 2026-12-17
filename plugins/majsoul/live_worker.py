@@ -24,7 +24,7 @@ def _pixels(source):
 
 
 class LiveWorker:
-    def __init__(self, resources, *, tile_backend="maa"):
+    def __init__(self, resources, *, tile_backend="maa", refine_sides=False):
         from maa.define import LoggingLevelEnum
         from maa.tasker import Tasker
 
@@ -32,7 +32,9 @@ class LiveWorker:
         self.vision = ImageVision(resources)
         self.vision.__enter__()
         try:
-            self.recognizer = Recognizer(resources.bundle, self.vision, tile_backend=tile_backend)
+            self.recognizer = Recognizer(
+                resources.bundle, self.vision, tile_backend=tile_backend, refine_sides=refine_sides
+            )
         except BaseException:
             self.vision.close()
             raise

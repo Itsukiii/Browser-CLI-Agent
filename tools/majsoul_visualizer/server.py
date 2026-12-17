@@ -75,14 +75,14 @@ def stages(crop):
 
 
 class Viewer:
-    def __init__(self, folder, tile_backend="maa"):
+    def __init__(self, folder, tile_backend="maa", refine_sides=False):
         self.folder = folder
         self.rows, archive = inputs(folder)
         if not self.rows:
             raise SystemExit(f"No PNG frames found in {folder}")
         self.names = [r["file"][:-4] for r in self.rows]
         self.z = zipfile.ZipFile(archive) if archive else None
-        self.w = LiveWorker(ResourceSpec(res), tile_backend=tile_backend)
+        self.w = LiveWorker(ResourceSpec(res), tile_backend=tile_backend, refine_sides=refine_sides)
         self.last = -1
         self.tiles = []
 
@@ -152,7 +152,20 @@ class Viewer:
                     low=abs(score - r.config["tile_threshold"]) < 0.04,
                 )
             )
+        edges = []
+        if r.layout.profile == "pc":
+            from majsoul.side_geometry import gradients
+
+            for key in ("discards.left", "discards.right"):
+                box = r.boxes[key]
+                gx, gy = gradients(r.layout.image, box)
+                rgb = np.stack([np.abs(gx), np.abs(gy), np.zeros_like(gy)], axis=2)
+                edges.append(
+                    dict(quad=r.layout.box(box), png=png(np.clip(rgb * 4, 0, 255).astype(np.uint8)))
+                )
         return dict(
+            edges=edges,
+            refined=r.refine_sides,
             n=n,
             names=names,
             items=out,
@@ -264,10 +277,13 @@ if __name__ == "__main__":
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--check", action="store_true", help="Replay all frames without HTTP")
     parser.add_argument("--opencv", action="store_true", help="Use R1 tile verification")
+    parser.add_argument(
+        "--edges", action="store_true", help="Experimental PC side-river refinement"
+    )
     args = parser.parse_args()
     backend = "opencv" if args.opencv else "maa"
     if args.check:
-        viewer = Viewer(args.folder.resolve(), backend)
+        viewer = Viewer(args.folder.resolve(), backend, args.edges)
         count = 0
         try:
             for n in range(len(viewer.rows)):
@@ -281,7 +297,7 @@ if __name__ == "__main__":
             print(viewer.close())
         raise SystemExit(0)
     with HTTPServer(("127.0.0.1", 0), Handler) as server:
-        server.viewer = Viewer(args.folder.resolve(), backend)
+        server.viewer = Viewer(args.folder.resolve(), backend, args.edges)
         server.host = "127.0.0.1:" + str(server.server_port)
         url = "http://" + server.host + "/"
         print(url, flush=True)

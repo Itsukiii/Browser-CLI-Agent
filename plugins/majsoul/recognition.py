@@ -60,10 +60,13 @@ def _split_side_pairs(bodies, faces):
 
 
 class Recognizer:
-    def __init__(self, resources, vision, *, backend="matrix", tile_backend="maa"):
+    def __init__(
+        self, resources, vision, *, backend="matrix", tile_backend="maa", refine_sides=False
+    ):
         if tile_backend not in ("maa", "opencv"):
             raise ValueError("unsupported tile backend")
         self.tile_backend = tile_backend
+        self.refine_sides = refine_sides
         self.resources = Path(resources)
         self.vision = vision
         self.config = json.loads((self.resources / "layout.json").read_text(encoding="utf-8"))
@@ -284,6 +287,13 @@ class Recognizer:
                         matches.append(face)
                 if len(matches) == 1:
                     body["quad"] = matches[0]["quad"]
+            if getattr(self, "refine_sides", False) and region in (
+                "discards.left",
+                "discards.right",
+            ):
+                from .side_geometry import refine
+
+                detections = refine(self.layout.image, self.boxes[region], seat, detections)
         angle = 0 if hand or region == "dora_indicators" else self.config["directions"][seat]
         result = []
         visible = []
