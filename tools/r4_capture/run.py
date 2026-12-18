@@ -43,6 +43,7 @@ def options(argv=None):
     p.add_argument("--frames", type=int, default=1000)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--auto", action="store_true", help="指定 --target 后自动开始，按限制结束")
+    p.add_argument("--game-only", action="store_true", help="仅允许雀魂中文服页面")
     a = p.parse_args(argv)
     if not (
         0 < a.port < 65536
@@ -232,7 +233,7 @@ async def record(a, session, provider, initial, folder, log, interactive=True):
                 zoom=geo.zoom,
                 **timings,
             )
-            if count == 1 or count % 10 == 0:
+            if a.game_only or count == 1 or count % 10 == 0:
                 status()
             if count >= a.frames:
                 reason = "frames"
@@ -277,6 +278,8 @@ async def main(a):
         page = next((p for p in pages if p.target_id == a.target), None)
         if not page:
             raise ValueError("目标不在当前页面列表中")
+        if a.game_only and not page.url.startswith("https://game.maj-soul.com/"):
+            raise ValueError("请重新选择雀魂页面")
         await session.bind(a.target)
         await provider.start()
         initial = await measure_geometry(session)
