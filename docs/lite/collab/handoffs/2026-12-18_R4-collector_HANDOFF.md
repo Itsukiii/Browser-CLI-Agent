@@ -1,6 +1,38 @@
 # R4.1 控制台采集工具 · 2026-12-18
 
-本地 tools/r4-collector 分支，base_sha 19b073da751b9438f28bf71394294451cfe201e1，最新实现 head_sha a3acee5936718b698aad62e075c01331ce01e2c4。未提交 PR。2026-12-19 更新，初版记录见下。
+本地 tools/r4-collector 分支，base_sha 19b073da751b9438f28bf71394294451cfe201e1，最新实现 head_sha d789571681190e09210fc100855ef8b7f52653da。未提交 PR。2026-12-19 更新，初版记录见下。
+
+## 2026-12-19 · R4 Desk 快速 PNG
+
+本次只推进快速无损 PNG。已 fetch 核对 origin/lite。GitHub API 查询 PR 时限流，改用 git ls-remote 比较三个 PR 的分支头，R1、R2-G 与本次改动无重叠。
+
+- src/bca/core/browser/capture.py 的 BrowserCaptureProvider 新增仅限关键字的 `fast_png: bool = False`。仅显式开启时才在 Page.captureScreenshot 上附加 optimizeForSpeed=true。capture、capture_rgb 和 capture_region 共用此路径。默认 CDP 参数、像素上限、12,000,000 字节限制、CRC 与完整解码、几何与文档校验不变。未改生产消费者的默认配置或输入路径。
+- tools/r4_capture/run.py 提供 `--fast-png`，拒绝与 JPEG 或质量参数组合。每帧仍是独立 PNG。r4-capture-v1 日志 config 和 frame 添加 fast_png 标识请求的编码模式，frame.save_ms 单列写盘和哈希。旧日志缺省视为标准 PNG。Desk.cs 下拉框新增 PNG 快速无损，原 JPEG 95 仍为默认。[操作与容量建议](../../../../tools/r4_capture/README.md)。
+
+### 隔离对照
+
+用免安装运行时 Python 3.12.10、Pillow 12.3.0 和独立无头 Edge 144.0.3719.82，在本地静态测试页等尺寸显示 2552×1314 原始截图，DPR 1。按文件名排序，从第 5 张起每隔 9 张取一张。两档预热后交替先后顺序，每档每图调用一次 record，单次总时间从进入 record 至返回，含写盘、哈希和内存日志。32 帧均核验原图 RGB、文件字节数、SHA-256、模式、视口与无 .part 残留。16 对均为快速 PNG 耗时更低。
+
+|模式|截图 RPC 均值 ms|解码校验均值 ms|写入与哈希均值 ms|单帧总均值 / 中位 / P95 ms|平均 MB|
+|---|---:|---:|---:|---:|---:|
+|标准 PNG|647.56|54.66|4.49|710.08 / 734.92 / 766.73|2.599|
+|快速 PNG|156.70|37.46|6.88|204.56 / 205.94 / 223.26|3.426|
+
+按抽样顺序保留单次总耗时原始值（毫秒），不附私图、账号或目标信息。16 个样本的最近秩 P95 为该组最大值。
+
+~~~text
+标准 763.46 724.84 749.06 735.54 739.47 693.07 726.88 740.63 725.22 624.31 751.95 421.56 766.73 716.68 734.31 747.55
+快速 222.89 192.15 195.50 216.94 210.82 199.22 203.96 198.79 218.68 223.26 219.96 135.34 207.92 221.81 203.23 202.58
+~~~
+
+另用前六个抽样画面在独立测试页每 400 ms 轮播，目标 2 Hz。连续采 24 帧，实际 1.9732 Hz，平均 capture_ms 203.58，最大间隔 516 ms，84,621,977 字节，六张源图均有覆盖。另设 8 MiB 上限，写入 2 帧共 7,090,808 字节后以 png_limit 停止。两批逐像素匹配源图，CDP pending 归零。这些结果不能代替实际游戏的前台流畅度、长时帧率和高 DPR 复验。
+
+### 测试和交付
+
+- `python -B -m pytest -p no:cacheprovider -q -m "not browser_integration" tests/core/browser tools/r4_capture/test_record.py`。首轮 272 通过，1 项 30 ms 模拟连接测试 test_http_timeout_redirect_and_retry_after_partial_failure 超时。未调整超时或代码，单项复跑通过，随后整组 273 通过，4 项需要外部 CDP 的测试未选。Ruff check、format --check 和 mypy 对 capture.py 的检查通过。
+- 首次命令行编译因 csc 相对路径解析失败，改用绝对源文件路径成功。WinForms 测试副本只改本机测试页地址、端口并注入测试动作，快速 PNG 的暂停、标记、调频、继续、最小化、保存共 9 帧，另三档各 3 帧。格式、字节、哈希和两档 PNG 的 RGB 一致性通过。
+- 本地 R4-Desk-FastPNG-Win64.zip 共 249 个文件，SHA-256 为 `d5720981a69579d3e1e3f55661a39063f08b6c02d61b02b9c38752b911e13f0f`。以原 Compact 发行包为基础，只替换采集台程序、采集脚本、capture.py 及说明。已验证 ZIP 完整性和每个文件，无用户数据。E 盘测试副本和临时配置已清理。
+- 下一步用实际对局复核快速 PNG 对前台的影响，并检查更大画面是否遇到单帧及消息上限。保留默认设置，未推进差分存储。
 
 ## 2026-12-19 · R4 Desk Compact
 
