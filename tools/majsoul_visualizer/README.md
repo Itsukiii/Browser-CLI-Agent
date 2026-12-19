@@ -20,8 +20,9 @@ python tools/majsoul_visualizer/run.py "D:\captures\round01" --quiet
 python tools/majsoul_visualizer/run.py --check
 ~~~
 
-- 目录模式只读顶层 PNG，按文件名字典序作为同一组回放。建议用补零序号，每局独立目录。显示时间取文件修改时间。
-- 兼容已有归档。若目录同时含 frames.json 与 majsoul-private.zip，优先按清单数组顺序读取 ZIP 内的 PNG 并校验 SHA-256。每项包含 file（组名/帧名.png）、sha256 和 time（ISO 8601）。同组连续排列，切组或回退会从组首重新计算。
+- [R4 采集工具](../r4_capture/README.md) 的单次采集目录可直接打开。支持顶层 PNG 和 JPEG（`.png`、`.jpg`、`.jpeg`，大小写不限），可混合回放。工具按文件名字典序连续识别，跳过符号链接和临时文件。建议用补零序号，每局独立目录。
+- 目录模式显示文件修改时间。分析 R4 采样间隔时请使用 `events.jsonl` 中的采集记录。JPEG 有损压缩可能改变细节和识别分数，精度对照请保留 PNG 样本。
+- 兼容已有归档。若目录同时含 frames.json 与 majsoul-private.zip，优先按清单数组顺序读取 ZIP 内的 PNG 或 JPEG 并校验 SHA-256。每项包含 file（如 `组名/帧名.png`）、sha256 和 time（ISO 8601）。同组连续排列，切组或回退会从组首重新计算。
 - --quiet 只打印地址，不自动打开浏览器。服务仅监听 127.0.0.1 随机端口，单会话共用当前帧，请使用一个标签页。按 Ctrl+C 退出，空闲 15 分钟自动关闭。启动器在临时目录运行并在正常退出后清理日志。
 - --check 不启动网页，逐帧检查识别结果及每张牌的首选候选详情能否生成，打印统计和释放结果。此检查不评判牌值准确率。
 

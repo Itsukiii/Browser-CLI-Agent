@@ -29,6 +29,7 @@ cv.setNumThreads(1)
 home = Path(__file__).resolve().parent
 root = home.parents[1]
 res = root / "plugins/majsoul/res"
+FRAME_FORMATS = {".png": "PNG", ".jpg": "JPEG", ".jpeg": "JPEG"}
 
 
 def inputs(folder):
@@ -37,11 +38,11 @@ def inputs(folder):
         return json.loads(manifest.read_text(encoding="utf-8")), folder / "majsoul-private.zip"
     return [
         dict(
-            file="png/" + p.name,
+            file="frames/" + p.name,
             time=datetime.fromtimestamp(p.stat().st_mtime).astimezone().isoformat(),
         )
-        for p in sorted(folder.glob("*.png"))
-        if p.is_file()
+        for p in sorted(folder.iterdir())
+        if p.suffix.lower() in FRAME_FORMATS and not p.is_symlink() and p.is_file()
     ], None
 
 
@@ -79,8 +80,8 @@ class Viewer:
         self.folder = folder
         self.rows, archive = inputs(folder)
         if not self.rows:
-            raise SystemExit(f"No PNG frames found in {folder}")
-        self.names = [r["file"][:-4] for r in self.rows]
+            raise SystemExit(f"No PNG or JPEG frames found in {folder}")
+        self.names = [r["file"].rsplit(".", 1)[0] for r in self.rows]
         self.z = zipfile.ZipFile(archive) if archive else None
         self.w = LiveWorker(ResourceSpec(res))
         self.last = -1
@@ -92,6 +93,8 @@ class Viewer:
         return self.w.close()
 
     def load(self, n):
+        self.data = None
+        self.tiles = []
         names = self.names
         group = names[n].split("/")[0]
         if self.last < 0 or n <= self.last or not names[self.last].startswith(group + "/"):
@@ -106,6 +109,11 @@ class Viewer:
             )
             if self.z and hashlib.sha256(data).hexdigest() != row["sha256"]:
                 raise ValueError("hash")
+            expected = FRAME_FORMATS[Path(row["file"]).suffix.lower()]
+            with Image.open(io.BytesIO(data), formats=(expected,)) as image:
+                if k == n:
+                    self.mime = image.get_format_mimetype()
+                    self.raw = np.array(image.convert("RGB"))
             f = SimpleNamespace(
                 frame_id=str(k),
                 page_id="local",
@@ -118,8 +126,6 @@ class Viewer:
                 raise RuntimeError("cache")
             self.last = k
         self.data = data
-        self.raw = np.array(Image.open(io.BytesIO(data)).convert("RGB"))
-        self.tiles = []
         self.fields = []
         r = self.w.recognizer
         fields = [("hand", s["self"]["hand"])] + [
@@ -232,8 +238,8 @@ class Handler(BaseHTTPRequestHandler):
                 m[1]
             ) == v.last:
                 body = encode(v.detail(int(m[2]), int(m[3])))
-            elif self.path == f"/png/{v.last}" and v.last >= 0:
-                mime = "image/png"
+            elif self.path == f"/png/{v.last}" and v.last >= 0 and v.data is not None:
+                mime = v.mime
                 body = v.data
             else:
                 return self.send_error(404)

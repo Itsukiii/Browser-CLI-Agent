@@ -15,9 +15,9 @@ class Desk : Form {
     const string Game="https://game.maj-soul.com/1/";
     string root=Application.StartupPath, output=Path.GetFullPath(Path.Combine(Application.StartupPath,"..","Data"));
     Process worker;
-    Label state,stats,folder;
+    Label state,stats,folder,estimate;
     Button start,pause,stop,browse,open,refresh,launch,mark;
-    ComboBox tabs,events;
+    ComboBox tabs,events,format;
     NumericUpDown hz,jitter,seconds,frames,mib;
     bool busy,paused,closing;
     int tries;
@@ -41,7 +41,7 @@ class Desk : Form {
         return Put(new NumericUpDown{Maximum=max,Minimum=min,Value=v,TextAlign=HorizontalAlignment.Right},x+120,y+2,112,28,v.ToString());
     }
     void Section(string text,int y){
-        var l=L(text,24,y,510);l.ForeColor=teal;l.Font=new Font(Font,FontStyle.Bold);
+        var l=L(text,24,y,262);l.ForeColor=teal;l.Font=new Font(Font,FontStyle.Bold);
     }
     Desk(){
         Text="雀魂采集台   /   R4";Font=new Font("Microsoft YaHei UI",10);
@@ -57,23 +57,29 @@ class Desk : Form {
         refresh=B("重新检测",335,85,96,FindPages);
         launch=B("打开游戏",442,85,98,Launch);
         Section("02    采集参数",131);
+        L("任一上限即停，暂停计入总时长",304,131,250);
         hz=N("目标频率 Hz",24,171,2,30,1);jitter=N("间隔抖动 %",304,171,0,50,0);
         seconds=N("总时长 秒",24,213,120,86400,1);mib=N("容量 MiB",304,213,512,65536,1);
         frames=N("最大帧数",24,255,1000,500000,1);
-        L("任一上限即停，暂停计入总时长",304,255,250);
+        L("图片格式",304,255,78);
+        format=Put(new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList},387,256,153,30,"");
+        format.Items.AddRange(new object[]{"JPEG 95  高清","JPEG 90  省空间","PNG  无损"});
+        format.SelectedIndex=0;
         Section("03    保存位置",296);
         folder=L(output,24,333,309);
         browse=B("更改目录",335,330,96,Choose);
         open=B("打开目录",442,330,98,()=>{Directory.CreateDirectory(output);Process.Start("explorer.exe",Quote(output));});
         Section("04    采集记录",378);
         stats=L("尚未采集  ·  只读游戏页面，最小化后继续运行",24,410,518);
-        events=Put(new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList},24,450,300,30,"");
+        estimate=L("保留原分辨率  ·  校准牌面或制作标注时建议选 PNG",24,438,518);
+        estimate.ForeColor=teal;
+        events=Put(new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList},24,480,300,30,"");
         events.Items.AddRange(new object[]{"舍牌动画","宝牌翻开","立直","吃碰杠","操作提示","遮挡","其他"});
         events.SelectedIndex=0;
-        mark=B("标记当前事件",335,446,205,()=>Send("mark "+new[]{"discard","dora","riichi","meld","prompt","occlusion","other"}[events.SelectedIndex]));
-        start=B("开始采集",24,508,210,Begin);start.BackColor=teal;start.ForeColor=Color.White;
-        pause=B("暂停",248,508,138,()=>{Send(paused?"resume":"pause");paused=!paused;pause.Text=paused?"继续":"暂停";state.Text=paused?"已暂停":"采集中";});
-        stop=B("结束并保存",400,508,140,Stop);
+        mark=B("标记当前事件",335,476,205,()=>Send("mark "+new[]{"discard","dora","riichi","meld","prompt","occlusion","other"}[events.SelectedIndex]));
+        start=B("开始采集",24,529,210,Begin);start.BackColor=teal;start.ForeColor=Color.White;
+        pause=B("暂停",248,529,138,()=>{Send(paused?"resume":"pause");paused=!paused;pause.Text=paused?"继续":"暂停";state.Text=paused?"已暂停":"采集中";});
+        stop=B("结束并保存",400,529,140,Stop);
         hz.ValueChanged+=(s,e)=>Send("hz "+hz.Value);
         jitter.ValueChanged+=(s,e)=>Send("jitter "+jitter.Value);
         tabs.SelectedIndexChanged+=(s,e)=>start.Enabled=worker==null && tabs.SelectedIndex>=0;
@@ -123,7 +129,7 @@ class Desk : Form {
         if(++tries>=20)timer.Stop();
     }
     void SetRunning(bool on){
-        tabs.Enabled=refresh.Enabled=launch.Enabled=browse.Enabled=seconds.Enabled=mib.Enabled=frames.Enabled=!on;
+        format.Enabled=tabs.Enabled=refresh.Enabled=launch.Enabled=browse.Enabled=seconds.Enabled=mib.Enabled=frames.Enabled=!on;
         start.Enabled=!on && tabs.SelectedIndex>=0;
         pause.Enabled=stop.Enabled=mark.Enabled=on;
         paused=false;pause.Text="暂停";
@@ -142,12 +148,13 @@ class Desk : Form {
         Directory.CreateDirectory(output);
         var info=new ProcessStartInfo(Path.Combine(root,"python.exe"),
             "-B -X utf8 app\\tools\\r4_capture\\run.py --game-only --target "+Quote(page.id)+" --out "+Quote(output.TrimEnd('\\')+"\\.")+
-            " --hz "+hz.Value+" --jitter "+jitter.Value+" --seconds "+seconds.Value+" --mib "+mib.Value+" --frames "+frames.Value);
+            " --hz "+hz.Value+" --jitter "+jitter.Value+" --seconds "+seconds.Value+" --mib "+mib.Value+" --frames "+frames.Value+
+            new[]{" --format jpeg --quality 95"," --format jpeg --quality 90"," --format png"}[format.SelectedIndex]);
         info.WorkingDirectory=root;info.UseShellExecute=false;info.CreateNoWindow=true;
         info.RedirectStandardInput=true;info.RedirectStandardOutput=true;info.RedirectStandardError=true;
         info.StandardOutputEncoding=info.StandardErrorEncoding=Encoding.UTF8;
         var p=new Process{StartInfo=info};
-        p.Start();worker=p;SetRunning(true);state.Text="正在连接采集器…";stats.Text="等待首帧";finish="";
+        p.Start();worker=p;SetRunning(true);state.Text="正在连接采集器…";stats.Text="等待首帧";estimate.Text="";finish="";
         Task.Run(()=>{
             var errors=p.StandardError.ReadToEndAsync();
             string line;
@@ -166,13 +173,14 @@ class Desk : Form {
         Send("start");
     }
     void UpdateLine(string s){
+        if(s.StartsWith("平均 "))estimate.Text=s;
         if(s.Contains("帧 |")){
             stats.Text=s;
             if(stop.Enabled)state.Text=paused?"已暂停":"正在采集";
         }
         if(s.StartsWith("已标记"))state.Text=s+" 帧";
         if(s.StartsWith("结束 ")){
-            var reasons=new Dictionary<string,string>{{"duration","已到时长"},{"frames","已到帧数"},{"png_limit","容量上限"},{"free_space","磁盘空间不足"},{"quit","已保存"},{"document_changed","页面变化，已停止"}};
+            var reasons=new Dictionary<string,string>{{"duration","已到时长"},{"frames","已到帧数"},{"png_limit","容量上限"},{"image_limit","容量上限"},{"free_space","磁盘空间不足"},{"quit","已保存"},{"document_changed","页面变化，已停止"}};
             if(!reasons.TryGetValue(s.Substring(3),out finish))finish=s;
         }
     }
