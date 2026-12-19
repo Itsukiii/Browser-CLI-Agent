@@ -75,14 +75,14 @@ def stages(crop):
 
 
 class Viewer:
-    def __init__(self, folder):
+    def __init__(self, folder, tile_backend="maa"):
         self.folder = folder
         self.rows, archive = inputs(folder)
         if not self.rows:
             raise SystemExit(f"No PNG frames found in {folder}")
         self.names = [r["file"][:-4] for r in self.rows]
         self.z = zipfile.ZipFile(archive) if archive else None
-        self.w = LiveWorker(ResourceSpec(res))
+        self.w = LiveWorker(ResourceSpec(res), tile_backend=tile_backend)
         self.last = -1
         self.tiles = []
 
@@ -263,9 +263,11 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path, nargs="?", default=root / "tests/majsoul/data/pc")
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--check", action="store_true", help="Replay all frames without HTTP")
+    parser.add_argument("--opencv", action="store_true", help="Use R1 tile verification")
     args = parser.parse_args()
+    backend = "opencv" if args.opencv else "maa"
     if args.check:
-        viewer = Viewer(args.folder.resolve())
+        viewer = Viewer(args.folder.resolve(), backend)
         count = 0
         try:
             for n in range(len(viewer.rows)):
@@ -279,7 +281,7 @@ if __name__ == "__main__":
             print(viewer.close())
         raise SystemExit(0)
     with HTTPServer(("127.0.0.1", 0), Handler) as server:
-        server.viewer = Viewer(args.folder.resolve())
+        server.viewer = Viewer(args.folder.resolve(), backend)
         server.host = "127.0.0.1:" + str(server.server_port)
         url = "http://" + server.host + "/"
         print(url, flush=True)

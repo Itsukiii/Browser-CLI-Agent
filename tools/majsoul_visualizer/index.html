@@ -82,7 +82,7 @@ async function pick(i,rank=0){
  txt('hint','前景占比 '+(r.occ*100).toFixed(1)+'%'+(r.offset?' · 当前图 OpenCV '+fmt(r.cv)+' · 偏移 '+r.offset.join(', ')+' px。热图越亮差异越大。叠图白为重合，青为仅实图，红为仅模板。':' · 无候选，检查空白面或原生失败原因。'))
  let cs=r.candidates,b=cs[0],second=cs.slice(1).find(c=>c.color_delta<=.23)
  txt('scores','阈值 '+fmt(data.threshold)+' · 要求领先 '+fmt(data.margin)+(b?' · 同色领先 '+fmt(b.score-(second?.score||0)):''))
- $('list').innerHTML=cs.map((c,j)=>'<tr data-r="'+j+'" class="'+(rank==j?'pick':'')+'"><td>'+c.code+'</td><td>'+fmt(c.screen_score)+'</td><td>'+fmt(c.score)+'</td><td>'+fmt(c.color_delta)+'</td><td>'+(c.job_id==null?'初筛':'Maa')+(c.preprocessing?' 高斯':'')+'</td></tr>').join('')
+ $('list').innerHTML=cs.map((c,j)=>'<tr data-r="'+j+'" class="'+(rank==j?'pick':'')+'"><td>'+c.code+'</td><td>'+fmt(c.screen_score)+'</td><td>'+fmt(c.score)+'</td><td>'+fmt(c.color_delta)+'</td><td>'+(c.backend==='opencv'?'OpenCV':c.job_id==null?'初筛':'Maa')+(c.preprocessing?' 高斯':'')+'</td></tr>').join('')
  }catch(e){if(seq==req)txt('note','请重新载入该帧 '+e)}
 }
 for(let k of ['map','tiles'])$(k).onclick=e=>{let g=e.target.closest('[data-i]');if(g)pick(+g.dataset.i)}

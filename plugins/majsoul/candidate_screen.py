@@ -189,7 +189,7 @@ class ScreeningBank:
 
     def disagrees(self, image, candidates):
         for c in candidates:
-            if c["job_id"] is None:
+            if not c.get("valid", c["job_id"] is not None):
                 continue
             delta = abs(c["score"] - max(0.0, c["screen_score"]))
             if self.backend == "matrix" and abs(delta - 0.003) <= EPS:
