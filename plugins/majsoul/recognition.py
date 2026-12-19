@@ -16,6 +16,7 @@ from PIL import Image
 from .candidate_screen import ScreeningBank, red_ratio, screen
 from .geometry import hand_coverage, locate, order_tiles, rectify, region_box, symbol, tile_faces
 from .melds import infer_meld_groups
+from .tile_match import exact
 
 SEATS = ("self", "right", "opposite", "left")
 
@@ -59,7 +60,13 @@ def _split_side_pairs(bodies, faces):
 
 
 class Recognizer:
-    def __init__(self, resources, vision, *, backend="matrix"):
+    def __init__(
+        self, resources, vision, *, backend="matrix", tile_backend="maa", refine_sides=False
+    ):
+        if tile_backend not in ("maa", "opencv"):
+            raise ValueError("unsupported tile backend")
+        self.tile_backend = tile_backend
+        self.refine_sides = refine_sides
         self.resources = Path(resources)
         self.vision = vision
         self.config = json.loads((self.resources / "layout.json").read_text(encoding="utf-8"))
@@ -101,6 +108,28 @@ class Recognizer:
             **extra,
         )
 
+    def _candidate(self, image, template, code, verified, scores):
+        if code not in verified:
+            return dict(
+                score=max(0.0, scores[code]),
+                status="SCREENED",
+                job_id=None,
+                backend="screen",
+                valid=False,
+            )
+        if self.tile_backend == "opencv":
+            return exact(image, template)
+        result = self.vision.match(image, template, code)
+        if _unavailable(result):
+            return None
+        return dict(
+            score=result.best.score if result.best else 0.0,
+            status=result.status,
+            job_id=result.job_id,
+            backend="maa",
+            valid=True,
+        )
+
     def classify(self, crop, group, *, exhaustive=False):
         screening = not exhaustive and self.screen_candidates
         query, occupation = symbol(crop)
@@ -135,31 +164,27 @@ class Recognizer:
         )
         verified = set(ordered[:2]) if screening else set(ordered)
         for code in ordered:
-            result = self.vision.match(padded, templates[code], code) if code in verified else None
-            if code in verified and _unavailable(result):
-                return None, 0.0, candidates, "native candidate unavailable"
-            score = (
-                (result.best.score if result.best else 0.0) if result else max(0.0, scores[code])
-            )
+            result = self._candidate(padded, templates[code], code, verified, scores)
+            if result is None:
+                name = "native" if self.tile_backend == "maa" else "opencv"
+                return None, 0.0, candidates, f"{name} candidate unavailable"
             candidates.append(
                 dict(
                     code=code,
-                    score=score,
                     color_delta=abs(query_red - bank.colors[code]),
-                    status=result.status if result else "SCREENED",
-                    job_id=result.job_id if result else None,
                     screen_score=scores.get(code),
+                    **result,
                 )
             )
         candidates.sort(key=lambda c: (c["color_delta"] > 0.23, -c["score"]))
         best = candidates[0]
         if screening and bank.disagrees(padded, candidates):
-            # Resolve discrepant peaks with the original all-native competition.
+            # Resolve discrepant peaks with the selected exhaustive competition.
             return self.classify(crop, group, exhaustive=True)
         rivals = [c["score"] for c in candidates[1:] if c["color_delta"] <= 0.23]
         margin = best["score"] - max(rivals, default=0)
         accepted = (
-            best["job_id"] is not None
+            best["valid"]
             and best["score"] >= self.config["tile_threshold"]
             and margin >= self.config["tile_margin"]
             and best["color_delta"] <= 0.23
@@ -190,35 +215,32 @@ class Recognizer:
             verified = {c["code"] for c in ordered[:2]} if screening else set(blurred)
             for original in ordered:
                 code = original["code"]
-                match = self.vision.match(padded, blurred[code], code) if code in verified else None
-                if code in verified and _unavailable(match):
-                    return None, 0.0, candidates, "native retry unavailable"
+                match = self._candidate(padded, blurred[code], code, verified, scores)
+                if match is None:
+                    name = "native" if self.tile_backend == "maa" else "opencv"
+                    return None, 0.0, candidates, f"{name} retry unavailable"
                 retry.append(
                     dict(
-                        original,
-                        score=(match.best.score if match.best else 0.0)
-                        if match
-                        else max(0.0, scores[code]),
-                        job_id=match.job_id if match else None,
-                        status=match.status if match else "SCREENED",
+                        code=code,
+                        color_delta=original["color_delta"],
                         preprocessing="gaussian_sigma_1",
                         baseline_score=original["score"],
                         baseline_job_id=original["job_id"],
                         screen_score=scores.get(code),
+                        **match,
                     )
                 )
             retry.sort(key=lambda c: (c["color_delta"] > 0.23, -c["score"]))
             winner = retry[0]
             if screening and any(
-                c["job_id"] is not None and abs(c["score"] - max(0.0, c["screen_score"])) > 0.003
-                for c in retry
+                c["valid"] and abs(c["score"] - max(0.0, c["screen_score"])) > 0.003 for c in retry
             ):
                 return self.classify(crop, group, exhaustive=True)
             gap = winner["score"] - max(
                 (c["score"] for c in retry[1:] if c["color_delta"] <= 0.23), default=0
             )
             if (
-                winner["job_id"] is not None
+                winner["valid"]
                 and winner["code"] == best["code"]
                 and winner["score"] >= self.config["tile_threshold"]
                 and gap >= self.config["tile_margin"]
@@ -265,6 +287,13 @@ class Recognizer:
                         matches.append(face)
                 if len(matches) == 1:
                     body["quad"] = matches[0]["quad"]
+            if getattr(self, "refine_sides", False) and region in (
+                "discards.left",
+                "discards.right",
+            ):
+                from .side_geometry import refine
+
+                detections = refine(self.layout.image, self.boxes[region], seat, detections)
         angle = 0 if hand or region == "dora_indicators" else self.config["directions"][seat]
         result = []
         visible = []

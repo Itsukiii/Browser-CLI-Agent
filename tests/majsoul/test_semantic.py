@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+import pytest
 from majsoul.geometry import locate, order_tiles, rectify
 from majsoul.native import ImageVision
 from majsoul.recognition import Recognizer
@@ -15,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "plugins/majsoul/res"
 
 
-def test_native_diagnosed_pc_crops_and_rejected_highlight():
+@pytest.mark.parametrize("tile_backend", ["maa", "opencv"])
+def test_native_diagnosed_pc_crops_and_rejected_highlight(tile_backend):
     # Codex-located real objects, not independent user-approved ground truth.
     cases = [
         ("05", "hand", 10, "8p"),
@@ -25,7 +27,7 @@ def test_native_diagnosed_pc_crops_and_rejected_highlight():
         ("01", "hand", 6, None),
     ]
     with ImageVision(ResourceSpec(RES)) as vision:
-        rec = Recognizer(RES, vision)
+        rec = Recognizer(RES, vision, tile_backend=tile_backend)
         rec.config = json.loads((RES / "layout-pc.json").read_text(encoding="utf8"))
         for sid, region, index, expected in cases:
             state = json.loads(
