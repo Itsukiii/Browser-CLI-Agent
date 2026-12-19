@@ -14,7 +14,7 @@ from io import BytesIO
 from PIL import Image, UnidentifiedImageError
 
 from bca.core.errors import CapabilityUnavailableError, LifecycleError, ValidationError
-from bca.core.protocol import Frame, ImageFormat, Viewport
+from bca.core.protocol import Frame, ImageFormat, JsonObject, Viewport
 from bca.core.protocol.validation import number, positive, token
 from bca.core.providers import CaptureProvider
 
@@ -126,12 +126,21 @@ def _decode_crop(
 
 
 class BrowserCaptureProvider(CaptureProvider):
-    """Borrows a session; close invalidates in-flight capture but never closes the session."""
+    """Borrows a session; closing invalidates captures but never closes the session.
 
-    def __init__(self, session: BrowserSession, *, timeout: float = 10.0) -> None:
+    fast_png requests faster lossless encoding from the browser. Larger responses
+    remain subject to the same transport, decoding and validation limits.
+    """
+
+    def __init__(
+        self, session: BrowserSession, *, timeout: float = 10.0, fast_png: bool = False
+    ) -> None:
         positive(timeout, "timeout")
+        if not isinstance(fast_png, bool):
+            raise ValidationError("fast_png must be a boolean")
         self._session = session
         self._timeout = timeout
+        self._fast_png = fast_png
         self._started = False
         self._closed = False
         self._lock = asyncio.Lock()
@@ -221,14 +230,14 @@ class BrowserCaptureProvider(CaptureProvider):
                     # No clip: avoid additional viewport emulation. An already
                     # emulated Target must also match its visible view to the
                     # surface capture scale (owned Quiz setup does this once).
-                    response = await session.send(
-                        "Page.captureScreenshot",
-                        {
-                            "format": "png",
-                            "fromSurface": True,
-                            "captureBeyondViewport": False,
-                        },
-                    )
+                    params: JsonObject = {
+                        "format": "png",
+                        "fromSurface": True,
+                        "captureBeyondViewport": False,
+                    }
+                    if self._fast_png:
+                        params["optimizeForSpeed"] = True
+                    response = await session.send("Page.captureScreenshot", params)
                     captured_at = datetime.now(UTC)
                     screenshot_done = time.perf_counter()
                     check()

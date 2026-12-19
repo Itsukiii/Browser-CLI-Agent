@@ -63,7 +63,7 @@ class Desk : Form {
         frames=N("最大帧数",24,255,1000,500000,1);
         L("图片格式",304,255,78);
         format=Put(new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList},387,256,153,30,"");
-        format.Items.AddRange(new object[]{"JPEG 95  高清","JPEG 90  省空间","PNG  无损"});
+        format.Items.AddRange(new object[]{"JPEG 95  高清","JPEG 90  省空间","PNG  标准无损","PNG  快速无损"});
         format.SelectedIndex=0;
         Section("03    保存位置",296);
         folder=L(output,24,333,309);
@@ -73,6 +73,12 @@ class Desk : Form {
         stats=L("尚未采集  ·  只读游戏页面，最小化后继续运行",24,410,518);
         estimate=L("保留原分辨率  ·  校准牌面或制作标注时建议选 PNG",24,438,518);
         estimate.ForeColor=teal;
+        format.SelectedIndexChanged+=(s,e)=>{
+            if(worker!=null)return;
+            estimate.Text=format.SelectedIndex==3
+                ?"快速 PNG  ·  文件较大，建议先短采并查看每分钟用量"
+                :"保留原分辨率  ·  校准牌面或制作标注时建议选 PNG";
+        };
         events=Put(new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList},24,480,300,30,"");
         events.Items.AddRange(new object[]{"舍牌动画","宝牌翻开","立直","吃碰杠","操作提示","遮挡","其他"});
         events.SelectedIndex=0;
@@ -149,7 +155,8 @@ class Desk : Form {
         var info=new ProcessStartInfo(Path.Combine(root,"python.exe"),
             "-B -X utf8 app\\tools\\r4_capture\\run.py --game-only --target "+Quote(page.id)+" --out "+Quote(output.TrimEnd('\\')+"\\.")+
             " --hz "+hz.Value+" --jitter "+jitter.Value+" --seconds "+seconds.Value+" --mib "+mib.Value+" --frames "+frames.Value+
-            new[]{" --format jpeg --quality 95"," --format jpeg --quality 90"," --format png"}[format.SelectedIndex]);
+            new[]{" --format jpeg --quality 95"," --format jpeg --quality 90",
+                " --format png"," --format png --fast-png"}[format.SelectedIndex]);
         info.WorkingDirectory=root;info.UseShellExecute=false;info.CreateNoWindow=true;
         info.RedirectStandardInput=true;info.RedirectStandardOutput=true;info.RedirectStandardError=true;
         info.StandardOutputEncoding=info.StandardErrorEncoding=Encoding.UTF8;
@@ -167,6 +174,8 @@ class Desk : Form {
                 worker=null;p.Dispose();SetRunning(false);
                 stats.Text=stats.Text.Replace("采集中 |","本次 |").Replace("暂停 |","本次 |");
                 state.Text=ok?"采集结束  ·  "+finish:"连接或写盘失败，请检查目录并重新检测";
+                if(!ok && format.SelectedIndex==3)
+                    estimate.Text="若快速 PNG 持续失败，请改选标准无损或缩小游戏窗口";
                 if(closing)Close();
             }));
         });

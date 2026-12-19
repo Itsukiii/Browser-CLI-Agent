@@ -97,6 +97,32 @@ async def ready(peer, **kwargs):
     return session, provider
 
 
+@pytest.mark.parametrize("options", [{}, {"fast_png": False}, {"fast_png": True}])
+def test_fast_png_only_changes_the_requested_encoder(options):
+    async def scenario():
+        async with CapturePeer() as peer:
+            session, provider = await ready(peer, **options)
+            try:
+                frame = await provider.capture("page-a")
+                sample = await provider.capture_rgb("page-a")
+                assert frame.data == sample.frame.data == base64.b64decode(peer.screenshot["data"])
+                assert sample.rgb == bytes((10, 20, 30)) * 200 * 100
+                assert frame.viewport == sample.frame.viewport
+                assert frame.frame_id != sample.frame.frame_id
+                expected = dict(format="png", fromSurface=True, captureBeyondViewport=False)
+                if options.get("fast_png"):
+                    expected["optimizeForSpeed"] = True
+                requests = [
+                    r["params"] for r in peer.requests if r["method"] == "Page.captureScreenshot"
+                ]
+                assert requests == [expected, expected]
+            finally:
+                await provider.close()
+                await session.close()
+
+    asyncio.run(scenario())
+
+
 @pytest.mark.parametrize(
     "dpr,zoom,pixels",
     [(1, 1, (100, 50)), (2, 1, (200, 100)), (1.5, 1.25, (151, 77)), (2, 1, (203, 71))],
@@ -156,11 +182,12 @@ def test_full_frame_and_fractional_region_use_actual_pixels(dpr, zoom, pixels):
     ],
 )
 @pytest.mark.parametrize("method", ["capture", "capture_rgb"])
-def test_malformed_image_or_dimensions_fail(response, method):
+@pytest.mark.parametrize("fast_png", [False, True])
+def test_malformed_image_or_dimensions_fail(response, method, fast_png):
     async def scenario():
         async with CapturePeer() as peer:
             peer.screenshot = response
-            session, provider = await ready(peer)
+            session, provider = await ready(peer, fast_png=fast_png)
             with pytest.raises(CaptureError):
                 await getattr(provider, method)("page-a")
             assert session.connection.pending_count == 0
@@ -172,7 +199,8 @@ def test_malformed_image_or_dimensions_fail(response, method):
 
 @pytest.mark.parametrize("change", ["resize", "scroll", "dpr", "zoom", "navigate"])
 @pytest.mark.parametrize("method", ["capture", "capture_rgb"])
-def test_geometry_or_document_changes_discard_capture(change, method):
+@pytest.mark.parametrize("fast_png", [False, True])
+def test_geometry_or_document_changes_discard_capture(change, method, fast_png):
     async def scenario():
         async with CapturePeer() as peer:
 
@@ -190,7 +218,7 @@ def test_geometry_or_document_changes_discard_capture(change, method):
                     peer.runtime["timeOrigin"] += 1
 
             peer.after_capture = mutate
-            session, provider = await ready(peer)
+            session, provider = await ready(peer, fast_png=fast_png)
             with pytest.raises(CaptureError, match="changed"):
                 await getattr(provider, method)("page-a")
             await session.close()
@@ -261,6 +289,9 @@ def test_lifecycle_registry_and_invalid_requests():
     async def scenario():
         async with CapturePeer() as peer:
             session = BrowserSession(peer.endpoint)
+            for invalid in (0, "false", None):
+                with pytest.raises(ValidationError, match="fast_png"):
+                    BrowserCaptureProvider(session, fast_png=invalid)
             provider = BrowserCaptureProvider(session)
             registry = ProviderRegistry()
             registry.register(provider)

@@ -44,6 +44,7 @@ def options(argv=None):
     p.add_argument("--seconds", type=int, default=120, help="首次开始后的总秒数，含暂停")
     p.add_argument("--mib", type=int, default=512, help="图片总容量上限")
     p.add_argument("--format", choices=("png", "jpeg"), default="png")
+    p.add_argument("--fast-png", action="store_true", help="快速无损 PNG，文件通常更大")
     p.add_argument("--quality", type=int, help="JPEG 质量 1–100，默认 95")
     p.add_argument("--frames", type=int, default=1000)
     p.add_argument("--seed", type=int, default=42)
@@ -59,6 +60,8 @@ def options(argv=None):
         p.error("检查端口、采样率 0.1–30、抖动 0–50 及正整数上限")
     if a.auto and not a.target:
         p.error("--auto 需要 --target")
+    if a.fast_png and a.format != "png":
+        p.error("--fast-png 仅适用于 PNG")
     if a.format == "jpeg" and a.quality is None:
         a.quality = 95
     if a.quality is not None and (a.format != "jpeg" or not 1 <= a.quality <= 100):
@@ -261,6 +264,7 @@ async def record(a, session, provider, initial, folder, log, interactive=True):
         "config",
         schema="r4-capture-v2" if jpeg else "r4-capture-v1",
         format=a.format,
+        fast_png=a.fast_png,
         quality=a.quality,
         hz=a.hz,
         jitter=a.jitter,
@@ -270,6 +274,8 @@ async def record(a, session, provider, initial, folder, log, interactive=True):
         frames=a.frames,
     )
     print(folder, HELP, sep="\n", flush=True)
+    if a.fast_png:
+        print("快速 PNG · 无损，文件通常更大，请留意容量上限", flush=True)
     if a.auto:
         command("start")
     if interactive:
@@ -324,7 +330,9 @@ async def record(a, session, provider, initial, folder, log, interactive=True):
                 reason = "free_space"
                 break
             name = f"{count + 1:07d}.{suffix}"
+            save_started = time.perf_counter()
             digest = save(folder / name, f.data)
+            save_ms = (time.perf_counter() - save_started) * 1000
             count += 1
             size += len(f.data)
             first = first or begin
@@ -333,6 +341,7 @@ async def record(a, session, provider, initial, folder, log, interactive=True):
                 "frame",
                 file=name,
                 format=a.format,
+                fast_png=a.fast_png,
                 quality=a.quality,
                 sha256=digest,
                 frame_id=fid,
@@ -341,6 +350,7 @@ async def record(a, session, provider, initial, folder, log, interactive=True):
                 end_ms=(end - start) * 1000,
                 interval_ms=interval * 1000,
                 capture_ms=(end - begin) * 1000,
+                save_ms=save_ms,
                 bytes=len(f.data),
                 width=f.width,
                 height=f.height,
@@ -369,7 +379,7 @@ async def main(a):
     from bca.core.browser.geometry import measure_geometry
 
     session = BrowserSession(f"http://127.0.0.1:{a.port}")
-    provider = BrowserCaptureProvider(session)
+    provider = BrowserCaptureProvider(session, fast_png=a.fast_png)
     try:
         await session.connect()
         pages = [

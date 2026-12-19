@@ -16,11 +16,13 @@ from PIL import Image
 api = runpy.run_path(str(Path(__file__).with_name("run.py")))
 
 
+@pytest.mark.parametrize("fast", [False, True])
 @pytest.mark.parametrize(
     ("case", "expected"), [("ok", "frames"), ("nav", "document_changed"), ("large", "png_limit")]
 )
-def test_limits(tmp_path, case, expected):
-    args = api["options"](["--target", "test", "--auto", "--frames", "1", "--mib", "1"])
+def test_limits(tmp_path, case, expected, fast):
+    argv = ["--target", "test", "--auto", "--frames", "1", "--mib", "1"]
+    args = api["options"](argv + (["--fast-png"] if fast else []))
     log = io.StringIO()
     session = SimpleNamespace(generation=1)
     geo = SimpleNamespace(document=("private", 1), dpr=1, zoom=1)
@@ -38,7 +40,15 @@ def test_limits(tmp_path, case, expected):
     provider = SimpleNamespace(capture=capture, last_evidence=("one", geo, {}))
     init = SimpleNamespace(document=("private", 2) if case == "nav" else geo.document)
     asyncio.run(api["record"](args, session, provider, init, tmp_path, log, False))
-    assert json.loads(log.getvalue().splitlines()[-1])["reason"] == expected
+    rows = list(map(json.loads, log.getvalue().splitlines()))
+    assert rows[0]["schema"] == "r4-capture-v1" and rows[0]["fast_png"] is fast
+    assert rows[-1]["reason"] == expected
+    if case == "ok":
+        frame = next(row for row in rows if row["event"] == "frame")
+        assert frame["fast_png"] is fast and frame["format"] == "png"
+        assert frame["quality"] is None and frame["save_ms"] >= 0
+        assert frame["bytes"] == rows[-1]["png_bytes"] == rows[-1]["image_bytes"] == 2
+        assert frame["sha256"] == hashlib.sha256(b"xx").hexdigest()
     assert len(list(tmp_path.glob("*.png"))) == int(case == "ok")
     assert "private" not in log.getvalue()
 
@@ -58,7 +68,14 @@ def jpeg_bytes(size):
 
 
 @pytest.mark.parametrize(
-    "args", [["--format", "webp"], ["--quality", "90"], ["--format", "jpeg", "--quality", "101"]]
+    "args",
+    [
+        ["--format", "webp"],
+        ["--quality", "90"],
+        ["--format", "jpeg", "--quality", "101"],
+        ["--format", "jpeg", "--fast-png"],
+        ["--fast-png", "--quality", "95"],
+    ],
 )
 def test_invalid_format(args):
     with pytest.raises(SystemExit):
@@ -126,6 +143,7 @@ def test_jpeg_record(tmp_path, monkeypatch, case):
     if case == "ok":
         frame = next(row for row in rows if row["event"] == "frame")
         assert frame["format"] == "jpeg" and frame["quality"] == 90
+        assert not rows[0]["fast_png"] and not frame["fast_png"]
         assert frame["file"] == "0000001.jpg" and not frame["crop_reencoded"]
         assert (tmp_path / frame["file"]).read_bytes() == raw
         assert frame["bytes"] == rows[-1]["image_bytes"] == len(raw)
