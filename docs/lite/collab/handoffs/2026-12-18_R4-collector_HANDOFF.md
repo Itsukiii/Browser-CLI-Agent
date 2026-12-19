@@ -1,6 +1,6 @@
 # R4.1 控制台采集工具 · 2026-12-18
 
-本地 tools/r4-collector 分支，base_sha 19b073da751b9438f28bf71394294451cfe201e1，最新实现 head_sha d789571681190e09210fc100855ef8b7f52653da。未提交 PR。2026-12-19 更新，初版记录见下。
+原开发分支 tools/r4-collector，base_sha 19b073da751b9438f28bf71394294451cfe201e1，R4 实现 head_sha d789571681190e09210fc100855ef8b7f52653da。2026-12-19 汇入 [dev/saiosnal](../saiosnal/README.md)，见[联合交接](2026-12-19_saiosnal-integration_HANDOFF.md)。
 
 ## 2026-12-19 · R4 Desk 快速 PNG
 

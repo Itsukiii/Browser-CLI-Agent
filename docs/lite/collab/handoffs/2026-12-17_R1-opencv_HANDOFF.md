@@ -6,7 +6,7 @@
 
 - base_sha 为 lite 的 90aae9cceb57119e58e98fb2c1c6f6292d6f87de。
 - 实现 head_sha 为 de74baf5c2035a0ecc76dedd525db6b05659bc30。后续文档提交以 PR HEAD 为准。
-- 开发分支 [perf/majsoul-r1](https://github.com/Itsukiii/Browser-CLI-Agent/tree/perf/majsoul-r1)，[与 lite 对比](https://github.com/Itsukiii/Browser-CLI-Agent/compare/lite...perf/majsoul-r1)。沿用已合入的可视化工具，无其他未合并 PR 依赖。
+- 原开发分支 perf/majsoul-r1，见 [PR #2 快照](https://github.com/Itsukiii/Browser-CLI-Agent/tree/8527c321423edd50c59628ce488c50eb22a86679) 和 [R1 独立增量](https://github.com/Itsukiii/Browser-CLI-Agent/compare/90aae9cceb57119e58e98fb2c1c6f6292d6f87de...8527c321423edd50c59628ce488c50eb22a86679)。后续集成见[开发进度](../saiosnal/README.md)。
 - contract_version 为 tile-verification-v1。plugins/majsoul/recognition.py 的 Recognizer 与 live_worker.py 的 LiveWorker 新增关键字 tile_backend，默认 maa，显式传入 opencv 启用 R1。矩阵预筛参数 backend 保持独立。切换需重新建立 worker，避免跨后端复用缓存。
 - tile_match.py 的 exact 接收 uint8 RGB 图像 80×56×3 和模板 72×48×3。只支持无掩膜字形。转 BGR 后执行 TM_CCOEFF_NORMED。峰值框为带 4px 边距字形坐标系的 x,y,w,h。负峰值按零分无匹配处理，输入无效、常量模板、非有限或越界响应导致该次分类拒识。
 - 候选保留 code、score、status 与 job_id。新增 backend 和 valid，后者仅代表精确计算有效，不代表已接受类别。纯预筛 valid 为假。OpenCV 另带 peak_box、coordinate_space 和 elapsed_ms，job_id 为空。失败通过牌级 reason 报告。Maa 保留原作业检查。candidate_screen.py 和 classify 的常规及高斯重试按有效证据仲裁，分歧超过 0.003 时用选定后端全类复核。原有 0.68、0.055 和 0.23 不变。

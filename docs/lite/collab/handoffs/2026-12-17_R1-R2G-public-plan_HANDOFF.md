@@ -20,7 +20,7 @@ R1 分支 perf/majsoul-r1 的 base_sha 为 90aae9cceb57119e58e98fb2c1c6f6292d6f8
 在干净的独立检出目录、已安装项目 majsoul 与 dev 依赖的环境中执行。以下命令使用 #3 的固定快照。仅拉取本文所在的 lite 快照无法使用实验参数。
 
 ~~~powershell
-git fetch origin experiment/majsoul-r2g
+git fetch origin dev/saiosnal
 git switch --detach 0d5b3eafc5f839f1b39ab3de1857a3762867d087
 python tools/majsoul_visualizer/run.py --edges --opencv --check
 python tools/majsoul_visualizer/run.py --edges --opencv

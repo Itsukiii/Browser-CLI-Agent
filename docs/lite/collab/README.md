@@ -4,6 +4,8 @@
 >
 > 技术路线：`docs/lite/LITE-05_DUAL_CODEX_COLLAB_PROTOCOL_2026-12-16.md`。这里管**变更事实、交流和可接手性**，不分配开发任务，也不改变大阶段的正式验收裁决。
 
+[Saiosnal · 雀魂开发进度与计划](saiosnal/README.md) · [固定开发分支的最新版本](https://github.com/Itsukiii/Browser-CLI-Agent/blob/dev/saiosnal/docs/lite/collab/saiosnal/README.md)
+
 [雀魂视觉识别进展与联合验证计划（2026-12-17）](handoffs/2026-12-17_R1-R2G-public-plan_HANDOFF.md) · R1、R2-G 待审分支、复现入口与后续计划。
 
 [R4 提案 · 雀魂自适应时序采样实验章程（2026-12-17）](handoffs/2026-12-17_R4-adaptive-sampling_HANDOFF.md) · 稳定窗口、宝牌周期、事件时延与验收口径。
